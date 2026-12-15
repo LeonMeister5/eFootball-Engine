@@ -11,3 +11,7 @@
 状态：待研究、证据不足、当前版本已验证、历史有效但未复核、可能失效、被推翻、版本不明、存在冲突。可信度依据研究质量与适用性，不由作者知名度或日期单独决定。
 
 优先原始来源及近期版本；保留可复核链接与必要摘要，不整篇转载。
+
+## 阈值记录扩展
+
+参见 [阈值分类](../docs/THRESHOLD-TAXONOMY.md)。新增字段 threshold_type、comparison、boundary_value、input_type、effect_below、effect_at_or_above、mechanism_id。记录准确边界及条件，未知为 null；候选分类不等于确认。历史聊天不是第三方原始证据。

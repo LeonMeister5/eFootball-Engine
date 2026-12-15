@@ -13,6 +13,7 @@
 - [AI 开发规范](AGENTS.md)
 - [26项原始属性索引](attributes/README.md)
 - [证据规范](evidence/README.md)
+- [阈值分类规范](docs/THRESHOLD-TAXONOMY.md)
 - [评价模型](roles/README.md)
 - [加点引擎](engine/README.md)
 - [版本更新流程](docs/VERSION-PATTERN.md)
