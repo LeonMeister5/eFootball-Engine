@@ -10,7 +10,7 @@
 | [ball-control](../attributes/ball-control.md) | researched | 2026-12-16：体力修正、停球99上限、78/95/111计时、79/84/85动画候选；逆足冲突及当前版复测待解决 |
 | [dribbling](../attributes/dribbling.md) | researched | 2026-12-16：60/90拐点、80及联合150动作、99等待上限；评分映射和当前版复测待补 |
 | [tight-possession](../attributes/tight-possession.md) | researched | 2026-12-16：60/90触球拐点、联合动画与储备修正；独立扫描及当前版复测待补 |
-| [low-pass](../attributes/low-pass.md) | pending | 复核第一轮证据，补充近期原始来源 |
+| [low-pass](../attributes/low-pass.md) | partial | 2026-12-16：60/90准确拐点、85及70动画条件、辅助速度；独立证据与完整函数待补 |
 | [lofted-pass](../attributes/lofted-pass.md) | pending | 复核第一轮证据，补充近期原始来源 |
 | [finishing](../attributes/finishing.md) | pending | 复核第一轮证据，补充近期原始来源 |
 | [heading](../attributes/heading.md) | pending | 复核第一轮证据，补充近期原始来源 |
