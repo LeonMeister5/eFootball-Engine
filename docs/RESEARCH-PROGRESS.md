@@ -7,7 +7,7 @@
 | 属性 | 状态 | 版本 / 证据缺口 / 下一步 |
 |---|---|---|
 | [offensive-awareness](../attributes/offensive-awareness.md) | researched | 2026-12-16：官方及两篇原文；联合60/90、等待86/93、目标过渡85/120候选；公式图和当前版复测待补 |
-| [ball-control](../attributes/ball-control.md) | pending | 复核第一轮证据，补充近期原始来源 |
+| [ball-control](../attributes/ball-control.md) | partial | 2026-12-16：逆足与熟练度候选修正已读原文；待独立属性扫描、体力修正和当前版验证 |
 | [dribbling](../attributes/dribbling.md) | pending | 复核第一轮证据，补充近期原始来源 |
 | [tight-possession](../attributes/tight-possession.md) | pending | 复核第一轮证据，补充近期原始来源 |
 | [low-pass](../attributes/low-pass.md) | pending | 复核第一轮证据，补充近期原始来源 |
