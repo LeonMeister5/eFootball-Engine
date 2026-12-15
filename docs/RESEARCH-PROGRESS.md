@@ -1,0 +1,34 @@
+# 深度研究进度 / Research progress
+
+本轮目标：26项逐项深度调查；此前第一轮筛查不计入本轮完成数量。状态 pending / partial / researched。researched 表示已完成本轮调查并如实记录证据缺口，不表示所有机制已经证实。
+
+已完成：0/26。每次提交属性成果时同步更新对应行，失败不计数。
+
+| 属性 | 状态 | 版本 / 证据缺口 / 下一步 |
+|---|---|---|
+| [offensive-awareness](../attributes/offensive-awareness.md) | pending | 复核第一轮证据，补充近期原始来源 |
+| [ball-control](../attributes/ball-control.md) | pending | 复核第一轮证据，补充近期原始来源 |
+| [dribbling](../attributes/dribbling.md) | pending | 复核第一轮证据，补充近期原始来源 |
+| [tight-possession](../attributes/tight-possession.md) | pending | 复核第一轮证据，补充近期原始来源 |
+| [low-pass](../attributes/low-pass.md) | pending | 复核第一轮证据，补充近期原始来源 |
+| [lofted-pass](../attributes/lofted-pass.md) | pending | 复核第一轮证据，补充近期原始来源 |
+| [finishing](../attributes/finishing.md) | pending | 复核第一轮证据，补充近期原始来源 |
+| [heading](../attributes/heading.md) | pending | 复核第一轮证据，补充近期原始来源 |
+| [set-piece-taking](../attributes/set-piece-taking.md) | pending | 复核第一轮证据，补充近期原始来源 |
+| [curl](../attributes/curl.md) | pending | 复核第一轮证据，补充近期原始来源 |
+| [defensive-awareness](../attributes/defensive-awareness.md) | pending | 复核第一轮证据，补充近期原始来源 |
+| [tackling](../attributes/tackling.md) | pending | 复核第一轮证据，补充近期原始来源 |
+| [aggression](../attributes/aggression.md) | pending | 复核第一轮证据，补充近期原始来源 |
+| [defensive-engagement](../attributes/defensive-engagement.md) | pending | 复核第一轮证据，补充近期原始来源 |
+| [gk-awareness](../attributes/gk-awareness.md) | pending | 复核第一轮证据，补充近期原始来源 |
+| [gk-catching](../attributes/gk-catching.md) | pending | 复核第一轮证据，补充近期原始来源 |
+| [gk-parrying](../attributes/gk-parrying.md) | pending | 复核第一轮证据，补充近期原始来源 |
+| [gk-reflexes](../attributes/gk-reflexes.md) | pending | 复核第一轮证据，补充近期原始来源 |
+| [gk-reach](../attributes/gk-reach.md) | pending | 复核第一轮证据，补充近期原始来源 |
+| [speed](../attributes/speed.md) | pending | 复核第一轮证据，补充近期原始来源 |
+| [acceleration](../attributes/acceleration.md) | pending | 复核第一轮证据，补充近期原始来源 |
+| [kicking-power](../attributes/kicking-power.md) | pending | 复核第一轮证据，补充近期原始来源 |
+| [jumping](../attributes/jumping.md) | pending | 复核第一轮证据，补充近期原始来源 |
+| [physical-contact](../attributes/physical-contact.md) | pending | 复核第一轮证据，补充近期原始来源 |
+| [balance](../attributes/balance.md) | pending | 复核第一轮证据，补充近期原始来源 |
+| [stamina](../attributes/stamina.md) | pending | 复核第一轮证据，补充近期原始来源 |
