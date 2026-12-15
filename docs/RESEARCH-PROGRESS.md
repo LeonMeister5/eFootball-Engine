@@ -2,11 +2,11 @@
 
 本轮目标：26项逐项深度调查；此前第一轮筛查不计入本轮完成数量。状态 pending / partial / researched。researched 表示已完成本轮调查并如实记录证据缺口，不表示所有机制已经证实。
 
-已完成：0/26。每次提交属性成果时同步更新对应行，失败不计数。
+已完成：1/26。每次提交属性成果时同步更新对应行，失败不计数。
 
 | 属性 | 状态 | 版本 / 证据缺口 / 下一步 |
 |---|---|---|
-| [offensive-awareness](../attributes/offensive-awareness.md) | pending | 复核第一轮证据，补充近期原始来源 |
+| [offensive-awareness](../attributes/offensive-awareness.md) | researched | 2026-12-16：官方及两篇原文；联合60/90、等待86/93、目标过渡85/120候选；公式图和当前版复测待补 |
 | [ball-control](../attributes/ball-control.md) | pending | 复核第一轮证据，补充近期原始来源 |
 | [dribbling](../attributes/dribbling.md) | pending | 复核第一轮证据，补充近期原始来源 |
 | [tight-possession](../attributes/tight-possession.md) | pending | 复核第一轮证据，补充近期原始来源 |
