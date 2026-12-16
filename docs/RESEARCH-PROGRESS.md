@@ -2,7 +2,7 @@
 
 本轮目标：26项逐项深度调查；此前第一轮筛查不计入本轮完成数量。状态 pending / partial / researched。researched 表示已完成本轮调查并如实记录证据缺口，不表示所有机制已经证实。
 
-已完成：11/26。每次提交属性成果时同步更新对应行，失败不计数。
+已完成：12/26。每次提交属性成果时同步更新对应行，失败不计数。
 
 | 属性 | 状态 | 版本 / 证据缺口 / 下一步 |
 |---|---|---|
@@ -17,7 +17,7 @@
 | [set-piece-taking](../attributes/set-piece-taking.md) | researched | 2026-12-16：补查珠海原文，指定目标7:3候选、侧旋权重冲突、重抽至120；独立扫描、动作映射及当前版复测待补 |
 | [curl](../attributes/curl.md) | researched | 2026-12-16：补查精准传中、Blitz Curler及Edged Crossing；局部+5及120上限候选；完整函数、独立扫描、侧旋冲突及当前版复测待补 |
 | [defensive-awareness](../attributes/defensive-awareness.md) | researched | 2026-12-16：补查盯人及封堵技能，96技能局部上限、115/120伸展上限候选；联合60/90及116冲突、当前版复测待补 |
-| [tackling](../attributes/tackling.md) | partial | 2026-12-17：铲球60/70/85/100档位、65/85计时、接触误差及技能候选；待补特殊技能、当前版复测及犯规模型 |
+| [tackling](../attributes/tackling.md) | researched | 2026-12-17：补查长距离抢断、Power Tackle、Fortress；局部评分及93/99技能截断候选；当前版复测、动作ID、犯规及完整函数仍缺 |
 | [aggression](../attributes/aggression.md) | pending | 复核第一轮证据，补充近期原始来源 |
 | [defensive-engagement](../attributes/defensive-engagement.md) | pending | 复核第一轮证据，补充近期原始来源 |
 | [gk-awareness](../attributes/gk-awareness.md) | pending | 复核第一轮证据，补充近期原始来源 |
