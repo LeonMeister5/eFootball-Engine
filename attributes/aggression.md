@@ -38,3 +38,21 @@ AGR-01 推导近似式（非原始函数）：R=2+3*clamp((A-60)/35,0,1) 米。�
 证据 A6：wyzzzzzzz，2026-11-14，https://efhub.com/articles/261114_6-player-skills-master-table ，In-Match Attributes / Fortress；领先且下半场或加时，积极性等四项+6，普通比赛属性层99截断、增能另算；版本及样本未知，候选 AGR-06。
 
 缺口：当前版独立扫描、珠海积极性专项原文、AGR-02/03完整函数、AGR-04手控分支、技能与AGR-01输入顺序；下轮优先复核 Long-reach Tackle 与 GK Directing Defence。无数值进入正式优化器。
+
+## 深度调查补充 2026-12-17（researched）
+
+| ID | 机制 | 条件及边界 | 状态 |
+|---|---|---|---|
+| AGR-07 | 长距离抢断技能绕过动作变体限制 | 无技能时目标在朝向60°范围内，积极性参与某类动作变体选择；有技能跳过该限制。含增能；具体属性边界及比较符未知。不可推断AGR-01启动距离上限被解除 | A7 历史候选 |
+| AGR-08 | 门将指挥防守局部属性修正 | 门将拥有技能，队友阵型位置CB/LB/RB，距己方球门线纵向约34.5m以内；手控及AI均适用，无比分时间条件。积极性及防守意识各+2，增能前99截断 | A8 历史候选 |
+| AGR-09 | 防守连携战术 | Klopp双破坏者CMF，参与中场压迫时抢断与积极性提升；具体增量、持续时间、叠加顺序未知 | A9 版本不明候选 |
+
+A7：eFootball Explained, Long-reach Tackle，https://efootballexplained.com/skills/long-reach-tackle/ ，When it applies / Aggression decides if it happens / Booster points per stat；Android 11.1.1（2026-10），访问2026-12-17；作者代码审计报告，原始函数及样本未知。技能的抢断评分和角度增益不等同于积极性加成。
+
+A8：eFootball Explained, GK Directing Defence，https://efootballexplained.com/skills/gk-directing-defence/ ，When it applies / Aggression raised by the skill / The maths；同版本及访问日期，原始函数及样本未知。设A为其他比赛修正后、增能前属性，B为增能，I为技能条件是否成立（0/1），候选式 min(99,A+2I)+B；A≤97完整+2，98仅+1，≥99无增益。97为完整收益末端，99为技能局部收益上限，不是积极性全局上限。与Fortress等技能叠加仍受共同99截断；AGR-01是否读取该技能修正尚未直接确认。
+
+A9：Amadeusz，2026-10-17，The First Defensive Link-up Play: How Does It Perform?，https://efhub.com/articles/261017_1-the-first-defensive-link-up-play-how-does-it-perform ，Jürgen Klopp / My impressions；访问2026-12-17，实际测试版本及样本未知。作者主观比赛观察不构成属性独立扫描。
+
+A10：Konami，2026-12-03，https://www.konami.com/efootball/zh-cn/topic/news/6189 ，移动端游戏修正和调整；确认v6.2.0发布，不能证明历史积极性参数继续有效。
+
+完成本轮调查，保留缺口：当前版独立复测、珠海积极性单变量专项实验、AGR-02/03完整函数、AGR-04手控分支、AGR-07属性边界、AGR-08与AGR-01输入映射、AGR-09具体增量。未发现足够证据支持90以上直接增加犯规的说法，保留A2冲突。所有数值仍不进入正式优化器。
