@@ -15,7 +15,7 @@
 | [finishing](../attributes/finishing.md) | researched | 2026-12-16：补查Snap Strike计时79/84及增能条件；独立复测、公式图片、当前版扫描仍缺 |
 | [heading](../attributes/heading.md) | researched | 2026-12-16：60/90、86动画、联合争顶及技能；99非严格上限，当前版复测及完整函数缺失 |
 | [set-piece-taking](../attributes/set-piece-taking.md) | researched | 2026-12-16：补查珠海原文，指定目标7:3候选、侧旋权重冲突、重抽至120；独立扫描、动作映射及当前版复测待补 |
-| [curl](../attributes/curl.md) | pending | 复核第一轮证据，补充近期原始来源 |
+| [curl](../attributes/curl.md) | partial | 2026-12-16：60/90拐点、70/81/76动作候选、逆足及侧旋冲突；技能原文、独立扫描及当前版复测待补 |
 | [defensive-awareness](../attributes/defensive-awareness.md) | pending | 复核第一轮证据，补充近期原始来源 |
 | [tackling](../attributes/tackling.md) | pending | 复核第一轮证据，补充近期原始来源 |
 | [aggression](../attributes/aggression.md) | pending | 复核第一轮证据，补充近期原始来源 |
