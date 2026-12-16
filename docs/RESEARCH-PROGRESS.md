@@ -17,7 +17,7 @@
 | [set-piece-taking](../attributes/set-piece-taking.md) | researched | 2026-12-16：补查珠海原文，指定目标7:3候选、侧旋权重冲突、重抽至120；独立扫描、动作映射及当前版复测待补 |
 | [curl](../attributes/curl.md) | researched | 2026-12-16：补查精准传中、Blitz Curler及Edged Crossing；局部+5及120上限候选；完整函数、独立扫描、侧旋冲突及当前版复测待补 |
 | [defensive-awareness](../attributes/defensive-awareness.md) | researched | 2026-12-16：补查盯人及封堵技能，96技能局部上限、115/120伸展上限候选；联合60/90及116冲突、当前版复测待补 |
-| [tackling](../attributes/tackling.md) | pending | 复核第一轮证据，补充近期原始来源 |
+| [tackling](../attributes/tackling.md) | partial | 2026-12-17：铲球60/70/85/100档位、65/85计时、接触误差及技能候选；待补特殊技能、当前版复测及犯规模型 |
 | [aggression](../attributes/aggression.md) | pending | 复核第一轮证据，补充近期原始来源 |
 | [defensive-engagement](../attributes/defensive-engagement.md) | pending | 复核第一轮证据，补充近期原始来源 |
 | [gk-awareness](../attributes/gk-awareness.md) | pending | 复核第一轮证据，补充近期原始来源 |
