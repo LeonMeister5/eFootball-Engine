@@ -40,3 +40,22 @@
 
 ### 缺口与后续
 补查 Interception、Track Back 的位置/风格限制及局部截断、第二压迫者计时、Pass Disruptor 的冲刺等待。当前版独立复测、完整函数、动作ID、来源独立性均未知。所有候选暂不进入正式优化器。保留第一轮记录。
+
+## 2026-12-17 补充调查（researched）
+
+版本核查：KONAMI [12月15日公告](https://www.konami.com/efootball/en/topic/news/6234) 预告12月17日全平台 v6.2.1；访问时尚无部署完成证据。以下为同一逆向作者的 Android 11.1.1（2026-10）报告，不是独立复现；访问日2026-12-17，具体测试日、样本量及函数地址 null。
+
+| ID | 机制、条件与候选边界 | 来源 | 状态 |
+|---|---|---|---|
+| defensive-engagement-010 | Interception：线路任务等待在有效DE>=94（有技能）或>=99（无技能）归零，局部收益上限；80时0.22/0.30秒。位置重算技能修正至多一个更新周期，技能加值不跨99；双人夹抢跳过等待。 | DE-E2 | 历史候选 |
+| defensive-engagement-011 | Interception：对盯防对象的传球反应等待乘0.6，独立于DE，99仍有用；线路任务主要由AI执行，手控需辅助设置。 | DE-E2 | 历史候选 |
+| defensive-engagement-012 | Track Back：无位置限制；局部DE+5不跨99，基础回位冲刺距离减少0.5米，附近对手条件下51–64可减少至3米；丢球后5秒内另有盯人距离修正（5至15米），不是同一上抢机制，不能与DE-A1的1.5米直接相加。 | DE-E3 | 历史候选 |
+| defensive-engagement-013 | 第二压迫者（AI）：普通/破坏者基础等待16/14周期，最多减少5/6周期；40–60、60–99、99–120分别贡献10%、80%、10%的减量；60及99为收益拐点候选，取整方式未明确；120为观察端点。破坏者额外选择范围5米，适用CB/LB/RB/DMF/CMF/LMF/RMF，后两位置与游戏文字有差异。 | DE-E4 | 历史候选 |
+| defensive-engagement-014 | 线路冲刺等待：DE50至99普通1.0至0.26秒，Pass Disruptor 0.59至0.11秒；夹抢局部+30并忽略拦截技能修正；完整函数未知。 | DE-E1, DE-E2 | 历史候选 |
+
+来源（均为 eFootball Explained，发表日未知）：
+- DE-E2 [Interception](https://efootballexplained.com/skills/interception/)，Which stats it reads / The maths。
+- DE-E3 [Track Back](https://efootballexplained.com/skills/track-back/)，When it applies / Which stats it reads / Common questions。
+- DE-E4 [The Destroyer](https://efootballexplained.com/playing-styles/the-destroyer/)，The maths / In numbers。
+
+本轮深度调查结束：未确认当前版硬阈值；保留历史候选及官方历史作用证据。当前版独立复测、完整函数、取整规则、团队指令ID、技能叠加及珠海实验实际版本仍缺；不进入正式优化器。原 partial 段保留为历史快照。
