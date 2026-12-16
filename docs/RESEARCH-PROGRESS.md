@@ -12,7 +12,7 @@
 | [tight-possession](../attributes/tight-possession.md) | researched | 2026-12-16：60/90触球拐点、联合动画与储备修正；独立扫描及当前版复测待补 |
 | [low-pass](../attributes/low-pass.md) | researched | 2026-12-16：补查逆足原帖及v5.3.0实验描述；当前版扫描、完整函数、动作ID仍缺 |
 | [lofted-pass](../attributes/lofted-pass.md) | researched | 2026-12-16：补查珠海两篇原文及官方公告；逆足冲突、公式图片、独立扫描及当前版复测待补 |
-| [finishing](../attributes/finishing.md) | pending | 复核第一轮证据，补充近期原始来源 |
+| [finishing](../attributes/finishing.md) | partial | 2026-12-16：珠海原文及专项逆向；60/90拐点、84惊艳计时、头球联合条件、点球公式候选；独立实验及当前版复测待补 |
 | [heading](../attributes/heading.md) | pending | 复核第一轮证据，补充近期原始来源 |
 | [set-piece-taking](../attributes/set-piece-taking.md) | pending | 复核第一轮证据，补充近期原始来源 |
 | [curl](../attributes/curl.md) | pending | 复核第一轮证据，补充近期原始来源 |
