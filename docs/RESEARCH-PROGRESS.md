@@ -2,7 +2,7 @@
 
 本轮目标：26项逐项深度调查；此前第一轮筛查不计入本轮完成数量。状态 pending / partial / researched。researched 表示已完成本轮调查并如实记录证据缺口，不表示所有机制已经证实。
 
-已完成：9/26。每次提交属性成果时同步更新对应行，失败不计数。
+已完成：10/26。每次提交属性成果时同步更新对应行，失败不计数。
 
 | 属性 | 状态 | 版本 / 证据缺口 / 下一步 |
 |---|---|---|
@@ -15,7 +15,7 @@
 | [finishing](../attributes/finishing.md) | researched | 2026-12-16：补查Snap Strike计时79/84及增能条件；独立复测、公式图片、当前版扫描仍缺 |
 | [heading](../attributes/heading.md) | researched | 2026-12-16：60/90、86动画、联合争顶及技能；99非严格上限，当前版复测及完整函数缺失 |
 | [set-piece-taking](../attributes/set-piece-taking.md) | researched | 2026-12-16：补查珠海原文，指定目标7:3候选、侧旋权重冲突、重抽至120；独立扫描、动作映射及当前版复测待补 |
-| [curl](../attributes/curl.md) | partial | 2026-12-16：60/90拐点、70/81/76动作候选、逆足及侧旋冲突；技能原文、独立扫描及当前版复测待补 |
+| [curl](../attributes/curl.md) | researched | 2026-12-16：补查精准传中、Blitz Curler及Edged Crossing；局部+5及120上限候选；完整函数、独立扫描、侧旋冲突及当前版复测待补 |
 | [defensive-awareness](../attributes/defensive-awareness.md) | pending | 复核第一轮证据，补充近期原始来源 |
 | [tackling](../attributes/tackling.md) | pending | 复核第一轮证据，补充近期原始来源 |
 | [aggression](../attributes/aggression.md) | pending | 复核第一轮证据，补充近期原始来源 |
