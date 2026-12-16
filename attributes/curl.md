@@ -35,3 +35,17 @@ C5：[Forensic Lab](https://efootball-lab.com/zh/stats/10)，属性表第10行�
 | curl-009 | C5列80/90/93及侧向力公式，但缺原始数据及单位校验，不足以确认边界 | 证据不足 | C5 属性表 |
 
 完整函数、动作ID、增能适用分支、Blitz Curler/Pinpoint Crossing技能细节及当前v6.2.0独立属性扫描尚缺。下一步查珠海技能原文、技能专项报告及独立实验；不将历史候选录入正式优化器。
+
+## 2026-12-16 补充调查（researched）
+
+C6：[Blitz Curler](https://efootballexplained.com/skills/blitz-curler/)，Android 11.1.1，How it works / Which stats it reads / In numbers；C7：[Pinpoint Crossing](https://efootballexplained.com/skills/pinpoint-crossing/)，同版本，How it works / Which stats it reads；C8：[21技能指南](https://efhub.com/articles/261017_3-17-october-2026-efootball-s-skill-mechanics-cracked-the-complete-guide)，2026-10-17，§19–20，Amadeusz转载wyzzzzzzz研究，实际版本及样本未知。均访问2026-12-16；独立性未确认。
+
+| ID | 机制 | 分类及证据状态 | 出处 |
+|---|---|---|---|
+| curl-010 | 运动战传中局部弧度及空传各+5，增能后加入，弧度修正先于逆足扣减；弧度计算至120封顶 | 历史候选局部上限，不是整体属性上限 | C7 How it works / Which stats it reads |
+| curl-011 | 长传/高空直塞弧线动作需弧度>=81，精准传中时>=76；距离前置条件因动作约26–30米而异 | 历史候选硬阈值，精确动作ID及输入修正顺序未知 | C7 When it applies |
+| curl-012 | Blitz Curler上旋评分在距离<25米、力量>=80%时，弧度60/90/99/120对应1.17/1.92/2.00/2.17；增能仍有收益，最高逆足档扣3 | 历史候选连续收益，90后递减，120仅数据端点 | C6 Which stats it reads / In numbers |
+| curl-013 | Blitz Curler发动需控制射门力量>=50%，另有脚、几何及动作条件；C8报告计划距离<=35米，不能等同距门线距离；无证据证明弧度90是发动条件 | 技能条件而非属性硬阈值；历史候选 | C6 When it applies；C8 §20 |
+| curl-014 | Edged Crossing为专用轨迹分支，不能据此推断固定弧度加成；C8报告计划距离12–32米且踢球前球速<30km/h等条件 | 历史候选技能条件；弧度函数未知 | C8 §19 |
+
+当前v6.2.0独立扫描、完整函数、动作ID及定位球权重冲突仍未解决。Forensic Lab的90必备建议不构成硬阈值证据。完成本轮调查不代表机制证实；不进入正式优化器。
