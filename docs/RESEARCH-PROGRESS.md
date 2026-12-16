@@ -11,7 +11,7 @@
 | [dribbling](../attributes/dribbling.md) | researched | 2026-12-16：60/90拐点、80及联合150动作、99等待上限；评分映射和当前版复测待补 |
 | [tight-possession](../attributes/tight-possession.md) | researched | 2026-12-16：60/90触球拐点、联合动画与储备修正；独立扫描及当前版复测待补 |
 | [low-pass](../attributes/low-pass.md) | researched | 2026-12-16：补查逆足原帖及v5.3.0实验描述；当前版扫描、完整函数、动作ID仍缺 |
-| [lofted-pass](../attributes/lofted-pass.md) | pending | 复核第一轮证据，补充近期原始来源 |
+| [lofted-pass](../attributes/lofted-pass.md) | partial | 2026-12-16：85动作、约104速度误差上限、AI局部上限及轨迹候选；待珠海原文、独立扫描和当前版复核 |
 | [finishing](../attributes/finishing.md) | pending | 复核第一轮证据，补充近期原始来源 |
 | [heading](../attributes/heading.md) | pending | 复核第一轮证据，补充近期原始来源 |
 | [set-piece-taking](../attributes/set-piece-taking.md) | pending | 复核第一轮证据，补充近期原始来源 |
