@@ -34,3 +34,16 @@ S5：[官方 v5.0.0](https://www.konami.com/efootball/en-us/page/v5/versioninfo_
 | set-piece-taking-007 | 运动战不读取该定位球误差；角球、球门球是否属于上述长重启动作尚未映射 | 历史候选/未知 | S1 Common questions |
 
 当前 v6.2.0 尚无独立复测；未找到珠海专项原文，需继续查第一轮 F 原始出处及独立属性扫描。所有数值仅历史候选，不进入正式优化器。硬阈值、严格收益拐点、整体收益上限均未知。
+
+## 2026-12-16 补充调查（researched）
+
+S6：Amadeusz，[Hitting the Post?](https://efhub.com/articles/261030_3-hitting-the-post-it-s-not-bad-luck-the-game-decides)，2026-10-30，原文第1、2节，访问2026-12-16；实际测试版本、平台、样本数、函数地址未知。与S1可能共享逆向依据，不计独立复现。
+
+| ID | 机制 | 状态及来源 |
+|---|---|---|
+| set-piece-taking-008 | 指定接球队友方式（PC/主机）：定位球控制误差，传球属性控制目标区域，最终准确性贡献约7:3；不是精确线性公式 | 历史候选，S6 §1 |
+| set-piece-taking-009 | 力量条方式：脚下力量影响速度，射门及两项传球属性不参与；作者包括角球，但S1尚未确认角球动作映射 | 历史候选/适用范围未解决，S6 §1、S1 Common questions |
+| set-piece-taking-010 | S6按弧度、定位球顺序给出4:6，与S1的6:4相反；保留两种模型，不确定是表述顺序还是实际机制冲突 | 冲突，S6 §1、S1 The maths |
+| set-piece-taking-011 | 门柱重抽概率在99、110、120分别为0.6%、0.08%、0.01%；90为2.6%，与S1约2.5%接近；非进球率，120仅测试端点 | 历史候选，S6 §2表格 |
+
+S7：[官方v6.0.0](https://www.konami.com/efootball/en/page/v6/versioninfo_v6-00)，Gameplay Fixes and Adjustments / Set Piece：力量条和高度输入的准确性机制曾调整；不提供属性数值。S3确认12月3日v6.2.0发布。当前版本复测、独立扫描、完整函数、动作映射及侧旋权重冲突仍缺；硬阈值、严格拐点和上限未知。完成本轮调查，不代表验证机制；不进入优化器。
