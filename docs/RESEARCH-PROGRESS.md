@@ -18,7 +18,7 @@
 | [curl](../attributes/curl.md) | researched | 2026-12-16：补查精准传中、Blitz Curler及Edged Crossing；局部+5及120上限候选；完整函数、独立扫描、侧旋冲突及当前版复测待补 |
 | [defensive-awareness](../attributes/defensive-awareness.md) | researched | 2026-12-16：补查盯人及封堵技能，96技能局部上限、115/120伸展上限候选；联合60/90及116冲突、当前版复测待补 |
 | [tackling](../attributes/tackling.md) | researched | 2026-12-17：补查长距离抢断、Power Tackle、Fortress；局部评分及93/99技能截断候选；当前版复测、动作ID、犯规及完整函数仍缺 |
-| [aggression](../attributes/aggression.md) | pending | 复核第一轮证据，补充近期原始来源 |
+| [aggression](../attributes/aggression.md) | partial | 2026-12-17：60/95启动范围、AI盯人及犯规冲突；技能输入、当前版复测待补 |
 | [defensive-engagement](../attributes/defensive-engagement.md) | pending | 复核第一轮证据，补充近期原始来源 |
 | [gk-awareness](../attributes/gk-awareness.md) | pending | 复核第一轮证据，补充近期原始来源 |
 | [gk-catching](../attributes/gk-catching.md) | pending | 复核第一轮证据，补充近期原始来源 |
