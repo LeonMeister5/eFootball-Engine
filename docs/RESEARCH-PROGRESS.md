@@ -2,7 +2,7 @@
 
 本轮目标：26项逐项深度调查；此前第一轮筛查不计入本轮完成数量。状态 pending / partial / researched。researched 表示已完成本轮调查并如实记录证据缺口，不表示所有机制已经证实。
 
-已完成：18/26。每次提交属性成果时同步更新对应行，失败不计数。
+已完成：19/26。每次提交属性成果时同步更新对应行，失败不计数。
 
 | 属性 | 状态 | 版本 / 证据缺口 / 下一步 |
 |---|---|---|
@@ -24,7 +24,7 @@
 | [gk-catching](../attributes/gk-catching.md) | researched | 2026-12-17：两篇原文及官方；59/90计时、52/67/81/96计数、99速度上限候选；公式图、独立复测及输入顺序待补 |
 | [gk-parrying](../attributes/gk-parrying.md) | researched | 2026-12-17：59/90计时、91调整候选、100评分拐点及40–120出球倍率；方向阈值未证实，当前版复测、公式图及技能交互待补 |
 | [gk-reflexes](../attributes/gk-reflexes.md) | researched | 2026-12-17：历史原文80/85/90/91、距离混合及评分；6.2.1发布确认；近期正文访问受限、点球技能归属待核、独立复测及完整函数缺失 |
-| [gk-reach](../attributes/gk-reach.md) | pending | 复核第一轮证据，补充近期原始来源 |
+| [gk-reach](../attributes/gk-reach.md) | researched | 2026-12-17：历史50/85/91、距离混合与增能；珠海两篇原文确认Block削弱主张；反证正文、公式图及v6.2.1独立复测待补 |
 | [speed](../attributes/speed.md) | pending | 复核第一轮证据，补充近期原始来源 |
 | [acceleration](../attributes/acceleration.md) | pending | 复核第一轮证据，补充近期原始来源 |
 | [kicking-power](../attributes/kicking-power.md) | pending | 复核第一轮证据，补充近期原始来源 |
