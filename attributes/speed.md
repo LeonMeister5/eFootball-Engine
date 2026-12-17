@@ -36,3 +36,16 @@ S20-C：[Threshold Field Guide](https://semin1c.github.io/efootball-threshold-gu
 S20-D：KONAMI，[v6.2.1发布公告](https://www.konami.com/efootball/en/topic/news/6246)，2026-12-17，全平台；未明确披露速度数值函数，不能证明历史函数不变。
 
 待恢复：取得珠海原始实验、核对96–99实际收益与动画上限、复核带球冲突及当前版本；无已证实硬阈值或全局收益上限。
+
+## 2026-12-18 深度调查补充（researched）
+
+| ID | 机制与条件 | 分类 / 状态 | 证据 |
+|---|---|---|---|
+| speed-008 | 固定加速80、静止起跑40米，速度40/80/90/99的计划耗时分别5.80/5.40/5.28/5.24秒；90至99差0.04秒；不是实测 | 历史候选，非阈值 | S20-A，In numbers / Sprint 40 m |
+| speed-009 | v6.0.0无球实验二手整理称96至99仍有收益但斜率较低；10月逆向转载未发现该断点 | benefit_breakpoint 冲突；精确边界、原因未知 | S20-E/F |
+| speed-010 | 8月28日转载描述修改双增能至111，106–110仍线性，99与111对跑；支持超过99仍有收益，但不能证明动画完整实现理论极速 | 历史候选；全局上限未知 | S20-G |
+
+S20-E：[Threshold Field Guide](https://semin1c.github.io/efootball-threshold-guide/)，Speed / Source notebook 04–05，2026-09-27复核；二手整理，v6.0.0，移动端复现未知。
+S20-F：[eFootball School 逆向转载](https://efootball.cz/en/school/9129060a-f7dd-4bba-a52c-3f76cdd2c247-skryta-cisla-skillu-co-odhalila-dekompilace-efootballu)，10. Speed；转述Amadeusz 2026-10-17研究；原始扫描未核，版本精确映射未知。
+S20-G：[Amadeusz 111 Speed 英文转载](https://www.reddit.com/r/Amadeusz/comments/1w0ua91/hits_111_speed_the_first_player_to_reach_this_in/)，2026-08-28，正文106–110及99对111段；原始中文、图像视频、样本量、平台及精确测试版本未独立核实。
+以上访问2026-12-18。官方S20-D再次核实v6.2.1发布，未公布速度函数。无当前版独立复测；带球65:35与几何平均冲突仍未解决，输入映射及动作条件未知。硬阈值与全局收益上限均未知，不将候选写入正式评分。本轮调查结束，保留上述具体缺口。
