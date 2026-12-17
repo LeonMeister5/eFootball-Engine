@@ -25,7 +25,7 @@
 | [gk-parrying](../attributes/gk-parrying.md) | researched | 2026-12-17：59/90计时、91调整候选、100评分拐点及40–120出球倍率；方向阈值未证实，当前版复测、公式图及技能交互待补 |
 | [gk-reflexes](../attributes/gk-reflexes.md) | researched | 2026-12-17：历史原文80/85/90/91、距离混合及评分；6.2.1发布确认；近期正文访问受限、点球技能归属待核、独立复测及完整函数缺失 |
 | [gk-reach](../attributes/gk-reach.md) | researched | 2026-12-17：历史50/85/91、距离混合与增能；珠海两篇原文确认Block削弱主张；反证正文、公式图及v6.2.1独立复测待补 |
-| [speed](../attributes/speed.md) | pending | 复核第一轮证据，补充近期原始来源 |
+| [speed](../attributes/speed.md) | partial | 2026-12-17：历史原文60/90拐点、带球与体力候选已保存；珠海原文、冲突正文及当前版复测待补 |
 | [acceleration](../attributes/acceleration.md) | pending | 复核第一轮证据，补充近期原始来源 |
 | [kicking-power](../attributes/kicking-power.md) | pending | 复核第一轮证据，补充近期原始来源 |
 | [jumping](../attributes/jumping.md) | pending | 复核第一轮证据，补充近期原始来源 |
