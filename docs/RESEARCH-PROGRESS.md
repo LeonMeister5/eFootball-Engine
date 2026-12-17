@@ -23,7 +23,7 @@
 | [gk-awareness](../attributes/gk-awareness.md) | researched | 2026-12-17：新版91等待边界、旧版93/99局部上限、联合90；独立复测、公式图及增能条件待补 |
 | [gk-catching](../attributes/gk-catching.md) | researched | 2026-12-17：两篇原文及官方；59/90计时、52/67/81/96计数、99速度上限候选；公式图、独立复测及输入顺序待补 |
 | [gk-parrying](../attributes/gk-parrying.md) | researched | 2026-12-17：59/90计时、91调整候选、100评分拐点及40–120出球倍率；方向阈值未证实，当前版复测、公式图及技能交互待补 |
-| [gk-reflexes](../attributes/gk-reflexes.md) | pending | 复核第一轮证据，补充近期原始来源 |
+| [gk-reflexes](../attributes/gk-reflexes.md) | partial | 2026-12-17：原文复核80/85/90/91、距离混合及评分；待核近期冲突原文、独立实验及新版适用性 |
 | [gk-reach](../attributes/gk-reach.md) | pending | 复核第一轮证据，补充近期原始来源 |
 | [speed](../attributes/speed.md) | pending | 复核第一轮证据，补充近期原始来源 |
 | [acceleration](../attributes/acceleration.md) | pending | 复核第一轮证据，补充近期原始来源 |
