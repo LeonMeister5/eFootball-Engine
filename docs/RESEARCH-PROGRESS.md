@@ -2,7 +2,7 @@
 
 本轮目标：26项逐项深度调查；此前第一轮筛查不计入本轮完成数量。状态 pending / partial / researched。researched 表示已完成本轮调查并如实记录证据缺口，不表示所有机制已经证实。
 
-已完成：22/26。每次提交属性成果时同步更新对应行，失败不计数。
+已完成：23/26。每次提交属性成果时同步更新对应行，失败不计数。
 
 | 属性 | 状态 | 版本 / 证据缺口 / 下一步 |
 |---|---|---|
@@ -28,7 +28,7 @@
 | [speed](../attributes/speed.md) | researched | 2026-12-18：40米计划耗时、96–99冲突及111转载；原始中文、带球公式、当前版复测仍缺 |
 | [acceleration](../attributes/acceleration.md) | researched | 2026-12-18：60/90拐点、旧88撤回、AI与带球交互；完整函数、原中文及当前版复测缺失 |
 | [kicking-power](../attributes/kicking-power.md) | researched | 2026-12-18：远射线性、动作及逆足局部上限、控制射门斜率冲突；当前版复测、动作映射及体力函数待补 |
-| [jumping](../attributes/jumping.md) | pending | 复核第一轮证据，补充近期原始来源 |
+| [jumping](../attributes/jumping.md) | researched | 2026-12-18：触球高度线性、85侧扑、联合30/172候选；珠海原文、体力函数及当前版独立复测待补 |
 | [physical-contact](../attributes/physical-contact.md) | pending | 复核第一轮证据，补充近期原始来源 |
 | [balance](../attributes/balance.md) | pending | 复核第一轮证据，补充近期原始来源 |
 | [stamina](../attributes/stamina.md) | pending | 复核第一轮证据，补充近期原始来源 |
