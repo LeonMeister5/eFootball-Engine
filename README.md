@@ -12,6 +12,7 @@
 
 - [AI 开发规范](AGENTS.md)
 - [26项原始属性索引](attributes/README.md)
+- [技能机制研究与进度](skills/README.md)
 - [证据规范](evidence/README.md)
 - [阈值分类规范](docs/THRESHOLD-TAXONOMY.md)
 - [评价模型](roles/README.md)
