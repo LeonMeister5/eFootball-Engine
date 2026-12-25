@@ -3,210 +3,288 @@
     "url": "https://efhub.com/articles/260909_2-major-changes-to-how-dribbling-feels",
     "locator": "Scenario 1–3",
     "author": "Amadeusz",
-    "version": null
+    "version": null,
+    "accessed": "2026-12-25",
+    "evidence": "author_report"
   },
   "A4": {
     "url": "https://efhub.com/articles/261019_1-weak-foot-effects-fully-revealed",
     "locator": "Weak Foot Accuracy · penalty table",
     "author": "Amadeusz",
-    "version": null
+    "version": null,
+    "accessed": "2026-12-25",
+    "evidence": "author_report"
   },
   "A5": {
     "url": "https://efhub.com/articles/261019_2-stamina-changes-these-cards-stand-to-benefit",
     "locator": "§1 · stamina",
     "author": "Amadeusz",
-    "version": null
+    "version": null,
+    "accessed": "2026-12-25",
+    "evidence": "author_report"
   },
   "A6": {
     "url": "https://efhub.com/articles/261019_3-passing-and-finishing-the-threshold-is-90-for-both",
     "locator": "Passing and Finishing",
     "author": "Amadeusz",
-    "version": null
+    "version": null,
+    "accessed": "2026-12-25",
+    "evidence": "author_report"
   },
   "A10": {
     "url": "https://efhub.com/articles/261116_1-a-study-of-the-five-goalkeeping-stats",
     "locator": "Goalkeeping stats",
     "author": "Amadeusz",
-    "version": null
+    "version": null,
+    "accessed": "2026-12-25",
+    "evidence": "author_report"
   },
   "A11": {
     "url": "https://efhub.com/articles/261116_2-offensive-awareness-mechanics-explained",
     "locator": "§1–4 · runs and transitions",
     "author": "Amadeusz",
-    "version": null
+    "version": null,
+    "accessed": "2026-12-25",
+    "evidence": "author_report"
   },
   "A14": {
     "url": "https://efhub.com/articles/261205_5-big-nerf-99-gk-reach-now-plays-like-72",
     "locator": "§1–4 · 6.2 comparison",
     "author": "Amadeusz",
-    "version": "6.2"
+    "version": "6.2",
+    "accessed": "2026-12-25",
+    "evidence": "author_report"
   },
   "A15": {
     "url": "https://efhub.com/articles/261207_8-the-mechanic-that-overhauls-defender-builds",
     "locator": "Match-up and man marking",
     "author": "Amadeusz",
-    "version": null
+    "version": null,
+    "accessed": "2026-12-25",
+    "evidence": "author_report"
   },
   "A16": {
     "url": "https://efhub.com/articles/261209_5-have-long-shots-finally-been-nerfed",
     "locator": "v6.2 · goalkeeper positioning",
     "author": "Amadeusz",
-    "version": "6.2"
+    "version": "6.2",
+    "accessed": "2026-12-25",
+    "evidence": "author_report"
   },
   "RE-bc": {
     "url": "https://efootballexplained.com/stats/bc/",
     "author": "eFootball Explained",
     "version": "Android 11.1.1",
-    "locator": "What it does / How it works"
+    "locator": "What it does / How it works",
+    "accessed": "2026-12-25",
+    "evidence": "reported_reverse_engineering"
   },
   "RE-drib": {
     "url": "https://efootballexplained.com/stats/drib/",
     "author": "eFootball Explained",
     "version": "Android 11.1.1",
-    "locator": "What it does / How it works"
+    "locator": "What it does / How it works",
+    "accessed": "2026-12-25",
+    "evidence": "reported_reverse_engineering"
   },
   "RE-tp": {
     "url": "https://efootballexplained.com/stats/tp/",
     "author": "eFootball Explained",
     "version": "Android 11.1.1",
-    "locator": "What it does / How it works"
+    "locator": "What it does / How it works",
+    "accessed": "2026-12-25",
+    "evidence": "reported_reverse_engineering"
   },
   "RE-oa": {
     "url": "https://efootballexplained.com/stats/oa/",
     "author": "eFootball Explained",
     "version": "Android 11.1.1",
-    "locator": "What it does / How it works"
+    "locator": "What it does / How it works",
+    "accessed": "2026-12-25",
+    "evidence": "reported_reverse_engineering"
   },
   "RE-lp": {
     "url": "https://efootballexplained.com/stats/lp/",
     "author": "eFootball Explained",
     "version": "Android 11.1.1",
-    "locator": "What it does / How it works"
+    "locator": "What it does / How it works",
+    "accessed": "2026-12-25",
+    "evidence": "reported_reverse_engineering"
   },
   "RE-lop": {
     "url": "https://efootballexplained.com/stats/lop/",
     "author": "eFootball Explained",
     "version": "Android 11.1.1",
-    "locator": "What it does / How it works"
+    "locator": "What it does / How it works",
+    "accessed": "2026-12-25",
+    "evidence": "reported_reverse_engineering"
   },
   "RE-fin": {
     "url": "https://efootballexplained.com/stats/fin/",
     "author": "eFootball Explained",
     "version": "Android 11.1.1",
-    "locator": "What it does / How it works"
+    "locator": "What it does / How it works",
+    "accessed": "2026-12-25",
+    "evidence": "reported_reverse_engineering"
   },
   "RE-head": {
     "url": "https://efootballexplained.com/stats/head/",
     "author": "eFootball Explained",
     "version": "Android 11.1.1",
-    "locator": "What it does / How it works"
+    "locator": "What it does / How it works",
+    "accessed": "2026-12-25",
+    "evidence": "reported_reverse_engineering"
   },
   "RE-sp": {
     "url": "https://efootballexplained.com/stats/sp/",
     "author": "eFootball Explained",
     "version": "Android 11.1.1",
-    "locator": "What it does / How it works"
+    "locator": "What it does / How it works",
+    "accessed": "2026-12-25",
+    "evidence": "reported_reverse_engineering"
   },
   "RE-curl": {
     "url": "https://efootballexplained.com/stats/curl/",
     "author": "eFootball Explained",
     "version": "Android 11.1.1",
-    "locator": "What it does / How it works"
+    "locator": "What it does / How it works",
+    "accessed": "2026-12-25",
+    "evidence": "reported_reverse_engineering"
   },
   "RE-da": {
     "url": "https://efootballexplained.com/stats/da/",
     "author": "eFootball Explained",
     "version": "Android 11.1.1",
-    "locator": "What it does / How it works"
+    "locator": "What it does / How it works",
+    "accessed": "2026-12-25",
+    "evidence": "reported_reverse_engineering"
   },
   "RE-tack": {
     "url": "https://efootballexplained.com/stats/tack/",
     "author": "eFootball Explained",
     "version": "Android 11.1.1",
-    "locator": "What it does / How it works"
+    "locator": "What it does / How it works",
+    "accessed": "2026-12-25",
+    "evidence": "reported_reverse_engineering"
   },
   "RE-aggr": {
     "url": "https://efootballexplained.com/stats/aggr/",
     "author": "eFootball Explained",
     "version": "Android 11.1.1",
-    "locator": "What it does / How it works"
+    "locator": "What it does / How it works",
+    "accessed": "2026-12-25",
+    "evidence": "reported_reverse_engineering"
   },
   "RE-de": {
     "url": "https://efootballexplained.com/stats/de/",
     "author": "eFootball Explained",
     "version": "Android 11.1.1",
-    "locator": "What it does / How it works"
+    "locator": "What it does / How it works",
+    "accessed": "2026-12-25",
+    "evidence": "reported_reverse_engineering"
   },
   "RE-gka": {
     "url": "https://efootballexplained.com/stats/gka/",
     "author": "eFootball Explained",
     "version": "Android 11.1.1",
-    "locator": "What it does / How it works"
+    "locator": "What it does / How it works",
+    "accessed": "2026-12-25",
+    "evidence": "reported_reverse_engineering"
   },
   "RE-gkc": {
     "url": "https://efootballexplained.com/stats/gkc/",
     "author": "eFootball Explained",
     "version": "Android 11.1.1",
-    "locator": "What it does / How it works"
+    "locator": "What it does / How it works",
+    "accessed": "2026-12-25",
+    "evidence": "reported_reverse_engineering"
   },
   "RE-gkp": {
     "url": "https://efootballexplained.com/stats/gkp/",
     "author": "eFootball Explained",
     "version": "Android 11.1.1",
-    "locator": "What it does / How it works"
+    "locator": "What it does / How it works",
+    "accessed": "2026-12-25",
+    "evidence": "reported_reverse_engineering"
   },
   "RE-gkr": {
     "url": "https://efootballexplained.com/stats/gkr/",
     "author": "eFootball Explained",
     "version": "Android 11.1.1",
-    "locator": "What it does / How it works"
+    "locator": "What it does / How it works",
+    "accessed": "2026-12-25",
+    "evidence": "reported_reverse_engineering"
   },
   "RE-gkreach": {
     "url": "https://efootballexplained.com/stats/gkreach/",
     "author": "eFootball Explained",
     "version": "Android 11.1.1",
-    "locator": "What it does / How it works"
+    "locator": "What it does / How it works",
+    "accessed": "2026-12-25",
+    "evidence": "reported_reverse_engineering"
   },
   "RE-speed": {
     "url": "https://efootballexplained.com/stats/speed/",
     "author": "eFootball Explained",
     "version": "Android 11.1.1",
-    "locator": "What it does / How it works"
+    "locator": "What it does / How it works",
+    "accessed": "2026-12-25",
+    "evidence": "reported_reverse_engineering"
   },
   "RE-accel": {
     "url": "https://efootballexplained.com/stats/accel/",
     "author": "eFootball Explained",
     "version": "Android 11.1.1",
-    "locator": "What it does / How it works"
+    "locator": "What it does / How it works",
+    "accessed": "2026-12-25",
+    "evidence": "reported_reverse_engineering"
   },
   "RE-kp": {
     "url": "https://efootballexplained.com/stats/kp/",
     "author": "eFootball Explained",
     "version": "Android 11.1.1",
-    "locator": "What it does / How it works"
+    "locator": "What it does / How it works",
+    "accessed": "2026-12-25",
+    "evidence": "reported_reverse_engineering"
   },
   "RE-jump": {
     "url": "https://efootballexplained.com/stats/jump/",
     "author": "eFootball Explained",
     "version": "Android 11.1.1",
-    "locator": "What it does / How it works"
+    "locator": "What it does / How it works",
+    "accessed": "2026-12-25",
+    "evidence": "reported_reverse_engineering"
   },
   "RE-pc": {
     "url": "https://efootballexplained.com/stats/pc/",
     "author": "eFootball Explained",
     "version": "Android 11.1.1",
-    "locator": "What it does / How it works"
+    "locator": "What it does / How it works",
+    "accessed": "2026-12-25",
+    "evidence": "reported_reverse_engineering"
   },
   "RE-balance": {
     "url": "https://efootballexplained.com/stats/balance/",
     "author": "eFootball Explained",
     "version": "Android 11.1.1",
-    "locator": "What it does / How it works"
+    "locator": "What it does / How it works",
+    "accessed": "2026-12-25",
+    "evidence": "reported_reverse_engineering"
   },
   "RE-stamina": {
     "url": "https://efootballexplained.com/stats/stamina/",
     "author": "eFootball Explained",
     "version": "Android 11.1.1",
-    "locator": "What it does / How it works"
+    "locator": "What it does / How it works",
+    "accessed": "2026-12-25",
+    "evidence": "reported_reverse_engineering"
+  },
+  "A621": {
+    "author": "Amadeusz",
+    "url": "https://efhub.com/articles/261218_3-everything-new-in-efootball-v6-2-1",
+    "locator": "§5 Game Engine Update",
+    "version": "6.2.1",
+    "accessed": "2026-12-25",
+    "evidence": "author_report"
   }
 }

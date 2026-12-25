@@ -19,7 +19,9 @@
           "source": "RE-speed",
           "section": "What a point buys"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "speed.limit",
@@ -42,7 +44,17 @@
           "source": "RE-speed",
           "section": "The maths"
         }
-      ]
+      ],
+      "unit": "km/h",
+      "outputs": [
+        27.6,
+        30.5,
+        31.9,
+        32.5,
+        33.8
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "speed.ball",
@@ -55,7 +67,10 @@
           "source": "RE-speed",
           "section": "The maths"
         }
-      ]
+      ],
+      "formula_id": "ball_speed",
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "speed.run40",
@@ -73,7 +88,9 @@
           "source": "RE-speed",
           "section": "In numbers"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "speed.fatigue",
@@ -93,8 +110,15 @@
           "source": "A5",
           "section": "§1 · stamina"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     }
   ],
-  "open_question": "99 以上的计划极速能否完全反映在实际位移上？特殊带球模式对应哪个操作？"
+  "open_question": "99 以上的计划极速能否完全反映在实际位移上？特殊带球模式对应哪个操作？",
+  "review": {
+    "target": "6.2.1",
+    "patch_source": "A621",
+    "major_source": null
+  }
 }

@@ -31,6 +31,8 @@ for name in read('order'):
     index.append(f"| [{d['zh']} · {d['en']}]({name}.md) | {d['summary']} |")
     lines = [f"# {d['zh']} · {d['en']}", '', d['summary'], '',
              f"[{src['author']} · {src['version'] or '版本未标明'}]({src['url']}) · [版本对照](../docs/VERSION-PATTERN.md)"]
+    if name in ('gk-awareness', 'gk-reflexes'):
+        lines += ['', '**6.2 改动**　近射预判和响应已调整。下表为调整前的计时。']
     for title, types in [('关键数值', list(labels)[:4]), ('场景与计算', list(labels)[4:])]:
         rows = []
         for m in d['mechanisms']:
@@ -55,6 +57,7 @@ for name in read('order'):
             lines += ['', '## '+title, '', '| 条件 | 类型 | 效果 | 原文章节 |','|---|---|---|---|', *rows]
     lines += ['', '**待查**　'+d['open_question'], '', '[属性索引](README.md)']
     emit(name,lines)
-if len(read('order')) == 26:
-    emit('README',index)
+if len(read('order')) != 26:
+    raise ValueError('Expected 26 attributes')
+emit('README',index)
 print(len(read('order')), 'attributes,',len(seen)-len(read('order')), 'mechanisms')

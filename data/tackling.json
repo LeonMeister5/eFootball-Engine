@@ -25,7 +25,16 @@
           "source": "RE-tack",
           "section": "The maths"
         }
-      ]
+      ],
+      "unit": "ratio",
+      "outputs": [
+        0.97,
+        1,
+        1.05,
+        1.1
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "tackling.timing",
@@ -40,7 +49,9 @@
           "source": "RE-tack",
           "section": "The maths"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "tackling.contact",
@@ -55,7 +66,9 @@
           "source": "RE-tack",
           "section": "The maths"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "tackling.angle",
@@ -72,7 +85,9 @@
           "source": "RE-tack",
           "section": "The maths"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "tackling.pace",
@@ -93,7 +108,9 @@
           "source": "RE-tack",
           "section": "The maths"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "tackling.trap",
@@ -106,8 +123,15 @@
           "source": "RE-tack",
           "section": "The maths"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     }
   ],
-  "open_question": "伸展值的单位和 75 档计时对应的动作阶段尚未定位。"
+  "open_question": "伸展值的单位和 75 档计时对应的动作阶段尚未定位。",
+  "review": {
+    "target": "6.2.1",
+    "patch_source": "A621",
+    "major_source": null
+  }
 }

@@ -19,7 +19,9 @@
           "source": "RE-bc",
           "section": "What a point buys"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "ball-control.animation",
@@ -36,7 +38,9 @@
           "source": "RE-bc",
           "section": "The maths"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "ball-control.recovery",
@@ -57,7 +61,15 @@
           "source": "RE-bc",
           "section": "In numbers"
         }
-      ]
+      ],
+      "unit": "tick",
+      "outputs": [
+        2,
+        1,
+        0
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "ball-control.push",
@@ -76,7 +88,9 @@
           "source": "RE-bc",
           "section": "The maths"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "ball-control.incoming",
@@ -96,7 +110,9 @@
           "source": "RE-bc",
           "section": "How it works"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "ball-control.interception",
@@ -109,7 +125,9 @@
           "source": "RE-bc",
           "section": "The maths"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "ball-control.feint",
@@ -118,13 +136,15 @@
       "values": [
         36
       ],
-      "effect": "假动作触球可能切换处理方式。垂直速度绝对值超过 7.5 km/h 时必切换。技能持有者的触球时间窗按控球 +20 计算。",
+      "effect": "假动作触球可能切换处理方式。垂直速度绝对值超过 7.5 km/h 时必切换。技能持有者的触球时间窗按控球 +20 计算。时间窗约 1–3 周期，随控球拓宽至 100。",
       "evidence": [
         {
           "source": "RE-bc",
           "section": "The maths"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "ball-control.weak-foot",
@@ -141,8 +161,59 @@
           "source": "A4",
           "section": "Weak Foot Accuracy · penalty table"
         }
-      ]
+      ],
+      "status": "conflict",
+      "applicability": "source_build"
+    },
+    {
+      "id": "ball-control.push-sample",
+      "type": "samples",
+      "input": "控球",
+      "values": [
+        60,
+        80,
+        90,
+        99
+      ],
+      "effect": "相对地面来球 60 km/h、球员跑速 20 km/h，第一脚平均额外球速为 8、4、1.9、0 km/h。",
+      "evidence": [
+        {
+          "source": "RE-bc",
+          "section": "In numbers"
+        }
+      ],
+      "unit": "km/h",
+      "outputs": [
+        8,
+        4,
+        1.9,
+        0
+      ],
+      "status": "reported",
+      "applicability": "source_build"
+    },
+    {
+      "id": "ball-control.vision",
+      "type": "benefit_cap",
+      "input": "Visionary Pass 生效时",
+      "values": [
+        99
+      ],
+      "effect": "接球输入加 6，最多加至 99。",
+      "evidence": [
+        {
+          "source": "RE-bc",
+          "section": "The maths"
+        }
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     }
   ],
-  "open_question": "79、84、85 各对应哪一段动画？111 的输入如何叠加？"
+  "open_question": "79、84、85 各对应哪一段动画？111 的输入如何叠加？",
+  "review": {
+    "target": "6.2.1",
+    "patch_source": "A621",
+    "major_source": null
+  }
 }

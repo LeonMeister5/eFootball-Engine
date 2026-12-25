@@ -1,27 +1,23 @@
 # eFootball Engine
 
-独立、证据驱动的 eFootball 国际服属性研究、球员评价与自动加点系统。
+**[查看 26 项属性](attributes/README.md)**　·　[技能索引](skills/README.md)　·　[版本对照](docs/VERSION-PATTERN.md)
 
-目标不是复述第三方研究，而是将可核查证据转化为可计算、可更新、可复用的决策产品。
+查一个数值时，先看它改变哪个动作，再看判定读取哪种属性值。
 
-## 产品流程
+| 想查什么 | 从这里开始 |
+|---|---|
+| 停球、带球极速、转向触球 | [控球](attributes/ball-control.md) · [盘球](attributes/dribbling.md) · [紧密控球](attributes/tight-possession.md) |
+| 93 和 97 分别缩短哪种跑位等待 | [进攻意识](attributes/offensive-awareness.md) |
+| 86 改变哪种头球，85 解锁哪种扑救 | [头球](attributes/heading.md) · [跳跃](attributes/jumping.md) |
+| 盯人更新、伸脚范围、跟防时机 | [防守意识](attributes/defensive-awareness.md) · [抢断](attributes/tackling.md) · [防守参与度](attributes/defensive-engagement.md) |
+| 6.2 改了哪些扑救 | [门将覆盖](attributes/gk-reach.md) · [门将反应](attributes/gk-reflexes.md) |
 
-准确 Card ID + 基础属性 + 培养条件 → 逐属性机制与收益模型 → 位置/角色评价 → 合法加点搜索 → 推荐方案与解释。
+## 如何读数值
 
-## 文档
+解锁判定改变动作资格，收益拐点改变每点收益，收益上限只限表中那项效果。计时按游戏更新周期记录，每周期约 37 毫秒。卡值指来源所说的卡片自身数值，未明确的培养、教练、增能和状态顺序留空。
 
-- [AI 开发规范](AGENTS.md)
-- [26项原始属性索引](attributes/README.md)
-- [技能机制研究与进度](skills/README.md)
-- [证据规范](evidence/README.md)
-- [阈值分类规范](docs/THRESHOLD-TAXONOMY.md)
-- [评价模型](roles/README.md)
-- [加点引擎](engine/README.md)
-- [版本更新流程](docs/VERSION-PATTERN.md)
-- [开发路线](docs/ROADMAP.md)
+2026-12-25 整理。以 Android 11.1.1 的第三方逆向报告为基础，追踪国际服至 v6.2.1。表中为原作者报告值，尚未逐项在当前客户端独立复现。每行可直接打开原文章节所在页。技能仍为旧版初筛。
 
-个人偏好独立维护于 https://github.com/LeonMeister5/eFootball-Personal-Notes 。
+[结构化数据](data/README.md) · [研究进度](docs/RESEARCH-PROGRESS.md) · [研究规则](evidence/README.md) · [开发路线](docs/ROADMAP.md) · [协作规范](AGENTS.md)
 
-当前状态：架构初始化，尚无已验证机制结论、正式评价权重或可运行引擎。
-
-MIT 仅授权本项目有权授权的原创内容；第三方研究和游戏素材保留原权利。
+MIT 仅适用于本项目有权授权的原创内容。第三方研究和游戏素材归原权利人。

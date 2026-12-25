@@ -23,7 +23,9 @@
           "source": "A10",
           "section": "Goalkeeping stats"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "gk-parrying.rating",
@@ -42,7 +44,9 @@
           "source": "RE-gkp",
           "section": "How it works"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "gk-parrying.stretch",
@@ -65,7 +69,17 @@
           "source": "RE-gkp",
           "section": "How it works"
         }
-      ]
+      ],
+      "unit": "ratio",
+      "outputs": [
+        0.9,
+        0.97,
+        1.09,
+        1.12,
+        1.16
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "gk-parrying.direction",
@@ -81,8 +95,15 @@
           "source": "RE-gkp",
           "section": "The maths"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     }
   ],
-  "open_question": "方向参数与实际反弹角、落点之间的映射仍缺。"
+  "open_question": "方向参数与实际反弹角、落点之间的映射仍缺。",
+  "review": {
+    "target": "6.2.1",
+    "patch_source": "A621",
+    "major_source": "A14"
+  }
 }

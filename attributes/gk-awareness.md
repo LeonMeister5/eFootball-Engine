@@ -4,6 +4,8 @@
 
 [eFootball Explained · Android 11.1.1](https://efootballexplained.com/stats/gka/) · [版本对照](../docs/VERSION-PATTERN.md)
 
+**6.2 改动**　近射预判和响应已调整。下表为调整前的计时。
+
 ## 关键数值
 
 | 条件 | 类型 | 效果 | 原文章节 |

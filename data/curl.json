@@ -19,7 +19,9 @@
           "source": "RE-curl",
           "section": "What a point buys"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "curl.bend",
@@ -34,7 +36,9 @@
           "source": "RE-curl",
           "section": "The maths"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "curl.long",
@@ -49,7 +53,9 @@
           "source": "RE-curl",
           "section": "The maths"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "curl.target",
@@ -68,7 +74,9 @@
           "source": "RE-curl",
           "section": "In numbers"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "curl.shot",
@@ -87,7 +95,17 @@
           "source": "RE-curl",
           "section": "In numbers"
         }
-      ]
+      ],
+      "unit": "spin",
+      "outputs": [
+        5.9,
+        7.2,
+        7.8,
+        8,
+        8.4
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "curl.weak",
@@ -104,8 +122,15 @@
           "source": "A4",
           "section": "Weak Foot Accuracy · penalty table"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     }
   ],
-  "open_question": "侧旋数值如何转换为不同球速、距离下的横向位移？"
+  "open_question": "侧旋数值如何转换为不同球速、距离下的横向位移？",
+  "review": {
+    "target": "6.2.1",
+    "patch_source": "A621",
+    "major_source": null
+  }
 }

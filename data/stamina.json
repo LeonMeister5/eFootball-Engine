@@ -21,7 +21,9 @@
           "source": "RE-stamina",
           "section": "What a point buys"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "stamina.tank",
@@ -44,7 +46,17 @@
           "source": "RE-stamina",
           "section": "The maths"
         }
-      ]
+      ],
+      "unit": "ratio",
+      "outputs": [
+        0.8,
+        1,
+        1.22,
+        1.53,
+        2
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "stamina.drain",
@@ -60,7 +72,9 @@
           "source": "RE-stamina",
           "section": "How it works"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "stamina.penalty",
@@ -80,7 +94,9 @@
           "source": "A5",
           "section": "§1 · stamina"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "stamina.injury",
@@ -95,7 +111,9 @@
           "source": "RE-stamina",
           "section": "The maths"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "stamina.reserve",
@@ -110,7 +128,9 @@
           "source": "RE-stamina",
           "section": "The maths"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "stamina.feint",
@@ -127,8 +147,15 @@
           "source": "RE-stamina",
           "section": "The maths"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     }
   ],
-  "open_question": "哪个球队指令会使站立也消耗体力？衰减与状态修正的先后顺序仍缺。"
+  "open_question": "哪个球队指令会使站立也消耗体力？衰减与状态修正的先后顺序仍缺。",
+  "review": {
+    "target": "6.2.1",
+    "patch_source": "A621",
+    "major_source": null
+  }
 }

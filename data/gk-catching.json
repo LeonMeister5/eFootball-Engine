@@ -19,7 +19,9 @@
           "source": "RE-gkc",
           "section": "The maths"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "gk-catching.hold",
@@ -38,7 +40,9 @@
           "source": "RE-gkc",
           "section": "In numbers"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "gk-catching.rating",
@@ -53,7 +57,9 @@
           "source": "RE-gkc",
           "section": "The maths"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "gk-catching.slow",
@@ -68,7 +74,9 @@
           "source": "RE-gkc",
           "section": "The maths"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "gk-catching.cooldown",
@@ -88,8 +96,20 @@
           "source": "RE-gkc",
           "section": "How it works"
         }
-      ]
+      ],
+      "unit": "s",
+      "outputs": [
+        0.37,
+        0.22
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     }
   ],
-  "open_question": "珠海标出的 91 和 100 涉及哪些伸展分支？原图公式待核。"
+  "open_question": "珠海标出的 91 和 100 涉及哪些伸展分支？原图公式待核。",
+  "review": {
+    "target": "6.2.1",
+    "patch_source": "A621",
+    "major_source": "A14"
+  }
 }

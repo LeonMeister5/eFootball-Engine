@@ -12,6 +12,7 @@
 | 卡片自身控球 ≥ **79、84、85** | 解锁判定 | 分档开放部分停球或技巧动作。85 档还需马赛回旋。状态、技能数值加成和增能不计。 | [The maths](https://efootballexplained.com/stats/bc/) |
 | 控球达到 **78、95、111** | 离散变化 | 长停球动作后分别再等 2、1、0 个更新周期，每周期约 37 ms。 | [What a point buys](https://efootballexplained.com/stats/bc/) · [In numbers](https://efootballexplained.com/stats/bc/) |
 | 控球 ≥ **99** | 收益上限 | 重停球额外推球速度归零。仍有方向误差，地面约 ±5°，空中约 ±10°。 | [How it works](https://efootballexplained.com/stats/bc/) · [The maths](https://efootballexplained.com/stats/bc/) |
+| Visionary Pass 生效时 **99** | 收益上限 | 接球输入加 6，最多加至 99。 | [The maths](https://efootballexplained.com/stats/bc/) |
 
 ## 场景与计算
 
@@ -19,8 +20,9 @@
 |---|---|---|---|
 | 控球 **40、99** | 样本 | 队友地滚球的干净停球速度界线从 70 升到 80 km/h，高球从 50 升到 60。反应时间也参与判定。 | [The maths](https://efootballexplained.com/stats/bc/) · [How it works](https://efootballexplained.com/stats/bc/) |
 | 对手最后触球 | 交互 | 控球决定能否停稳，地滚球界线为 50–60 km/h。抢断决定第一脚把球推出多远。 | [The maths](https://efootballexplained.com/stats/bc/) |
-| 球速 km/h > **36** | 场景条件 | 假动作触球可能切换处理方式。垂直速度绝对值超过 7.5 km/h 时必切换。技能持有者的触球时间窗按控球 +20 计算。 | [The maths](https://efootballexplained.com/stats/bc/) |
+| 球速 km/h > **36** | 场景条件 | 假动作触球可能切换处理方式。垂直速度绝对值超过 7.5 km/h 时必切换。技能持有者的触球时间窗按控球 +20 计算。时间窗约 1–3 周期，随控球拓宽至 100。 | [The maths](https://efootballexplained.com/stats/bc/) |
 | 逆足精度 1 至 4 档 | 来源分歧 | 逆向页给出扣 20、13、6、0 点。珠海的停球表为 7、4、2、0，前一组在其表中对应盘球。两组分开保留。 | [The maths](https://efootballexplained.com/stats/bc/) · [Weak Foot Accuracy · penalty table](https://efhub.com/articles/261019_1-weak-foot-effects-fully-revealed) |
+| 控球 **60、80、90、99** | 样本 | 相对地面来球 60 km/h、球员跑速 20 km/h，第一脚平均额外球速为 8、4、1.9、0 km/h。 | [In numbers](https://efootballexplained.com/stats/bc/) |
 
 **待查**　79、84、85 各对应哪一段动画？111 的输入如何叠加？
 

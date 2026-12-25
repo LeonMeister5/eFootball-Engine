@@ -18,7 +18,9 @@
           "source": "A11",
           "section": "§1–4 · runs and transitions"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "offensive-awareness.support",
@@ -33,7 +35,9 @@
           "source": "RE-oa",
           "section": "How it works"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "offensive-awareness.run",
@@ -48,7 +52,9 @@
           "source": "RE-oa",
           "section": "How it works"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "offensive-awareness.ticks",
@@ -71,7 +77,17 @@
           "source": "RE-oa",
           "section": "How it works"
         }
-      ]
+      ],
+      "unit": "tick",
+      "outputs": [
+        27,
+        17,
+        8,
+        4,
+        0
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "offensive-awareness.restart",
@@ -86,7 +102,9 @@
           "source": "RE-oa",
           "section": "The maths"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "offensive-awareness.transition",
@@ -105,7 +123,9 @@
           "source": "A11",
           "section": "§1–4 · runs and transitions"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "offensive-awareness.run-acceleration",
@@ -125,8 +145,15 @@
           "source": "A11",
           "section": "§1–4 · runs and transitions"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     }
   ],
-  "open_question": "珠海的反击候选与逆向页的支援跑位是否同一分支？补射等待图未读出。"
+  "open_question": "珠海的反击候选与逆向页的支援跑位是否同一分支？补射等待图未读出。",
+  "review": {
+    "target": "6.2.1",
+    "patch_source": "A621",
+    "major_source": null
+  }
 }

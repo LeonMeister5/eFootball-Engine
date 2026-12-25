@@ -23,7 +23,9 @@
           "source": "RE-drib",
           "section": "In numbers"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "dribbling.tricks",
@@ -38,7 +40,9 @@
           "source": "RE-drib",
           "section": "The maths"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "dribbling.evasion",
@@ -53,7 +57,9 @@
           "source": "RE-drib",
           "section": "The maths"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "dribbling.planning",
@@ -68,14 +74,16 @@
           "source": "RE-drib",
           "section": "The maths"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "dribbling.speed-score",
       "type": "formula",
       "input": "速度评分 × 盘球评分",
       "values": [],
-      "effect": "带球极速取决于两项内部评分乘积的平方根。速度/盘球为 90/70 时约 28.43 km/h，80/80 时约 28.70 km/h。",
+      "effect": "带球极速 = 26.5 + 6 × √(速度评分 × 盘球评分) − 1.8 km/h。特殊模式仅扣 0.75。速度/盘球 90/70 约 28.43 km/h，80/80 约 28.70 km/h。",
       "evidence": [
         {
           "source": "RE-drib",
@@ -84,8 +92,15 @@
         {
           "source": "RE-drib",
           "section": "In numbers"
+        },
+        {
+          "source": "RE-speed",
+          "section": "Speed · The maths"
         }
-      ]
+      ],
+      "formula_id": "ball_speed",
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "dribbling.speed-90",
@@ -104,7 +119,17 @@
           "source": "RE-drib",
           "section": "In numbers"
         }
-      ]
+      ],
+      "unit": "km/h",
+      "outputs": [
+        27.1,
+        29.4,
+        30.1,
+        30.4,
+        31
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "dribbling.feint",
@@ -121,7 +146,9 @@
           "source": "RE-drib",
           "section": "The maths"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "dribbling.pickup",
@@ -138,8 +165,32 @@
           "source": "A0",
           "section": "Scenario 1–3"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
+    },
+    {
+      "id": "dribbling.reserve",
+      "type": "condition",
+      "input": "冲刺储备 % ≤",
+      "values": [
+        80
+      ],
+      "effect": "假动作速度计算先扣 25 点盘球，耗尽时扣 50，再应用技能修正。",
+      "evidence": [
+        {
+          "source": "RE-drib",
+          "section": "The maths"
+        }
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     }
   ],
-  "open_question": "三种技巧动画的名称、评分映射和实跑加速度的变化量尚缺。"
+  "open_question": "三种技巧动画的名称、评分映射和实跑加速度的变化量尚缺。",
+  "review": {
+    "target": "6.2.1",
+    "patch_source": "A621",
+    "major_source": "A14"
+  }
 }

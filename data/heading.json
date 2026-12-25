@@ -23,7 +23,9 @@
           "source": "A6",
           "section": "Passing and Finishing"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "heading.angled",
@@ -38,7 +40,9 @@
           "source": "RE-head",
           "section": "The maths"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "heading.priority",
@@ -53,7 +57,9 @@
           "source": "RE-head",
           "section": "The maths"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "heading.speed",
@@ -71,7 +77,16 @@
           "source": "RE-head",
           "section": "In numbers"
         }
-      ]
+      ],
+      "unit": "km/h",
+      "outputs": [
+        1.3,
+        8.1,
+        10,
+        15.2
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "heading.contest",
@@ -87,7 +102,9 @@
           "source": "RE-head",
           "section": "The maths"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "heading.running",
@@ -103,8 +120,15 @@
           "source": "RE-head",
           "section": "The maths"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     }
   ],
-  "open_question": "对抗差值溢出的实际可达范围、极端身高和技能叠加顺序待核。"
+  "open_question": "对抗差值溢出的实际可达范围、极端身高和技能叠加顺序待核。",
+  "review": {
+    "target": "6.2.1",
+    "patch_source": "A621",
+    "major_source": "A14"
+  }
 }

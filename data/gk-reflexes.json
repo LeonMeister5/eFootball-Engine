@@ -16,9 +16,11 @@
       "evidence": [
         {
           "source": "RE-gkr",
-          "section": "In numbers"
+          "section": "Step"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "recheck_6.2"
     },
     {
       "id": "gk-reflexes.test",
@@ -33,7 +35,9 @@
           "source": "RE-gkr",
           "section": "The maths"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "recheck_6.2"
     },
     {
       "id": "gk-reflexes.timing",
@@ -52,7 +56,9 @@
           "source": "A10",
           "section": "Goalkeeping stats"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "recheck_6.2"
     },
     {
       "id": "gk-reflexes.window",
@@ -71,7 +77,9 @@
           "source": "A10",
           "section": "Goalkeeping stats"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "recheck_6.2"
     },
     {
       "id": "gk-reflexes.distance",
@@ -81,14 +89,46 @@
         8,
         20
       ],
-      "effect": "8 米内取反应，8–20 米混合反应与覆盖，20 米起取覆盖。近距离旧版 40、99、120 最快约 100、63、50 ms。",
+      "effect": "8 米内取反应，8–20 米混合反应与覆盖，20 米起取覆盖。",
+      "evidence": [
+        {
+          "source": "RE-gkr",
+          "section": "What it does"
+        }
+      ],
+      "status": "reported",
+      "applicability": "recheck_6.2"
+    },
+    {
+      "id": "gk-reflexes.near",
+      "type": "samples",
+      "input": "旧版 8 米内，反应",
+      "values": [
+        40,
+        99,
+        120
+      ],
+      "effect": "最快响应约 100、63、50 ms。",
       "evidence": [
         {
           "source": "RE-gkr",
           "section": "How it works"
         }
-      ]
+      ],
+      "unit": "ms",
+      "outputs": [
+        100,
+        63,
+        50
+      ],
+      "status": "reported",
+      "applicability": "recheck_6.2"
     }
   ],
-  "open_question": "6.2 近射更新后的最短响应曲线待复测。珠海 69 档的选型条件未从图中读出。"
+  "open_question": "6.2 近射更新后的最短响应曲线待复测。珠海 69 档的选型条件未从图中读出。",
+  "review": {
+    "target": "6.2.1",
+    "patch_source": "A621",
+    "major_source": "A14"
+  }
 }

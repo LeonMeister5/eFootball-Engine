@@ -19,7 +19,9 @@
           "source": "RE-tp",
           "section": "What a point buys"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "tight-possession.interval",
@@ -38,7 +40,17 @@
           "source": "RE-tp",
           "section": "In numbers"
         }
-      ]
+      ],
+      "unit": "ms",
+      "outputs": [
+        229,
+        200,
+        185,
+        180,
+        167
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "tight-possession.straight",
@@ -53,7 +65,9 @@
           "source": "RE-tp",
           "section": "How it works"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "tight-possession.turn",
@@ -69,7 +83,9 @@
           "source": "RE-tp",
           "section": "The maths"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "tight-possession.animation",
@@ -80,13 +96,25 @@
         80,
         99
       ],
-      "effect": "部分盘带动画播放速度为 95%、104%、115%，不计增能。冲刺储备低于 20% 时每少 1 个百分点，两项各扣 1 点。",
+      "effect": "部分盘带动画播放速度为 95%、104%、115%，不计增能。冲刺储备低于 20% 时每少 1 个百分点，两项各扣 1 点。该加速效果在平均值 99 封顶。",
       "evidence": [
         {
           "source": "RE-tp",
           "section": "The maths"
+        },
+        {
+          "source": "RE-accel",
+          "section": "Acceleration · The maths"
         }
-      ]
+      ],
+      "unit": "percent",
+      "outputs": [
+        95,
+        104,
+        115
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "tight-possession.burst",
@@ -101,8 +129,33 @@
           "source": "RE-tp",
           "section": "The maths"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
+    },
+    {
+      "id": "tight-possession.slow-turn",
+      "type": "samples",
+      "input": "慢带转向 45°–67°，紧密控球",
+      "values": [
+        40,
+        99
+      ],
+      "effect": "触球间隔由 0.49 降至 0.40 秒。",
+      "evidence": [
+        {
+          "source": "RE-tp",
+          "section": "How it works"
+        }
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     }
   ],
-  "open_question": "哪种模式改读盘球？新增高频盘带技能如何改变间隔？"
+  "open_question": "哪种模式改读盘球？新增高频盘带技能如何改变间隔？",
+  "review": {
+    "target": "6.2.1",
+    "patch_source": "A621",
+    "major_source": "A14"
+  }
 }

@@ -23,7 +23,9 @@
           "source": "A6",
           "section": "Passing and Finishing"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "lofted-pass.motion",
@@ -38,7 +40,9 @@
           "source": "RE-lop",
           "section": "The maths"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "lofted-pass.cross",
@@ -53,7 +57,9 @@
           "source": "RE-lop",
           "section": "The maths"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "lofted-pass.run",
@@ -68,7 +74,9 @@
           "source": "RE-lop",
           "section": "The maths"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "lofted-pass.error",
@@ -87,7 +95,17 @@
           "source": "RE-lop",
           "section": "In numbers"
         }
-      ]
+      ],
+      "unit": "deg",
+      "outputs": [
+        4.94,
+        2.31,
+        1.84,
+        1.5,
+        1.31
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "lofted-pass.height",
@@ -104,8 +122,15 @@
           "source": "RE-lop",
           "section": "The maths"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     }
   ],
-  "open_question": "传球距离和角度如何共同修正最高点？"
+  "open_question": "传球距离和角度如何共同修正最高点？",
+  "review": {
+    "target": "6.2.1",
+    "patch_source": "A621",
+    "major_source": "A14"
+  }
 }

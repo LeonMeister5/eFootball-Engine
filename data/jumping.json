@@ -22,7 +22,9 @@
           "source": "A10",
           "section": "Goalkeeping stats"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "jumping.target",
@@ -37,7 +39,9 @@
           "source": "RE-jump",
           "section": "The maths"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "jumping.running",
@@ -53,7 +57,9 @@
           "source": "RE-jump",
           "section": "How it works"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "jumping.height",
@@ -75,7 +81,16 @@
           "source": "RE-jump",
           "section": "In numbers"
         }
-      ]
+      ],
+      "unit": "m",
+      "outputs": [
+        2.17,
+        2.39,
+        2.6,
+        2.76
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "jumping.keeper",
@@ -92,8 +107,15 @@
           "source": "RE-jump",
           "section": "The maths"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     }
   ],
-  "open_question": "哪些头球动作强制使用小跳？高球伸手界线如何按身高缩放？"
+  "open_question": "哪些头球动作强制使用小跳？高球伸手界线如何按身高缩放？",
+  "review": {
+    "target": "6.2.1",
+    "patch_source": "A621",
+    "major_source": null
+  }
 }

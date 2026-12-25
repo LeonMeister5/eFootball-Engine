@@ -23,7 +23,9 @@
           "source": "A6",
           "section": "Passing and Finishing"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "finishing.snap",
@@ -38,7 +40,9 @@
           "source": "RE-fin",
           "section": "The maths"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "finishing.windup",
@@ -53,7 +57,9 @@
           "source": "RE-fin",
           "section": "The maths"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "finishing.clean",
@@ -72,7 +78,17 @@
           "source": "RE-fin",
           "section": "In numbers"
         }
-      ]
+      ],
+      "unit": "deg",
+      "outputs": [
+        3.4,
+        2.6,
+        2.5,
+        2.4,
+        2.2
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "finishing.mishit",
@@ -88,7 +104,9 @@
           "source": "RE-fin",
           "section": "The maths"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "finishing.header",
@@ -101,8 +119,15 @@
           "source": "RE-fin",
           "section": "The maths"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     }
   ],
-  "open_question": "哪种手动射门设置关闭踢呲判定？比赛全局加成在哪些模式生效？"
+  "open_question": "哪种手动射门设置关闭踢呲判定？比赛全局加成在哪些模式生效？",
+  "review": {
+    "target": "6.2.1",
+    "patch_source": "A621",
+    "major_source": "A14"
+  }
 }

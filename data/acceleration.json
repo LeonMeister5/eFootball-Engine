@@ -23,7 +23,9 @@
           "source": "RE-accel",
           "section": "In numbers"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "acceleration.dribble",
@@ -38,7 +40,9 @@
           "source": "RE-accel",
           "section": "The maths"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "acceleration.phase",
@@ -54,7 +58,9 @@
           "source": "RE-accel",
           "section": "How it works"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "acceleration.standing",
@@ -73,7 +79,17 @@
           "source": "RE-accel",
           "section": "In numbers"
         }
-      ]
+      ],
+      "unit": "s",
+      "outputs": [
+        3.2,
+        2.56,
+        2.31,
+        2.22,
+        2.04
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "acceleration.assigned",
@@ -90,7 +106,9 @@
           "source": "A15",
           "section": "Match-up and man marking"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "acceleration.burst",
@@ -105,8 +123,15 @@
           "source": "RE-accel",
           "section": "The maths"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     }
   ],
-  "open_question": "手控球员何时进入系统指派的加速分支？三段推力系数待核。"
+  "open_question": "手控球员何时进入系统指派的加速分支？三段推力系数待核。",
+  "review": {
+    "target": "6.2.1",
+    "patch_source": "A621",
+    "major_source": null
+  }
 }

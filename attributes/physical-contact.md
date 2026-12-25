@@ -12,6 +12,7 @@
 | 冲刺持球，己方领先至少 **0、15、30** | 解锁判定 | 从后方、侧面、正面承受挑战分别需要这些差值。来向角度分界为 90° 和 67.5°，还须通过平衡检查。 | [In numbers](https://efootballexplained.com/stats/pc/) · [The maths](https://efootballexplained.com/stats/pc/) |
 | 卡值 ≥ **85** | 解锁判定 | 一种长传战术选择支点中锋还需身高至少 185 cm、距离 20–47 米。 | [The maths](https://efootballexplained.com/stats/pc/) |
 | 己方领先 ≥ **20** | 收益上限 | 受压强力出球的该项球速损失归零。球速 ≥120 km/h 时持平损失 8.5%，落后至少 20 点损失 17%。75 km/h 时无损失。 | [The maths](https://efootballexplained.com/stats/pc/) |
+| 按差值分摊碰撞，领先达到 **30** | 收益上限 | 差值从 −30 到 +30，每领先一点少承受一个百分点的推力，两端为 80% 和 20%。持球比例分摊另算。 | [In numbers](https://efootballexplained.com/stats/pc/) |
 
 ## 场景与计算
 

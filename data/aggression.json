@@ -22,7 +22,9 @@
           "source": "RE-aggr",
           "section": "In numbers"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "aggression.range",
@@ -41,7 +43,9 @@
           "source": "RE-aggr",
           "section": "In numbers"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "aggression.loose",
@@ -58,7 +62,9 @@
           "source": "RE-aggr",
           "section": "The maths"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "aggression.mark",
@@ -75,8 +81,21 @@
           "source": "RE-aggr",
           "section": "The maths"
         }
-      ]
+      ],
+      "unit": "m",
+      "outputs": [
+        10,
+        4,
+        1
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     }
   ],
-  "open_question": "手动施压指令启用时，积极性对跑速的贡献有多大？"
+  "open_question": "手动施压指令启用时，积极性对跑速的贡献有多大？",
+  "review": {
+    "target": "6.2.1",
+    "patch_source": "A621",
+    "major_source": null
+  }
 }

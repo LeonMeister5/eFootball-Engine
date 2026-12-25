@@ -17,10 +17,11 @@
 
 | 条件 | 类型 | 效果 | 原文章节 |
 |---|---|---|---|
-| 速度评分 × 盘球评分 | 计算 | 带球极速取决于两项内部评分乘积的平方根。速度/盘球为 90/70 时约 28.43 km/h，80/80 时约 28.70 km/h。 | [How it works](https://efootballexplained.com/stats/drib/) · [In numbers](https://efootballexplained.com/stats/drib/) |
+| 速度评分 × 盘球评分 | 计算 | 带球极速 = 26.5 + 6 × √(速度评分 × 盘球评分) − 1.8 km/h。特殊模式仅扣 0.75。速度/盘球 90/70 约 28.43 km/h，80/80 约 28.70 km/h。 | [How it works](https://efootballexplained.com/stats/drib/) · [In numbers](https://efootballexplained.com/stats/drib/) · [Speed · The maths](https://efootballexplained.com/stats/speed/) |
 | 速度固定 90，盘球 **60、80、90、99、120** | 样本 | 带球极速依次为 27.1、29.4、30.1、30.4、31.0 km/h。 | [In numbers](https://efootballexplained.com/stats/drib/) |
 | 身高 180 cm，盘球 **40、99、120** | 交互 | 假动作播放速度约为标准的 102%、117%、122%。对应技巧技能通常按 +20，部分基础版缺技能按 −20，普通踩单车不扣。 | [The maths](https://efootballexplained.com/stats/drib/) |
 | 带球起步 | 交互 | 触球规划用加速和盘球评分的几何平均，跑动主路径单读加速。珠海测得跨代引擎起步前 10 米少用 6 帧。 | [The maths](https://efootballexplained.com/stats/drib/) · [Scenario 1–3](https://efhub.com/articles/260909_2-major-changes-to-how-dribbling-feels) |
+| 冲刺储备 % ≤ **80** | 场景条件 | 假动作速度计算先扣 25 点盘球，耗尽时扣 50，再应用技能修正。 | [The maths](https://efootballexplained.com/stats/drib/) |
 
 **待查**　三种技巧动画的名称、评分映射和实跑加速度的变化量尚缺。
 

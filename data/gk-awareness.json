@@ -20,7 +20,9 @@
           "source": "RE-gka",
           "section": "What a point buys"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "recheck_6.2"
     },
     {
       "id": "gk-awareness.early",
@@ -40,7 +42,9 @@
           "source": "RE-gka",
           "section": "The maths"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "recheck_6.2"
     },
     {
       "id": "gk-awareness.lead",
@@ -55,7 +59,9 @@
           "source": "RE-gka",
           "section": "The maths"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "recheck_6.2"
     },
     {
       "id": "gk-awareness.position",
@@ -74,7 +80,9 @@
           "source": "A10",
           "section": "Goalkeeping stats"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "recheck_6.2"
     },
     {
       "id": "gk-awareness.rush",
@@ -92,7 +100,16 @@
           "source": "RE-gka",
           "section": "The maths"
         }
-      ]
+      ],
+      "unit": "s",
+      "outputs": [
+        0.48,
+        0.3,
+        0.22,
+        0.11
+      ],
+      "status": "reported",
+      "applicability": "recheck_6.2"
     },
     {
       "id": "gk-awareness.accel",
@@ -109,8 +126,15 @@
           "source": "A10",
           "section": "Goalkeeping stats"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "recheck_6.2"
     }
   ],
-  "open_question": "6.2 调整近射预判后，哪些提前移动档位仍在使用？"
+  "open_question": "6.2 调整近射预判后，哪些提前移动档位仍在使用？",
+  "review": {
+    "target": "6.2.1",
+    "patch_source": "A621",
+    "major_source": "A14"
+  }
 }

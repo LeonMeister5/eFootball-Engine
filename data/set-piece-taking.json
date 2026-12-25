@@ -18,7 +18,9 @@
           "source": "RE-sp",
           "section": "The maths"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "set-piece-taking.chance",
@@ -40,7 +42,16 @@
           "source": "RE-sp",
           "section": "In numbers"
         }
-      ]
+      ],
+      "unit": "percent",
+      "outputs": [
+        57,
+        11,
+        2.5,
+        1
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "set-piece-taking.strike",
@@ -62,7 +73,9 @@
           "source": "RE-sp",
           "section": "In numbers"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "set-piece-taking.penalty",
@@ -75,7 +88,9 @@
           "source": "RE-sp",
           "section": "The maths"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "set-piece-taking.spin",
@@ -88,8 +103,15 @@
           "source": "RE-sp",
           "section": "The maths"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     }
   ],
-  "open_question": "角球和球门球对应哪些重开球类别？重抽概率的完整函数未公开。"
+  "open_question": "角球和球门球对应哪些重开球类别？重抽概率的完整函数未公开。",
+  "review": {
+    "target": "6.2.1",
+    "patch_source": "A621",
+    "major_source": null
+  }
 }

@@ -18,7 +18,9 @@
           "source": "RE-gkreach",
           "section": "The maths"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "recheck_6.2"
     },
     {
       "id": "gk-reach.timing",
@@ -38,7 +40,9 @@
           "source": "A10",
           "section": "Goalkeeping stats"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "recheck_6.2"
     },
     {
       "id": "gk-reach.block62",
@@ -59,7 +63,9 @@
           "source": "A16",
           "section": "v6.2 · goalkeeper positioning"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "6.2_block_update"
     },
     {
       "id": "gk-reach.dive",
@@ -79,7 +85,18 @@
           "source": "RE-gkreach",
           "section": "How it works"
         }
-      ]
+      ],
+      "unit": "ratio",
+      "outputs": [
+        0.94,
+        1,
+        1.08,
+        1.09,
+        1.12,
+        1.16
+      ],
+      "status": "reported",
+      "applicability": "recheck_6.2"
     },
     {
       "id": "gk-reach.far",
@@ -94,8 +111,15 @@
           "source": "RE-gkreach",
           "section": "The maths"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "recheck_6.2"
     }
   ],
-  "open_question": "6.2 封堵新旧公式图待核。侧扑与封堵的选型边界仍缺。"
+  "open_question": "6.2 封堵新旧公式图待核。侧扑与封堵的选型边界仍缺。",
+  "review": {
+    "target": "6.2.1",
+    "patch_source": "A621",
+    "major_source": "A14"
+  }
 }

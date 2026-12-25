@@ -28,7 +28,19 @@
           "source": "RE-da",
           "section": "In numbers"
         }
-      ]
+      ],
+      "unit": "tick",
+      "outputs": [
+        10,
+        8,
+        6,
+        4,
+        3,
+        2,
+        1
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "defensive-awareness.block",
@@ -43,7 +55,9 @@
           "source": "RE-da",
           "section": "The maths"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "defensive-awareness.retry",
@@ -58,7 +72,9 @@
           "source": "RE-da",
           "section": "The maths"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "defensive-awareness.reaction",
@@ -73,7 +89,9 @@
           "source": "RE-da",
           "section": "The maths"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "defensive-awareness.reach",
@@ -96,7 +114,9 @@
           "source": "RE-da",
           "section": "The maths"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "defensive-awareness.skills",
@@ -109,7 +129,9 @@
           "source": "RE-da",
           "section": "The maths"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     },
     {
       "id": "defensive-awareness.mark-speed",
@@ -126,8 +148,15 @@
           "source": "A15",
           "section": "Match-up and man marking"
         }
-      ]
+      ],
+      "status": "reported",
+      "applicability": "source_build"
     }
   ],
-  "open_question": "系统如何选中对位防守人？二次封堵搜索窗口缩短的净效果待测。"
+  "open_question": "系统如何选中对位防守人？二次封堵搜索窗口缩短的净效果待测。",
+  "review": {
+    "target": "6.2.1",
+    "patch_source": "A621",
+    "major_source": null
+  }
 }
