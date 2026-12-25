@@ -1,45 +1,24 @@
-# 守门员覆盖 / GK Reach
+# 守门员覆盖 · GK Reach
 
-- 稳定属性 ID：gk-reach
-- 目标版本：v6.2.0（2026-12-15）
-- 研究状态：第一轮证据筛查；未完成当前版本验证
+守门员覆盖影响侧扑伸展、远射最低反应时间和部分近身动作。6.2 单独削弱了封堵动作中的覆盖加成。
 
-## 独立结论
+[eFootball Explained · Android 11.1.1](https://efootballexplained.com/stats/gkreach/) · [版本对照](../docs/VERSION-PATTERN.md)
 
-| 结论 ID | 类型 | 内容 | 出处 | 状态 |
-|---|---|---|---|---|
-| gk-reach-001 | 作用 | 部分扑救动作允许向球调整的范围及时间。 | [G](../evidence/first-pass-2026-12-15.md#g) | 逆向报告待复核 |
-| gk-reach-002 | 断点 | 伸手捞球动作91、100；身体封堵动作90、100。 | [G](../evidence/first-pass-2026-12-15.md#g) | 候选断点 |
+## 关键数值
 
-## 阈值与收益模型
+| 条件 | 类型 | 效果 | 原文章节 |
+|---|---|---|---|
+| 覆盖 ≥ **85** | 解锁判定 | 近身球多一种扑救动作。 | [The maths](https://efootballexplained.com/stats/gkreach/) |
+| 覆盖达到 **50、91** | 离散变化 | 侧扑额外等待由 2 周期变为 1、0 周期。90 → 91 时侧扑评分由 87 跳到 91。 | [What a point buys](https://efootballexplained.com/stats/gkreach/) · [Goalkeeping stats](https://efhub.com/articles/261116_1-a-study-of-the-five-goalkeeping-stats) |
 
-不同扑救动作和身高模型不可混用。
+## 场景与计算
 
-本轮未录入可直接供优化器使用的数值函数。来源发表日期不等同于实际测试版本；除官方注明版本外均待确认。候选断点不是正式推荐目标。
+| 条件 | 类型 | 效果 | 原文章节 |
+|---|---|---|---|
+| 6.2 封堵覆盖 **90、95、99** | 样本 | 珠海报告封堵加成减半，约相当于旧版 67、70、72。仅限张开身体封堵，不能换算到侧扑。 | [§1–4 · 6.2 comparison](https://efhub.com/articles/261205_5-big-nerf-99-gk-reach-now-plays-like-72) · [v6.2 · goalkeeper positioning](https://efhub.com/articles/261209_5-have-long-shots-finally-been-nerfed) |
+| 侧扑覆盖 **40、63、90、91、99、120** | 样本 | 最大伸展倍率约为 0.94、1、1.08、1.09、1.12、1.16。 | [How it works](https://efootballexplained.com/stats/gkreach/) |
+| 来球距离 ≥ 米 **20** | 场景条件 | 最低反应时间改读覆盖。8–20 米混合覆盖与反应。 | [The maths](https://efootballexplained.com/stats/gkreach/) |
 
-## 2026-12-17 深度调查（目标 v6.2.1）
+**待查**　6.2 封堵新旧公式图待核。侧扑与封堵的选型边界仍缺。
 
-保留上方第一轮记录；以下为独立机制，均不直接进入正式优化器。官方确认 2026-12-17 发布 v6.2.1（全设备），未公开覆盖属性函数；无本版独立复测。
-
-| claim_id | 机制与条件 | 边界 / 公式 / 单位 | 证据 | 状态 |
-|---|---|---|---|---|
-| gk-reach-003 | 侧扑动画最大伸展 | 有效属性40/63/90/91/99/120对应原动画倍率0.94/1.00/1.08/1.09/1.12/1.16；120仅观察端点 | GR-E1 | 历史候选 |
-| gk-reach-004 | 侧扑附加计时 | x>=50：约70ms降至37ms；x>=91：剩余附加等待取消；仅对应计时分支 | GR-E1 | 历史候选，50离散边界、91局部上限 |
-| gk-reach-005 | 近身来球特定动作 | x>=85解锁额外动作；动作ID未知 | GR-E1 | 历史候选硬阈值 |
-| gk-reach-006 | 侧扑内部评分 | 90→91时87→91；其余点报告约+0.75，完整函数未知 | GR-E1 | 历史候选离散边界 |
-| gk-reach-007 | 最短反应时间 | 距离>=20m使用覆盖替代反应；8–20m混合，权重函数未知 | GR-E1 | 历史候选 |
-| gk-reach-008 | 增能输入 | 评分半额、远射反应全额；取整及叠加顺序未知 | GR-E1 | 历史候选 |
-| gk-reach-009 | 身体封堵动画 | v6.2相较v6.1属性增量效果减半；仅Block，不是全部扑救。原文列99→72、95→70、90→67；公式图未读取，不能录为精确函数 | GR-E2, GR-E3, GR-E4 | 近期候选、存在冲突 |
-| gk-reach-010 | 100拐点及身高交互 | 第一轮线索尚无可复核函数；不可将100或120作为全局上限 | GR-E1 | 未知 |
-
-## 可定位证据（访问 2026-12-17）
-
-- GR-E1：eFootball Explained，[GK Reach](https://efootballexplained.com/stats/gkreach/)，章节 What a point buys / How it works / The maths；作者署名未知，Android 11.1.1（2026-10）代码核查自述，发布日期、样本数、动作ID未知。原动画倍率与以40归一化倍率不可混用。
-- GR-E2：Amadeusz，[Big Nerf! 99 GK Reach Now Plays Like 72](https://efhub.com/articles/261205_5-big-nerf-99-gk-reach-now-plays-like-72)，2026-12-05，§1 Goalkeeping，v6.2更新前后比较；报告59个Block动画，未公开完整动作映射、平台及样本数。正文已读取，公式图未核验。
-- GR-E3：Amadeusz，[Have Long Shots Finally Been Nerfed?](https://efhub.com/articles/261209_5-have-long-shots-finally-been-nerfed)，2026-12-09，开头第二项及实战反馈；v6.1/v6.2比较，再次限定Block，远射也可能触发；同作者非独立验证，投票不是属性控制实验。
-- GR-E4：Forensic Lab，[What Really Changed for Goalkeepers in v6.2.0?](https://efootball-lab.com/en/articles/gk-close-range-v620-cone-physics)，索引日期2026-12-04，搜索可见技术段称6处调用与常量计数一致；直接打开仅返回站点框架及摘要，内嵌日期还显示2026-10-28，故仅作冲突线索，不当作已复核正文。即便常量一致也不能排除控制流或配置变化。
-- GR-E5：KONAMI，[v6.2.1发布公告](https://www.konami.com/efootball/zh-cn/topic/news/6246)，2026-12-17，更新与修复列表；没有覆盖函数或实测数据。
-
-## 缺口与后续审计
-
-需取得GR-E2公式图、GR-E4完整正文及同一动作ID的控制流对照；固定身高、模型、射门轨迹、增能和有效属性，分别扫描Block与侧扑；补齐100附近斜率、距离混合、技能和取整。当前无已证实的v6.2.1硬阈值或全局上限。完成本轮调查不代表机制证实。
+[属性索引](README.md)

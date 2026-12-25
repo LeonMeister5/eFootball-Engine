@@ -1,0 +1,107 @@
+{
+  "id": "defensive-engagement",
+  "zh": "防守参与度",
+  "en": "Defensive Engagement",
+  "summary": "防守参与度决定 AI 何时跟防、切传球路线、回冲归位和加入夹抢。不同任务各有计时。",
+  "source": "RE-de",
+  "mechanisms": [
+    {
+      "id": "defensive-engagement.shadow",
+      "type": "benefit_breakpoint",
+      "input": "防守参与度",
+      "values": [
+        60,
+        85
+      ],
+      "effect": "跟防等待在 40、60、85、99、120 分别为 1.85、0.89、0.41、0.22、0.04 秒。85 后仍缩短。",
+      "evidence": [
+        {
+          "source": "RE-de",
+          "section": "What a point buys"
+        },
+        {
+          "source": "RE-de",
+          "section": "How it works"
+        }
+      ]
+    },
+    {
+      "id": "defensive-engagement.switch",
+      "type": "benefit_cap",
+      "input": "正常体力",
+      "values": [
+        65
+      ],
+      "effect": "丢球后转防的提速停止。低进攻档时上限为 50，体力 ≤20% 时可升至 80。",
+      "evidence": [
+        {
+          "source": "RE-de",
+          "section": "The maths"
+        }
+      ]
+    },
+    {
+      "id": "defensive-engagement.lane",
+      "type": "benefit_cap",
+      "input": "切线输入 ≥",
+      "values": [
+        99
+      ],
+      "effect": "出球后开始封传球路线的等待归零。50 及以下为 0.74 秒，85 为 0.22 秒。夹抢时全队跳过。",
+      "evidence": [
+        {
+          "source": "RE-de",
+          "section": "How it works"
+        },
+        {
+          "source": "RE-de",
+          "section": "The maths"
+        }
+      ]
+    },
+    {
+      "id": "defensive-engagement.sprint",
+      "type": "formula",
+      "input": "距阵型目标，米",
+      "values": [],
+      "effect": "距离超过 19 − 0.1 × 防守参与度时冲刺归位。回追 +5。对手在 6 米内时距离要求最多再加 5 米，65 起无附加。",
+      "evidence": [
+        {
+          "source": "RE-de",
+          "section": "The maths"
+        }
+      ]
+    },
+    {
+      "id": "defensive-engagement.intercept",
+      "type": "interaction",
+      "input": "拦截技能",
+      "values": [],
+      "effect": "切线等待、重新规划和切线冲刺输入 +5。切线重算在 40、99、120 时分别间隔 13、4、1 周期。",
+      "evidence": [
+        {
+          "source": "RE-de",
+          "section": "The maths"
+        }
+      ]
+    },
+    {
+      "id": "defensive-engagement.press",
+      "type": "interaction",
+      "input": "第二人施压",
+      "values": [
+        40,
+        99,
+        120
+      ],
+      "effect": "出球后等待 0.59、0.44、0.41 秒。破坏者对应 0.52、0.33、0.30 秒。",
+      "evidence": [
+        {
+          "source": "RE-de",
+          "section": "The maths"
+        }
+      ]
+    }
+  ],
+  "open_question": "哪条球队指令可以跳过切线等待？手控防守何时交给 AI 选速？"
+}

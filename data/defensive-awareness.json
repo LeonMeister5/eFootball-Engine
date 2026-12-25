@@ -1,0 +1,133 @@
+{
+  "id": "defensive-awareness",
+  "zh": "防守意识",
+  "en": "Defensive Awareness",
+  "summary": "防守意识影响 AI 盯人调整频率、封堵范围、传球后的反应和部分防守加速。手控球员也受封堵范围影响。",
+  "source": "RE-da",
+  "mechanisms": [
+    {
+      "id": "defensive-awareness.mark",
+      "type": "discrete",
+      "input": "AI 盯人输入达到",
+      "values": [
+        61,
+        71,
+        81,
+        91,
+        96,
+        101,
+        106
+      ],
+      "effect": "基础更新间隔从 12 周期依次降至 10、8、6、4、3、2、1。实战按球和盯人对象位置可延长至两倍。",
+      "evidence": [
+        {
+          "source": "RE-da",
+          "section": "How it works"
+        },
+        {
+          "source": "RE-da",
+          "section": "In numbers"
+        }
+      ]
+    },
+    {
+      "id": "defensive-awareness.block",
+      "type": "discrete",
+      "input": "防守意识 ≥",
+      "values": [
+        65
+      ],
+      "effect": "对方起脚后，一项封堵时机检查从第 4 周期提前到第 3 周期。",
+      "evidence": [
+        {
+          "source": "RE-da",
+          "section": "The maths"
+        }
+      ]
+    },
+    {
+      "id": "defensive-awareness.retry",
+      "type": "benefit_cap",
+      "input": "防守意识 ≥",
+      "values": [
+        96
+      ],
+      "effect": "出球后宽松重搜动作的窗口归零。40 时保留 8 周期。",
+      "evidence": [
+        {
+          "source": "RE-da",
+          "section": "The maths"
+        }
+      ]
+    },
+    {
+      "id": "defensive-awareness.reaction",
+      "type": "benefit_cap",
+      "input": "防守意识 ≥",
+      "values": [
+        99
+      ],
+      "effect": "对手传球后的额外延迟消失。50 以下最多多等 0.1 秒。",
+      "evidence": [
+        {
+          "source": "RE-da",
+          "section": "The maths"
+        }
+      ]
+    },
+    {
+      "id": "defensive-awareness.reach",
+      "type": "samples",
+      "input": "防守意识",
+      "values": [
+        40,
+        60,
+        80,
+        99,
+        120
+      ],
+      "effect": "封堵动作向球调整的最大幅度约为基准的 1、2、3、4、5 倍。封堵技能局部 +5，可超 99。",
+      "evidence": [
+        {
+          "source": "RE-da",
+          "section": "In numbers"
+        },
+        {
+          "source": "RE-da",
+          "section": "The maths"
+        }
+      ]
+    },
+    {
+      "id": "defensive-awareness.skills",
+      "type": "interaction",
+      "input": "盯人技能",
+      "values": [],
+      "effect": "盯人表在比赛值上加 5，加成限至 99。101、106 档需靠属性本身达到。",
+      "evidence": [
+        {
+          "source": "RE-da",
+          "section": "The maths"
+        }
+      ]
+    },
+    {
+      "id": "defensive-awareness.mark-speed",
+      "type": "formula",
+      "input": "系统选中对位或执行盯人",
+      "values": [],
+      "effect": "有效加速取（加速 + 防守意识）÷ 2。其他回防跑动不能一概套用。",
+      "evidence": [
+        {
+          "source": "RE-da",
+          "section": "The maths"
+        },
+        {
+          "source": "A15",
+          "section": "Match-up and man marking"
+        }
+      ]
+    }
+  ],
+  "open_question": "系统如何选中对位防守人？二次封堵搜索窗口缩短的净效果待测。"
+}

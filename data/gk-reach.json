@@ -1,0 +1,101 @@
+{
+  "id": "gk-reach",
+  "zh": "守门员覆盖",
+  "en": "GK Reach",
+  "summary": "守门员覆盖影响侧扑伸展、远射最低反应时间和部分近身动作。6.2 单独削弱了封堵动作中的覆盖加成。",
+  "source": "RE-gkreach",
+  "mechanisms": [
+    {
+      "id": "gk-reach.motion",
+      "type": "hard_threshold",
+      "input": "覆盖 ≥",
+      "values": [
+        85
+      ],
+      "effect": "近身球多一种扑救动作。",
+      "evidence": [
+        {
+          "source": "RE-gkreach",
+          "section": "The maths"
+        }
+      ]
+    },
+    {
+      "id": "gk-reach.timing",
+      "type": "discrete",
+      "input": "覆盖达到",
+      "values": [
+        50,
+        91
+      ],
+      "effect": "侧扑额外等待由 2 周期变为 1、0 周期。90 → 91 时侧扑评分由 87 跳到 91。",
+      "evidence": [
+        {
+          "source": "RE-gkreach",
+          "section": "What a point buys"
+        },
+        {
+          "source": "A10",
+          "section": "Goalkeeping stats"
+        }
+      ]
+    },
+    {
+      "id": "gk-reach.block62",
+      "type": "samples",
+      "input": "6.2 封堵覆盖",
+      "values": [
+        90,
+        95,
+        99
+      ],
+      "effect": "珠海报告封堵加成减半，约相当于旧版 67、70、72。仅限张开身体封堵，不能换算到侧扑。",
+      "evidence": [
+        {
+          "source": "A14",
+          "section": "§1–4 · 6.2 comparison"
+        },
+        {
+          "source": "A16",
+          "section": "v6.2 · goalkeeper positioning"
+        }
+      ]
+    },
+    {
+      "id": "gk-reach.dive",
+      "type": "samples",
+      "input": "侧扑覆盖",
+      "values": [
+        40,
+        63,
+        90,
+        91,
+        99,
+        120
+      ],
+      "effect": "最大伸展倍率约为 0.94、1、1.08、1.09、1.12、1.16。",
+      "evidence": [
+        {
+          "source": "RE-gkreach",
+          "section": "How it works"
+        }
+      ]
+    },
+    {
+      "id": "gk-reach.far",
+      "type": "condition",
+      "input": "来球距离 ≥ 米",
+      "values": [
+        20
+      ],
+      "effect": "最低反应时间改读覆盖。8–20 米混合覆盖与反应。",
+      "evidence": [
+        {
+          "source": "RE-gkreach",
+          "section": "The maths"
+        }
+      ]
+    }
+  ],
+  "open_question": "6.2 封堵新旧公式图待核。侧扑与封堵的选型边界仍缺。"
+}

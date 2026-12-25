@@ -1,0 +1,113 @@
+{
+  "id": "tackling",
+  "zh": "抢断",
+  "en": "Tackling",
+  "summary": "抢断影响伸脚角度、站抢与铲球范围、铲球速度和接触误差，也决定断下对方来球时的第一脚推球。",
+  "source": "RE-tack",
+  "mechanisms": [
+    {
+      "id": "tackling.slide",
+      "type": "discrete",
+      "input": "铲球输入达到",
+      "values": [
+        60,
+        70,
+        85,
+        100
+      ],
+      "effect": "速度倍率从 0.93 依次升至 0.97、1、1.05、1.10。铲球技能在铲球时 +5。",
+      "evidence": [
+        {
+          "source": "RE-tack",
+          "section": "In numbers"
+        },
+        {
+          "source": "RE-tack",
+          "section": "The maths"
+        }
+      ]
+    },
+    {
+      "id": "tackling.timing",
+      "type": "discrete",
+      "input": "抢断",
+      "values": [
+        75
+      ],
+      "effect": "另一项抢断计时变化 1 周期。",
+      "evidence": [
+        {
+          "source": "RE-tack",
+          "section": "The maths"
+        }
+      ]
+    },
+    {
+      "id": "tackling.contact",
+      "type": "benefit_cap",
+      "input": "抢断达到",
+      "values": [
+        120
+      ],
+      "effect": "随机接触误差降至零。40 为全量，80 为一半。低抢断导致封堵后球速保留过多的附加项也在 120 归零。",
+      "evidence": [
+        {
+          "source": "RE-tack",
+          "section": "The maths"
+        }
+      ]
+    },
+    {
+      "id": "tackling.angle",
+      "type": "samples",
+      "input": "抢断",
+      "values": [
+        40,
+        99,
+        120
+      ],
+      "effect": "远距离伸脚允许调整的角度为 0°、11.25°、15°。大多数普通站抢使用固定角度。",
+      "evidence": [
+        {
+          "source": "RE-tack",
+          "section": "The maths"
+        }
+      ]
+    },
+    {
+      "id": "tackling.pace",
+      "type": "condition",
+      "input": "跑速 km/h",
+      "values": [
+        22,
+        30,
+        33
+      ],
+      "effect": "22 起站抢额外范围缩小，30 时只剩两成。铲球固定范围部分从 2 降到 30 时的 0.55，33 时归零。",
+      "evidence": [
+        {
+          "source": "RE-tack",
+          "section": "How it works"
+        },
+        {
+          "source": "RE-tack",
+          "section": "The maths"
+        }
+      ]
+    },
+    {
+      "id": "tackling.trap",
+      "type": "interaction",
+      "input": "拦截对方来球",
+      "values": [],
+      "effect": "抢断控制接触后推球量，控球控制可干净停下的球速界线。",
+      "evidence": [
+        {
+          "source": "RE-tack",
+          "section": "The maths"
+        }
+      ]
+    }
+  ],
+  "open_question": "伸展值的单位和 75 档计时对应的动作阶段尚未定位。"
+}

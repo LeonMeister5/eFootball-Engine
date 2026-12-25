@@ -1,0 +1,82 @@
+{
+  "id": "aggression",
+  "zh": "积极性",
+  "en": "Aggression",
+  "summary": "积极性决定远距离抢断能从多远发动，也影响 AI 逼抢和切换盯人方式。犯规、出牌及抢断成功判定均不直接读取它。",
+  "source": "RE-aggr",
+  "mechanisms": [
+    {
+      "id": "aggression.start",
+      "type": "benefit_breakpoint",
+      "input": "积极性",
+      "values": [
+        60
+      ],
+      "effect": "远距离抢断起动范围此前固定为 2 米，此后每点约增 8.6 厘米。80 时约 3.7 米。",
+      "evidence": [
+        {
+          "source": "RE-aggr",
+          "section": "What a point buys"
+        },
+        {
+          "source": "RE-aggr",
+          "section": "In numbers"
+        }
+      ]
+    },
+    {
+      "id": "aggression.range",
+      "type": "benefit_cap",
+      "input": "积极性 ≥",
+      "values": [
+        95
+      ],
+      "effect": "该类抢断的最远起动距离为 5 米。",
+      "evidence": [
+        {
+          "source": "RE-aggr",
+          "section": "What a point buys"
+        },
+        {
+          "source": "RE-aggr",
+          "section": "In numbers"
+        }
+      ]
+    },
+    {
+      "id": "aggression.loose",
+      "type": "samples",
+      "input": "积极性",
+      "values": [
+        40,
+        99,
+        110
+      ],
+      "effect": "另一抢断变体要求球离持球人至少约 1.2、0.2、0 米。",
+      "evidence": [
+        {
+          "source": "RE-aggr",
+          "section": "The maths"
+        }
+      ]
+    },
+    {
+      "id": "aggression.mark",
+      "type": "samples",
+      "input": "积极性",
+      "values": [
+        50,
+        99,
+        120
+      ],
+      "effect": "AI 切换盯人模式的距离范围从 10 米缩至 4 米、1 米。手控球员排除在外。",
+      "evidence": [
+        {
+          "source": "RE-aggr",
+          "section": "The maths"
+        }
+      ]
+    }
+  ],
+  "open_question": "手动施压指令启用时，积极性对跑速的贡献有多大？"
+}

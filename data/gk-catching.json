@@ -1,0 +1,95 @@
+{
+  "id": "gk-catching",
+  "zh": "守门员接球",
+  "en": "GK Catching",
+  "summary": "守门员接球提高可抱住的球速上限，并影响抱球动作的等待和伸展。扑出球另读解围。",
+  "source": "RE-gkc",
+  "mechanisms": [
+    {
+      "id": "gk-catching.delay",
+      "type": "discrete",
+      "input": "接球扑救评分达到",
+      "values": [
+        59,
+        90
+      ],
+      "effect": "额外等待由 2 周期减至 1、0 周期。",
+      "evidence": [
+        {
+          "source": "RE-gkc",
+          "section": "The maths"
+        }
+      ]
+    },
+    {
+      "id": "gk-catching.hold",
+      "type": "benefit_cap",
+      "input": "接球达到",
+      "values": [
+        99
+      ],
+      "effect": "可抱住的最高球速约 110 km/h，增能不再提高该界线。40 时约 92，60 时 98，80 时 104。",
+      "evidence": [
+        {
+          "source": "RE-gkc",
+          "section": "How it works"
+        },
+        {
+          "source": "RE-gkc",
+          "section": "In numbers"
+        }
+      ]
+    },
+    {
+      "id": "gk-catching.rating",
+      "type": "benefit_breakpoint",
+      "input": "扑救属性 >",
+      "values": [
+        100
+      ],
+      "effect": "普通扑救评分只计超出部分的一半，120 按 110。低于 90 的评分另扣 2%。",
+      "evidence": [
+        {
+          "source": "RE-gkc",
+          "section": "The maths"
+        }
+      ]
+    },
+    {
+      "id": "gk-catching.slow",
+      "type": "condition",
+      "input": "抱住慢球，km/h <",
+      "values": [
+        50
+      ],
+      "effect": "跳过上述两项评分修正，取接球、反应、覆盖三者最高值。",
+      "evidence": [
+        {
+          "source": "RE-gkc",
+          "section": "The maths"
+        }
+      ]
+    },
+    {
+      "id": "gk-catching.cooldown",
+      "type": "samples",
+      "input": "接球",
+      "values": [
+        40,
+        99
+      ],
+      "effect": "对方射门后不可抱球的初始时间从 0.37 降到 0.22 秒。动作切换另看 64–90 km/h 的较低界线，随距离和球高变化。",
+      "evidence": [
+        {
+          "source": "RE-gkc",
+          "section": "The maths"
+        },
+        {
+          "source": "RE-gkc",
+          "section": "How it works"
+        }
+      ]
+    }
+  ],
+  "open_question": "珠海标出的 91 和 100 涉及哪些伸展分支？原图公式待核。"
+}

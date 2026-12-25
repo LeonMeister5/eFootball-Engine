@@ -1,0 +1,116 @@
+{
+  "id": "gk-awareness",
+  "zh": "守门员意识",
+  "en": "GK Awareness",
+  "summary": "守门员意识影响基础反应延迟、提前移动、站位误差、出击决策及无球加速。",
+  "source": "RE-gka",
+  "mechanisms": [
+    {
+      "id": "gk-awareness.delay",
+      "type": "benefit_breakpoint",
+      "input": "意识",
+      "values": [
+        90,
+        91,
+        99
+      ],
+      "effect": "旧版基础延迟每点依次减少约 0.9、3.6、2.7、1.6 ms。90 到 91 单点变化最大。",
+      "evidence": [
+        {
+          "source": "RE-gka",
+          "section": "What a point buys"
+        }
+      ]
+    },
+    {
+      "id": "gk-awareness.early",
+      "type": "discrete",
+      "input": "意识达到",
+      "values": [
+        49,
+        58,
+        67,
+        75,
+        84,
+        93
+      ],
+      "effect": "每档多允许提前 1 个周期启动。",
+      "evidence": [
+        {
+          "source": "RE-gka",
+          "section": "The maths"
+        }
+      ]
+    },
+    {
+      "id": "gk-awareness.lead",
+      "type": "benefit_cap",
+      "input": "意识 ≥",
+      "values": [
+        93
+      ],
+      "effect": "提前启动最多 6 周期，约 0.22 秒。",
+      "evidence": [
+        {
+          "source": "RE-gka",
+          "section": "The maths"
+        }
+      ]
+    },
+    {
+      "id": "gk-awareness.position",
+      "type": "benefit_cap",
+      "input": "意识 ≥",
+      "values": [
+        99
+      ],
+      "effect": "横向站位的一项随机误差由 40 时最多 0.5 米降到零。对方传球后的额外反应延迟也归零。",
+      "evidence": [
+        {
+          "source": "RE-gka",
+          "section": "The maths"
+        },
+        {
+          "source": "A10",
+          "section": "Goalkeeping stats"
+        }
+      ]
+    },
+    {
+      "id": "gk-awareness.rush",
+      "type": "samples",
+      "input": "意识",
+      "values": [
+        40,
+        80,
+        99,
+        120
+      ],
+      "effect": "可出击球约 3.3 秒内到达时，从上次出球起的决策等待为 0.48、0.30、0.22、0.11 秒。",
+      "evidence": [
+        {
+          "source": "RE-gka",
+          "section": "The maths"
+        }
+      ]
+    },
+    {
+      "id": "gk-awareness.accel",
+      "type": "formula",
+      "input": "门将无球移动",
+      "values": [],
+      "effect": "加速与守门员意识取平均，珠海给出的取整为半点向上。",
+      "evidence": [
+        {
+          "source": "RE-gka",
+          "section": "The maths"
+        },
+        {
+          "source": "A10",
+          "section": "Goalkeeping stats"
+        }
+      ]
+    }
+  ],
+  "open_question": "6.2 调整近射预判后，哪些提前移动档位仍在使用？"
+}

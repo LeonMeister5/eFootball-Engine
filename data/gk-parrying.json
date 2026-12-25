@@ -1,0 +1,88 @@
+{
+  "id": "gk-parrying",
+  "zh": "守门员解围",
+  "en": "GK Parrying",
+  "summary": "守门员解围决定扑出动作的伸展与计时，也改变扑出时的球速和方向参数。抱球另算。",
+  "source": "RE-gkp",
+  "mechanisms": [
+    {
+      "id": "gk-parrying.parry",
+      "type": "discrete",
+      "input": "解围达到",
+      "values": [
+        59,
+        90
+      ],
+      "effect": "扑出额外等待由 2 周期减至 1、0 周期，90 后此项不再缩短。",
+      "evidence": [
+        {
+          "source": "RE-gkp",
+          "section": "How it works"
+        },
+        {
+          "source": "A10",
+          "section": "Goalkeeping stats"
+        }
+      ]
+    },
+    {
+      "id": "gk-parrying.rating",
+      "type": "benefit_breakpoint",
+      "input": "解围 >",
+      "values": [
+        100
+      ],
+      "effect": "扑救评分只计算超过部分的一半。扑出参数仍按全值计算。",
+      "evidence": [
+        {
+          "source": "RE-gkp",
+          "section": "The maths"
+        },
+        {
+          "source": "RE-gkp",
+          "section": "How it works"
+        }
+      ]
+    },
+    {
+      "id": "gk-parrying.stretch",
+      "type": "samples",
+      "input": "解围",
+      "values": [
+        40,
+        60,
+        90,
+        99,
+        120
+      ],
+      "effect": "扑出动作最大伸展倍率约为 0.90、0.97、1.09、1.12、1.16。",
+      "evidence": [
+        {
+          "source": "RE-gkp",
+          "section": "In numbers"
+        },
+        {
+          "source": "RE-gkp",
+          "section": "How it works"
+        }
+      ]
+    },
+    {
+      "id": "gk-parrying.direction",
+      "type": "samples",
+      "input": "解围",
+      "values": [
+        40,
+        99
+      ],
+      "effect": "两类方向参数分别从 1 升至 25、15 升至 70。另一个球速界线在 60 到 120 间由 30 升至 40 km/h。",
+      "evidence": [
+        {
+          "source": "RE-gkp",
+          "section": "The maths"
+        }
+      ]
+    }
+  ],
+  "open_question": "方向参数与实际反弹角、落点之间的映射仍缺。"
+}

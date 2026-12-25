@@ -1,53 +1,24 @@
-# 守门员反应 / GK Reflexes
+# 守门员反应 · GK Reflexes
 
-- 稳定属性 ID：gk-reflexes
-- 目标版本：v6.2.0（2026-12-15）
-- 研究状态：第一轮证据筛查；未完成当前版本验证
+守门员反应影响近射最快响应、二次瞄准时间窗和反应扑救评分。远射逐渐改读覆盖。
 
-## 独立结论
+[eFootball Explained · Android 11.1.1](https://efootballexplained.com/stats/gkr/) · [版本对照](../docs/VERSION-PATTERN.md)
 
-| 结论 ID | 类型 | 内容 | 出处 | 状态 |
-|---|---|---|---|---|
-| gk-reflexes-001 | 作用 | 影响部分扑救动作时限和来球响应窗口。 | [G](../evidence/first-pass-2026-12-15.md#g) | 逆向报告待复核 |
-| gk-reflexes-002 | 断点 | 某额外时限从90起取消；另一窗口47、69、91；部分低球动作调整90、100。 | [G](../evidence/first-pass-2026-12-15.md#g) | 候选断点 |
+## 关键数值
 
-## 阈值与收益模型
+| 条件 | 类型 | 效果 | 原文章节 |
+|---|---|---|---|
+| 反应达到 **80** | 离散变化 | 重瞄窗口增加约 37 ms，11 米内全额，16 米起无此增量。 | [In numbers](https://efootballexplained.com/stats/gkr/) |
+| 反应 ≥ **85** | 解锁判定 | 一个按比赛时钟取样的检查必过，低于此值时通过比例为反应 ÷ 85。 | [The maths](https://efootballexplained.com/stats/gkr/) |
+| 反应达到 **90** | 离散变化 | 反应扑救不再额外等待。三类动作的评分在 90 及以下为（反应 − 40）÷ 2 + 65，之后直接取反应。 | [The maths](https://efootballexplained.com/stats/gkr/) · [Goalkeeping stats](https://efhub.com/articles/261116_1-a-study-of-the-five-goalkeeping-stats) |
+| 反应达到 **91** | 离散变化 | 反应窗口达到 9 周期，约 0.33 秒。珠海另记录 69、91 两处选型变化。 | [In numbers](https://efootballexplained.com/stats/gkr/) · [Goalkeeping stats](https://efhub.com/articles/261116_1-a-study-of-the-five-goalkeeping-stats) |
 
-动作分支分别记录。
+## 场景与计算
 
-本轮未录入可直接供优化器使用的数值函数。来源发表日期不等同于实际测试版本；除官方注明版本外均待确认。候选断点不是正式推荐目标。
+| 条件 | 类型 | 效果 | 原文章节 |
+|---|---|---|---|
+| 来球距离，米 **8、20** | 场景条件 | 8 米内取反应，8–20 米混合反应与覆盖，20 米起取覆盖。近距离旧版 40、99、120 最快约 100、63、50 ms。 | [How it works](https://efootballexplained.com/stats/gkr/) |
 
+**待查**　6.2 近射更新后的最短响应曲线待复测。珠海 69 档的选型条件未从图中读出。
 
-## 2026-12-17 深度调查增量（partial）
-
-来源 R1：[eFootball Explained, GK Reflexes](https://efootballexplained.com/stats/gkr/)，原文 How it works / In numbers / The maths / Step；访问 2026-12-17；作者个人身份未知；Android 11.1.1（2026-10），作者声称代码审计，独立复核及样本量未知。以下均为历史候选，非当前版确认。
-来源 R2：[科乐美 v6.2.0 移动端公告](https://www.konami.com/efootball/zh-cn/topic/news/6189)，2026-12-03，游戏修复和调整/守门员；确认近射反应及动画调整，但未公布属性函数。
-来源 R3：[科乐美补丁预告](https://www.konami.com/efootball/zh-tw/topic/news/6234)，2026-12-15，预定12-17推出6.2.1；实际部署及机制变更未核实。
-
-| ID | 机制与条件 | 边界/函数 | 分类与状态 | 来源 |
-|---|---|---|---|---|
-| gk-reflexes-003 | 来球距离决定最短反应输入 | ≤8m反应，≥20m覆盖，中间混合；权重函数未知 | 距离分支候选 | R1 What it does |
-| gk-reflexes-004 | ≤8m最短反应 | 属性40/99/120对应约100/63/50ms；非完整函数，120非证实上限 | 连续收益候选 | R1 How it works |
-| gk-reflexes-005 | 重新瞄准窗口 | 有效值≥80增加约37ms；11m内完整、16m起无增量 | 硬阈值候选 | R1 Step |
-| gk-reflexes-006 | 特定反应判定 | x<85时通过比例x/85（比赛时钟驱动）；x≥85恒通过；非整体扑救率 | 局部收益上限候选 | R1 The maths |
-| gk-reflexes-007 | 特定反应扑救额外计时 | ≥90取消额外计时；低侧完整档位未知 | 局部离散边界候选 | R1 Step |
-| gk-reflexes-008 | 反应窗口 | ≥91为9更新周期，约333ms；50为7、70为8；47/69历史线索未复核 | 局部上限候选 | R1 In numbers |
-| gk-reflexes-009 | 三类反应扑救评分 | x≤90: (x-40)/2+65；x>90: x；其他类型采用覆盖侧扑公式 | 90收益拐点候选，非总评分 | R1 The maths |
-| gk-reflexes-010 | 慢球接球及增能 | 慢球接球评分取接球/反应/覆盖最大值；反应计时全额增能，扑救评分半额；取整未知 | 联合机制候选 | R1 The maths / How it works |
-
-R2确认的是版本调整，不确认上述历史数值。尚需打开近期 Forensic Lab 版本对比原文核对运动战与点球作用范围的潜在冲突，查找珠海本人控制实验、独立复测、动作ID及增能顺序。所有候选暂不进入正式优化器。保留原有筛查记录；本轮先持久化部分成果。
-
-
-## 2026-12-17 深度调查补充：版本与来源冲突
-
-- R4：[科乐美 v6.2.1 发布公告](https://www.konami.com/efootball/zh-tw/topic/news/6246)，2026-12-17，全平台，更新与修正章节；访问同日。确认补丁已发布，公告列有演出/动作资料更新及卡面背景修正，未列门将反应数值变更。不能据此证明旧函数不变。
-- R5：[Forensic Lab 门将版本对比](https://efootball-lab.com/en/articles/gk-close-range-v620-cone-physics)，索引标注2026-12-04，直接打开页面的元数据却标注2026-10-28，实际发布日期有冲突；访问2026-12-17。直接打开仅返回文章摘要及方法框架，详细章节仅见搜索索引，故不采纳为已复核数值证据。
-- R6：[Forensic Lab GK Reflexes](https://efootball-lab.com/en/stats/18)，访问2026-12-17，具体测试版本、样本量及独立性未知；直接打开未返回属性正文，搜索索引中的47/69/91、90、100/101等仅作为待复核线索。
-
-| ID | 机制与条件 | 边界/函数 | 状态 | 来源 |
-|---|---|---|---|---|
-| gk-reflexes-011 | 当前版本适用性 | v6.2.1 已发布；属性函数是否变化未知 | 官方确认版本，机制未知 | R4 更新和修正 |
-| gk-reflexes-012 | 运动战与点球作用范围 | 先前搜索线索称反应仅作用于点球；本次 R5 索引将该限制归于 GK Penalty Saver 技能而非 GK Reflexes 属性。正文未能完整取得，不认定属性冲突成立或已彻底排除 | 来源归属待复核；不推翻 R1 | R5 Which goalkeeper attributes and skills matter |
-| gk-reflexes-013 | 近期数值交叉核查 | R6 索引与 R1 的90/91线索相容，但无法核查正文、独立性及版本；47/69和100/101不升级为已证实边界 | 证据不足 | R6 Hard Engine Mechanics / Forensic Engine Dossier |
-
-本轮补查珠海 Amadeusz 相关关键词未取得可定位的独立控制实验。R1 的历史原文调查已完成，近期来源访问限制、独立复测、完整函数、动作ID及增能顺序均明确保留为缺口。按项目定义完成本轮调查（researched），不表示机制已验证。候选仍不进入正式优化器。
+[属性索引](README.md)

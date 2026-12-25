@@ -1,0 +1,94 @@
+{
+  "id": "gk-reflexes",
+  "zh": "守门员反应",
+  "en": "GK Reflexes",
+  "summary": "守门员反应影响近射最快响应、二次瞄准时间窗和反应扑救评分。远射逐渐改读覆盖。",
+  "source": "RE-gkr",
+  "mechanisms": [
+    {
+      "id": "gk-reflexes.aim",
+      "type": "discrete",
+      "input": "反应达到",
+      "values": [
+        80
+      ],
+      "effect": "重瞄窗口增加约 37 ms，11 米内全额，16 米起无此增量。",
+      "evidence": [
+        {
+          "source": "RE-gkr",
+          "section": "In numbers"
+        }
+      ]
+    },
+    {
+      "id": "gk-reflexes.test",
+      "type": "hard_threshold",
+      "input": "反应 ≥",
+      "values": [
+        85
+      ],
+      "effect": "一个按比赛时钟取样的检查必过，低于此值时通过比例为反应 ÷ 85。",
+      "evidence": [
+        {
+          "source": "RE-gkr",
+          "section": "The maths"
+        }
+      ]
+    },
+    {
+      "id": "gk-reflexes.timing",
+      "type": "discrete",
+      "input": "反应达到",
+      "values": [
+        90
+      ],
+      "effect": "反应扑救不再额外等待。三类动作的评分在 90 及以下为（反应 − 40）÷ 2 + 65，之后直接取反应。",
+      "evidence": [
+        {
+          "source": "RE-gkr",
+          "section": "The maths"
+        },
+        {
+          "source": "A10",
+          "section": "Goalkeeping stats"
+        }
+      ]
+    },
+    {
+      "id": "gk-reflexes.window",
+      "type": "discrete",
+      "input": "反应达到",
+      "values": [
+        91
+      ],
+      "effect": "反应窗口达到 9 周期，约 0.33 秒。珠海另记录 69、91 两处选型变化。",
+      "evidence": [
+        {
+          "source": "RE-gkr",
+          "section": "In numbers"
+        },
+        {
+          "source": "A10",
+          "section": "Goalkeeping stats"
+        }
+      ]
+    },
+    {
+      "id": "gk-reflexes.distance",
+      "type": "condition",
+      "input": "来球距离，米",
+      "values": [
+        8,
+        20
+      ],
+      "effect": "8 米内取反应，8–20 米混合反应与覆盖，20 米起取覆盖。近距离旧版 40、99、120 最快约 100、63、50 ms。",
+      "evidence": [
+        {
+          "source": "RE-gkr",
+          "section": "How it works"
+        }
+      ]
+    }
+  ],
+  "open_question": "6.2 近射更新后的最短响应曲线待复测。珠海 69 档的选型条件未从图中读出。"
+}

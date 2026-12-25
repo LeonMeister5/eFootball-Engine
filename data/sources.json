@@ -112,5 +112,59 @@
     "author": "eFootball Explained",
     "version": "Android 11.1.1",
     "locator": "What it does / How it works"
+  },
+  "RE-da": {
+    "url": "https://efootballexplained.com/stats/da/",
+    "author": "eFootball Explained",
+    "version": "Android 11.1.1",
+    "locator": "What it does / How it works"
+  },
+  "RE-tack": {
+    "url": "https://efootballexplained.com/stats/tack/",
+    "author": "eFootball Explained",
+    "version": "Android 11.1.1",
+    "locator": "What it does / How it works"
+  },
+  "RE-aggr": {
+    "url": "https://efootballexplained.com/stats/aggr/",
+    "author": "eFootball Explained",
+    "version": "Android 11.1.1",
+    "locator": "What it does / How it works"
+  },
+  "RE-de": {
+    "url": "https://efootballexplained.com/stats/de/",
+    "author": "eFootball Explained",
+    "version": "Android 11.1.1",
+    "locator": "What it does / How it works"
+  },
+  "RE-gka": {
+    "url": "https://efootballexplained.com/stats/gka/",
+    "author": "eFootball Explained",
+    "version": "Android 11.1.1",
+    "locator": "What it does / How it works"
+  },
+  "RE-gkc": {
+    "url": "https://efootballexplained.com/stats/gkc/",
+    "author": "eFootball Explained",
+    "version": "Android 11.1.1",
+    "locator": "What it does / How it works"
+  },
+  "RE-gkp": {
+    "url": "https://efootballexplained.com/stats/gkp/",
+    "author": "eFootball Explained",
+    "version": "Android 11.1.1",
+    "locator": "What it does / How it works"
+  },
+  "RE-gkr": {
+    "url": "https://efootballexplained.com/stats/gkr/",
+    "author": "eFootball Explained",
+    "version": "Android 11.1.1",
+    "locator": "What it does / How it works"
+  },
+  "RE-gkreach": {
+    "url": "https://efootballexplained.com/stats/gkreach/",
+    "author": "eFootball Explained",
+    "version": "Android 11.1.1",
+    "locator": "What it does / How it works"
   }
 }
