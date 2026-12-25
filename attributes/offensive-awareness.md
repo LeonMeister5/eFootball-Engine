@@ -1,35 +1,26 @@
-# 进攻意识 / Offensive Awareness
+# 进攻意识 · Offensive Awareness
 
-- 稳定属性 ID：offensive-awareness
-- 目标版本：v6.2.0（2026-12-15）
-- 研究状态：第一轮证据筛查；未完成当前版本验证
+进攻意识影响 AI 队友何时有资格跑位、攻守转换时目标位置的移动，以及部分无球跑动的加速。
 
-## 独立结论
+[eFootball Explained · Android 11.1.1](https://efootballexplained.com/stats/oa/) · [版本对照](../docs/VERSION-PATTERN.md)
 
-| 结论 ID | 类型 | 内容 | 出处 | 状态 |
-|---|---|---|---|---|
-| offensive-awareness-001 | 作用 | 攻击跑动中的起步加速受该属性影响；官方说明此功能始于5.0。 | [K5](../evidence/first-pass-2026-12-15.md#k5) | 官方历史 |
-| offensive-awareness-002 | 作用 | 二手机制说明指出与无球启动和攻守转换有关。 | [E](../evidence/first-pass-2026-12-15.md#e) | 待复核 |
+## 关键数值
 
-## 阈值与收益模型
-
-无已核实单项数值断点。
-
-本轮未录入可直接供优化器使用的数值函数。来源发表日期不等同于实际测试版本；除官方注明版本外均待确认。候选断点不是正式推荐目标。
-
-## 深度调查 2026-12-16
-
-目标 v6.2.0；[官方12月3日公告](https://www.konami.com/efootball/zh-cn/topic/news/6188) 主机版主要调整门将，不构成进攻意识复测。
-
-- OA-003：官方 [v5.0 Offense](https://www.konami.com/efootball/en-us/page/v5/versioninfo_v5-00) 明确进攻跑动加速度同时受加速和进攻意识影响。历史官方证实，当前未实测。
-- OA-004 至 007：[wyzzzzzzz, Offensive Awareness: Mechanics Explained](https://efhub.com/articles/261116_2-offensive-awareness-mechanics-explained)，11月16日刊载，原发10月18日；已读网页正文第1–4节，公式图未核，实际测试版本、平台、样本量未知。以下为候选机制。
-- OA-008：[Amadeusz, 10月23日位置熟练度研究](https://efhub.com/articles/261023_1-no-position-proficiency-yet-no-stat-penalty)，正文表格及取整段：A/B/C 对进攻意识的系数分别为1/.94/.82；负修正向零取整，最低40；未见体力衰减。单独位置修正可表示为 max(40,ceil(x*k))，与其他修正的先后顺序未知。非属性阈值。
-
-| ID | 机制 | 分类及边界 | 条件与限制 |
+| 条件 | 类型 | 效果 | 原文章节 |
 |---|---|---|---|
-| OA-004 | 已决定跑位后的提速 | 联合值60、90，收益拐点；c=floor((加速+当前进攻意识)/2+0.5) | 反击、套边、接应等指定跑位；分段系数未知；90非上限 |
-| OA-005 | 反击跑位候选等待 | 86拐点，>=93局部收益上限 | 内部等待计数，不等于实际起步帧；86精确比较符、输入修正及计数函数未知 |
-| OA-006 | 射门后争抢补射的等待 | 未知 | 仅部分队友的追球资格检查；图表未核 |
-| OA-007 | 阵型位置目标过渡 | >85开始时间缩减，120为计算输入上界 | 目标位置移动不等于球员实际移动；120是否可达及饱和细节未知 |
+| 反击候选等待 **86** | 收益拐点 | 珠海记录此处收益改变，93 起等待不再缩短。 | [§1–4 · runs and transitions](https://efhub.com/articles/261116_2-offensive-awareness-mechanics-explained) |
+| 支援跑位 ≥ **93** | 收益上限 | 较短的支援跑位等待从 40 时的 9 个周期降到零。 | [How it works](https://efootballexplained.com/stats/oa/) |
+| 主要进攻跑位 ≥ **97** | 收益上限 | 持球人发起特定动作后，附近三名 AI 候选中的队友可免等待参加选择。是否入选另行判定。 | [How it works](https://efootballexplained.com/stats/oa/) |
+| 进攻意识 **40、60、80、90、97** | 离散变化 | 主要跑位等待为 27、17、8、4、0 个周期，每周期约 37 ms。 | [In numbers](https://efootballexplained.com/stats/oa/) · [How it works](https://efootballexplained.com/stats/oa/) |
+| 进攻意识 ≥ **99** | 收益上限 | 本方重开球提前移动量最多约 0.52 秒。同队传球后的额外反应延迟也在 99 消失。 | [The maths](https://efootballexplained.com/stats/oa/) |
+| 加速与进攻意识的联合评分 **60、90** | 收益拐点 | 部分无球跑动用两者平均值，计入增能。分段发生在联合输入上。 | [The maths](https://efootballexplained.com/stats/oa/) · [§1–4 · runs and transitions](https://efhub.com/articles/261116_2-offensive-awareness-mechanics-explained) |
 
-推导示例：若联合输入均为整数且加速为85，进攻意识94即可使联合值达到90；不是进攻意识94解锁动作。正式优化器暂不采用候选函数。下一步核查原始图表、版本和独立实验，尤其86/93等待计数及补射分支。硬阈值尚无可靠证据。
+## 场景与计算
+
+| 条件 | 类型 | 效果 | 原文章节 |
+|---|---|---|---|
+| 进攻意识 > **85** | 场景条件 | 夺回球权后加快阵型目标切换。99 缩短约 0.12 秒，120 缩短约 0.30 秒。实际到位还取决于速度与路线。 | [The maths](https://efootballexplained.com/stats/oa/) · [§1–4 · runs and transitions](https://efhub.com/articles/261116_2-offensive-awareness-mechanics-explained) |
+
+**待查**　珠海的反击候选与逆向页的支援跑位是否同一分支？补射等待图未读出。
+
+[属性索引](README.md)

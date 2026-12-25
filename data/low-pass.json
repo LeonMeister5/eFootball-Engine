@@ -1,0 +1,115 @@
+{
+  "id": "low-pass",
+  "zh": "地面传球",
+  "en": "Low Pass",
+  "summary": "地面传球影响运动战短传和地面直塞的方向误差，以及辅助传球的计划到达速度。",
+  "source": "RE-lp",
+  "mechanisms": [
+    {
+      "id": "low-pass.accuracy",
+      "type": "benefit_breakpoint",
+      "input": "准确性输入",
+      "values": [
+        60,
+        90
+      ],
+      "effect": "40–59、60–89、90–120 每点约增加 0.5、2.7、1.1 分内部精度。",
+      "evidence": [
+        {
+          "source": "RE-lp",
+          "section": "What a point buys"
+        },
+        {
+          "source": "A6",
+          "section": "Passing and Finishing"
+        }
+      ]
+    },
+    {
+      "id": "low-pass.outside",
+      "type": "hard_threshold",
+      "input": "卡值与比赛值均低于",
+      "values": [
+        70
+      ],
+      "effect": "部分外脚背传球动作关闭。",
+      "evidence": [
+        {
+          "source": "RE-lp",
+          "section": "The maths"
+        }
+      ]
+    },
+    {
+      "id": "low-pass.angled",
+      "type": "hard_threshold",
+      "input": "卡值 ≥",
+      "values": [
+        85
+      ],
+      "effect": "地传或地面直塞偏离朝向 60°–157° 且该方向有队友，可选特殊传球动作。技能与增能不计。",
+      "evidence": [
+        {
+          "source": "RE-lp",
+          "section": "The maths"
+        }
+      ]
+    },
+    {
+      "id": "low-pass.error",
+      "type": "samples",
+      "input": "地传",
+      "values": [
+        60,
+        70,
+        80,
+        90,
+        99
+      ],
+      "effect": "惯用脚静止无压迫，非一脚出球，70 km/h 典型地传平均偏差依次 3.00°、1.93°、1.08°、0.68°、0.59°。",
+      "evidence": [
+        {
+          "source": "RE-lp",
+          "section": "In numbers"
+        }
+      ]
+    },
+    {
+      "id": "low-pass.pace",
+      "type": "samples",
+      "input": "辅助传球",
+      "values": [
+        40,
+        80,
+        90,
+        99,
+        120
+      ],
+      "effect": "计划到达速度倍率为 0.825、0.94、0.98、1、1.04。全手动改由力量条决定。定位球短传只取计划速度。",
+      "evidence": [
+        {
+          "source": "RE-lp",
+          "section": "The maths"
+        }
+      ]
+    },
+    {
+      "id": "low-pass.weak",
+      "type": "interaction",
+      "input": "逆足普通传球",
+      "values": [],
+      "effect": "珠海列出的四档扣值为 15、11、7、3。大力传球为 25、17、10、3。逆向页给出的全范围最低扣 1，适用动作待区分。",
+      "evidence": [
+        {
+          "source": "A4",
+          "section": "Weak Foot Accuracy · penalty table"
+        },
+        {
+          "source": "RE-lp",
+          "section": "The maths"
+        }
+      ]
+    }
+  ],
+  "open_question": "哪些外脚背动作不受 70 限制？各辅助等级的误差开关仍需对照。"
+}

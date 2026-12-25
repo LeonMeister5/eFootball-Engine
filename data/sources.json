@@ -70,5 +70,47 @@
     "author": "eFootball Explained",
     "version": "Android 11.1.1",
     "locator": "What it does / How it works"
+  },
+  "RE-oa": {
+    "url": "https://efootballexplained.com/stats/oa/",
+    "author": "eFootball Explained",
+    "version": "Android 11.1.1",
+    "locator": "What it does / How it works"
+  },
+  "RE-lp": {
+    "url": "https://efootballexplained.com/stats/lp/",
+    "author": "eFootball Explained",
+    "version": "Android 11.1.1",
+    "locator": "What it does / How it works"
+  },
+  "RE-lop": {
+    "url": "https://efootballexplained.com/stats/lop/",
+    "author": "eFootball Explained",
+    "version": "Android 11.1.1",
+    "locator": "What it does / How it works"
+  },
+  "RE-fin": {
+    "url": "https://efootballexplained.com/stats/fin/",
+    "author": "eFootball Explained",
+    "version": "Android 11.1.1",
+    "locator": "What it does / How it works"
+  },
+  "RE-head": {
+    "url": "https://efootballexplained.com/stats/head/",
+    "author": "eFootball Explained",
+    "version": "Android 11.1.1",
+    "locator": "What it does / How it works"
+  },
+  "RE-sp": {
+    "url": "https://efootballexplained.com/stats/sp/",
+    "author": "eFootball Explained",
+    "version": "Android 11.1.1",
+    "locator": "What it does / How it works"
+  },
+  "RE-curl": {
+    "url": "https://efootballexplained.com/stats/curl/",
+    "author": "eFootball Explained",
+    "version": "Android 11.1.1",
+    "locator": "What it does / How it works"
   }
 }

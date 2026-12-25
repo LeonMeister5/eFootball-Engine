@@ -1,0 +1,108 @@
+{
+  "id": "finishing",
+  "zh": "射门",
+  "en": "Finishing",
+  "summary": "射门降低脚射大幅打偏的概率，加快部分射门动作。出球速度主要看脚下力量与力量条。",
+  "source": "RE-fin",
+  "mechanisms": [
+    {
+      "id": "finishing.accuracy",
+      "type": "benefit_breakpoint",
+      "input": "准确性输入",
+      "values": [
+        60,
+        90
+      ],
+      "effect": "40–59、60–89、90–120 每点增加内部精度约 0.5、2.7、1.1 分。",
+      "evidence": [
+        {
+          "source": "RE-fin",
+          "section": "What a point buys"
+        },
+        {
+          "source": "A6",
+          "section": "Passing and Finishing"
+        }
+      ]
+    },
+    {
+      "id": "finishing.snap",
+      "type": "discrete",
+      "input": "有 Snap Strike，射门 ≥",
+      "values": [
+        79
+      ],
+      "effect": "大力射门准备由 7 降到 6 周期，约 0.26 → 0.22 秒。",
+      "evidence": [
+        {
+          "source": "RE-fin",
+          "section": "The maths"
+        }
+      ]
+    },
+    {
+      "id": "finishing.windup",
+      "type": "discrete",
+      "input": "无 Snap Strike，射门 ≥",
+      "values": [
+        84
+      ],
+      "effect": "准备由 9 降到 8 周期，约 0.33 → 0.30 秒。两条路径均无更高档，技能精度加成及逆足惩罚不参与。",
+      "evidence": [
+        {
+          "source": "RE-fin",
+          "section": "The maths"
+        }
+      ]
+    },
+    {
+      "id": "finishing.clean",
+      "type": "samples",
+      "input": "射门",
+      "values": [
+        60,
+        80,
+        90,
+        99,
+        120
+      ],
+      "effect": "惯用脚静止无压迫，停稳后 90% 力量脚射，平均偏差为 3.4°、2.6°、2.5°、2.4°、2.2°。",
+      "evidence": [
+        {
+          "source": "RE-fin",
+          "section": "In numbers"
+        }
+      ]
+    },
+    {
+      "id": "finishing.mishit",
+      "type": "interaction",
+      "input": "别扭触球，射门",
+      "values": [
+        40,
+        99
+      ],
+      "effect": "踢呲概率从 90% 降至 60%。高速来球和高速跑动也可能触发。精度技能同类取最高值。",
+      "evidence": [
+        {
+          "source": "RE-fin",
+          "section": "The maths"
+        }
+      ]
+    },
+    {
+      "id": "finishing.header",
+      "type": "interaction",
+      "input": "距目标不足 8 米",
+      "values": [],
+      "effect": "头球比射门高超过 10 点或有头球技能，优先尝试头球。任意球误差另读定位球。",
+      "evidence": [
+        {
+          "source": "RE-fin",
+          "section": "The maths"
+        }
+      ]
+    }
+  ],
+  "open_question": "哪种手动射门设置关闭踢呲判定？比赛全局加成在哪些模式生效？"
+}

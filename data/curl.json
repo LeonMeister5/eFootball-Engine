@@ -1,0 +1,111 @@
+{
+  "id": "curl",
+  "zh": "弧度",
+  "en": "Curl",
+  "summary": "弧度增加弧线射门、弧线传球和高球传中的侧旋。普通直线地传和直线劲射不受这项影响。",
+  "source": "RE-curl",
+  "mechanisms": [
+    {
+      "id": "curl.spin",
+      "type": "benefit_breakpoint",
+      "input": "弧度",
+      "values": [
+        60,
+        90
+      ],
+      "effect": "三个区间每点侧旋约增加 0.01、0.06、0.02。",
+      "evidence": [
+        {
+          "source": "RE-curl",
+          "section": "What a point buys"
+        }
+      ]
+    },
+    {
+      "id": "curl.bend",
+      "type": "hard_threshold",
+      "input": "弧度 ≥",
+      "values": [
+        70
+      ],
+      "effect": "超过约 15 米的弧线传球可进一步向目标弯曲。",
+      "evidence": [
+        {
+          "source": "RE-curl",
+          "section": "The maths"
+        }
+      ]
+    },
+    {
+      "id": "curl.long",
+      "type": "hard_threshold",
+      "input": "弧度 ≥",
+      "values": [
+        81
+      ],
+      "effect": "可选择长传的弧线版本。精准传中使门槛降到 76。",
+      "evidence": [
+        {
+          "source": "RE-curl",
+          "section": "The maths"
+        }
+      ]
+    },
+    {
+      "id": "curl.target",
+      "type": "benefit_cap",
+      "input": "弧度 ≥",
+      "values": [
+        99
+      ],
+      "effect": "上述向目标额外弯曲的收益到此为止。射门侧旋仍增长。",
+      "evidence": [
+        {
+          "source": "RE-curl",
+          "section": "The maths"
+        },
+        {
+          "source": "RE-curl",
+          "section": "In numbers"
+        }
+      ]
+    },
+    {
+      "id": "curl.shot",
+      "type": "samples",
+      "input": "弧度",
+      "values": [
+        60,
+        81,
+        90,
+        99,
+        120
+      ],
+      "effect": "弧线射门侧旋为 5.9、7.2、7.8、8.0、8.4。",
+      "evidence": [
+        {
+          "source": "RE-curl",
+          "section": "In numbers"
+        }
+      ]
+    },
+    {
+      "id": "curl.weak",
+      "type": "interaction",
+      "input": "逆足精度 1–4 档",
+      "values": [],
+      "effect": "弧度依次扣 24、17、10、3 点。定位球侧旋另取 60% 弧度与 40% 定位球。",
+      "evidence": [
+        {
+          "source": "RE-curl",
+          "section": "The maths"
+        },
+        {
+          "source": "A4",
+          "section": "Weak Foot Accuracy · penalty table"
+        }
+      ]
+    }
+  ],
+  "open_question": "侧旋数值如何转换为不同球速、距离下的横向位移？"
+}

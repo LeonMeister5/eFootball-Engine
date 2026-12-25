@@ -1,0 +1,111 @@
+{
+  "id": "lofted-pass",
+  "zh": "空中传球",
+  "en": "Lofted Pass",
+  "summary": "空中传球影响长传、传中和解围的精度，也影响弧线最高点、AI 传中选择和队友前插距离。",
+  "source": "RE-lop",
+  "mechanisms": [
+    {
+      "id": "lofted-pass.accuracy",
+      "type": "benefit_breakpoint",
+      "input": "准确性输入",
+      "values": [
+        60,
+        90
+      ],
+      "effect": "三个区间每点增加的内部精度约为 0.5、2.7、1.1 分。",
+      "evidence": [
+        {
+          "source": "RE-lop",
+          "section": "What a point buys"
+        },
+        {
+          "source": "A6",
+          "section": "Passing and Finishing"
+        }
+      ]
+    },
+    {
+      "id": "lofted-pass.motion",
+      "type": "hard_threshold",
+      "input": "卡值 ≥",
+      "values": [
+        85
+      ],
+      "effect": "解锁两类动作。长传超过 24 米且向前偏角不超过 25°，或向侧后方 60°–157° 传球且该方向有队友。技能与增能不计。",
+      "evidence": [
+        {
+          "source": "RE-lop",
+          "section": "The maths"
+        }
+      ]
+    },
+    {
+      "id": "lofted-pass.cross",
+      "type": "benefit_cap",
+      "input": "AI 空传输入 ≥",
+      "values": [
+        90
+      ],
+      "effect": "传中基础概率从 60 及以下的 10% 升至 60%。转移球倾向在 70–90 增长。两者到 90 停止增加。",
+      "evidence": [
+        {
+          "source": "RE-lop",
+          "section": "The maths"
+        }
+      ]
+    },
+    {
+      "id": "lofted-pass.run",
+      "type": "benefit_cap",
+      "input": "持球人卡值含精准长传修正 ≥",
+      "values": [
+        95
+      ],
+      "effect": "75–95 让队友主要前插可触发距离最多扩大 18 米。精准长传在此加 10。",
+      "evidence": [
+        {
+          "source": "RE-lop",
+          "section": "The maths"
+        }
+      ]
+    },
+    {
+      "id": "lofted-pass.error",
+      "type": "samples",
+      "input": "空传",
+      "values": [
+        60,
+        80,
+        85,
+        90,
+        99
+      ],
+      "effect": "惯用脚静止无压迫，80 km/h 常用长传动作的平均偏差为 4.94°、2.31°、1.84°、1.50°、1.31°。",
+      "evidence": [
+        {
+          "source": "RE-lop",
+          "section": "In numbers"
+        }
+      ]
+    },
+    {
+      "id": "lofted-pass.height",
+      "type": "samples",
+      "input": "空传含技能",
+      "values": [
+        40,
+        99,
+        120
+      ],
+      "effect": "计划最高点约 7.5、5.5、5.0 米，再按距离和角度调整 −2 至 +1.8 米。精度技能只取最高加成。",
+      "evidence": [
+        {
+          "source": "RE-lop",
+          "section": "The maths"
+        }
+      ]
+    }
+  ],
+  "open_question": "传球距离和角度如何共同修正最高点？"
+}

@@ -1,41 +1,25 @@
-# 地面传球 / Low Pass
+# 地面传球 · Low Pass
 
-- 稳定属性 ID：low-pass
-- 目标版本：v6.2.0（2026-12-15）
-- 研究状态：第一轮证据筛查；未完成当前版本验证
+地面传球影响运动战短传和地面直塞的方向误差，以及辅助传球的计划到达速度。
 
-## 独立结论
+[eFootball Explained · Android 11.1.1](https://efootballexplained.com/stats/lp/) · [版本对照](../docs/VERSION-PATTERN.md)
 
-| 结论 ID | 类型 | 内容 | 出处 | 状态 |
-|---|---|---|---|---|
-| low-pass-001 | 作用 | 地面传球准确性涉及准确系数 q。 | [P](../evidence/first-pass-2026-12-15.md#p) | 逆向报告待复核 |
-| low-pass-002 | 断点 | 报告称 q 的分段边界为60、90，并非90封顶。 | [P](../evidence/first-pass-2026-12-15.md#p) | 候选断点 |
+## 关键数值
 
-## 阈值与收益模型
+| 条件 | 类型 | 效果 | 原文章节 |
+|---|---|---|---|
+| 准确性输入 **60、90** | 收益拐点 | 40–59、60–89、90–120 每点约增加 0.5、2.7、1.1 分内部精度。 | [What a point buys](https://efootballexplained.com/stats/lp/) · [Passing and Finishing](https://efhub.com/articles/261019_3-passing-and-finishing-the-threshold-is-90-for-both) |
+| 卡值与比赛值均低于 **70** | 解锁判定 | 部分外脚背传球动作关闭。 | [The maths](https://efootballexplained.com/stats/lp/) |
+| 卡值 ≥ **85** | 解锁判定 | 地传或地面直塞偏离朝向 60°–157° 且该方向有队友，可选特殊传球动作。技能与增能不计。 | [The maths](https://efootballexplained.com/stats/lp/) |
 
-公式图未读，不能进入优化器。
+## 场景与计算
 
-本轮未录入可直接供优化器使用的数值函数。来源发表日期不等同于实际测试版本；除官方注明版本外均待确认。候选断点不是正式推荐目标。
+| 条件 | 类型 | 效果 | 原文章节 |
+|---|---|---|---|
+| 地传 **60、70、80、90、99** | 样本 | 惯用脚静止无压迫，非一脚出球，70 km/h 典型地传平均偏差依次 3.00°、1.93°、1.08°、0.68°、0.59°。 | [In numbers](https://efootballexplained.com/stats/lp/) |
+| 辅助传球 **40、80、90、99、120** | 样本 | 计划到达速度倍率为 0.825、0.94、0.98、1、1.04。全手动改由力量条决定。定位球短传只取计划速度。 | [The maths](https://efootballexplained.com/stats/lp/) |
+| 逆足普通传球 | 交互 | 珠海列出的四档扣值为 15、11、7、3。大力传球为 25、17、10、3。逆向页给出的全范围最低扣 1，适用动作待区分。 | [Weak Foot Accuracy · penalty table](https://efhub.com/articles/261019_1-weak-foot-effects-fully-revealed) · [The maths](https://efootballexplained.com/stats/lp/) |
 
-## 2026-12-16 深度调查
+**待查**　哪些外脚背动作不受 70 限制？各辅助等级的误差开关仍需对照。
 
-证据 low-pass-E02：[专项逆向报告](https://efootballexplained.com/stats/lp/)，作者署名未确认，报告自称审计 Android 11.1.1（2026-10）；访问2026-12-16。样本量、原始代码和独立复现未知。官方 [v6.2.0移动端公告](https://www.konami.com/efootball/en-us/topic/news/6189)（2026-12-03）不能证明旧函数未改变。以下均为历史版本候选，不进入正式优化器。
-
-| 结论 ID | 类型 | 内容 | 原文定位（E02） | 状态 |
-|---|---|---|---|---|
-| low-pass-003 | 收益拐点 | 准确评分60、90分段；70 km/h、惯用脚、静止无压非一脚传球时，属性60/90/99平均偏角3.00/0.68/0.59度。 | In numbers; What a point buys | 候选 |
-| low-pass-004 | 硬阈值 | 卡片值≥85允许特定地传/直塞动作，传球方向与朝向夹角60–157°且该方向有队友；部分外脚背动作在卡片值和比赛值均<70时禁用。 | The maths: Step | 候选 |
-| low-pass-005 | 计划球速 | 辅助传球到达速度倍率40/80/90/99/120为0.825/0.94/0.98/1/1.04；全手动由力度决定。 | The maths: Detail | 候选 |
-| low-pass-006 | 修正 | 逆足扣1–25点，部分技能加5–7点，仅取最大技能加成；短定位球只使用计划速度，不使用此误差机制。 | The maths: Detail | 候选 |
-
-未取得独立传球扫描或完整准确评分函数；报告的全手动无随机踢偏不等于玩家瞄准无误。90非统一上限。
-
-完整公式、有效值修正叠加及当前版验证仍缺失；未知不补造。边界输入未明确者不假定为面板值。
-
-### 独立证据补查（2026-12-16）
-
-- low-pass-007：Amadeusz [逆足数据挖掘原帖](https://www.reddit.com/r/Amadeusz/comments/1x8uc59/the_impact_of_weak_foot_accuracy_fully_revealed/)（2026-10-18，表格 Normal Kick / Stunning Kick）给出普通传射逆足扣减15/11/7/3，强力踢球25/17/10/3（低至极高）。与 E02 的1–25范围部分相容，但最小值不同，不能假定同一动作覆盖范围。实际构建号、样本量及取整未知；候选修正而非阈值。
-- low-pass-008：[eFootball Lab 实验视频](https://www.youtube.com/watch?v=HG7lnDEkarE)（2026-03-04，v5.3.0，00:18 地传、01:49 直塞）作者描述70–99扫描中准确性和速度均改善，普通地传速度主要受地传而非脚下力量影响。仅核查视频公开描述及章节，未读取逐帧原始数据，故仅作历史定性线索，不独立确认60/90拐点或85动作门槛。辅助计划到达速度与最大初速须区分。
-- low-pass-009：E02 How it works / In numbers：高速额外误差开始的球速随属性提高由40移至50 km/h，额外误差缩小至原来的约五分之一；具体属性边界未知。30 km/h静止惯用脚示例平均偏角40时1.06°、99时0.49°（原文软传示例，其他条件未明确）。局部连续收益，非属性硬阈值。
-
-本轮调查完成，仍缺当前版独立扫描、完整评分函数、动作ID、修正叠加及视频逐帧复核；未证实任何当前版数值边界，不进入优化器。
+[属性索引](README.md)

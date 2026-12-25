@@ -1,0 +1,132 @@
+{
+  "id": "offensive-awareness",
+  "zh": "进攻意识",
+  "en": "Offensive Awareness",
+  "summary": "进攻意识影响 AI 队友何时有资格跑位、攻守转换时目标位置的移动，以及部分无球跑动的加速。",
+  "source": "RE-oa",
+  "mechanisms": [
+    {
+      "id": "offensive-awareness.counter",
+      "type": "benefit_breakpoint",
+      "input": "反击候选等待",
+      "values": [
+        86
+      ],
+      "effect": "珠海记录此处收益改变，93 起等待不再缩短。",
+      "evidence": [
+        {
+          "source": "A11",
+          "section": "§1–4 · runs and transitions"
+        }
+      ]
+    },
+    {
+      "id": "offensive-awareness.support",
+      "type": "benefit_cap",
+      "input": "支援跑位 ≥",
+      "values": [
+        93
+      ],
+      "effect": "较短的支援跑位等待从 40 时的 9 个周期降到零。",
+      "evidence": [
+        {
+          "source": "RE-oa",
+          "section": "How it works"
+        }
+      ]
+    },
+    {
+      "id": "offensive-awareness.run",
+      "type": "benefit_cap",
+      "input": "主要进攻跑位 ≥",
+      "values": [
+        97
+      ],
+      "effect": "持球人发起特定动作后，附近三名 AI 候选中的队友可免等待参加选择。是否入选另行判定。",
+      "evidence": [
+        {
+          "source": "RE-oa",
+          "section": "How it works"
+        }
+      ]
+    },
+    {
+      "id": "offensive-awareness.ticks",
+      "type": "discrete",
+      "input": "进攻意识",
+      "values": [
+        40,
+        60,
+        80,
+        90,
+        97
+      ],
+      "effect": "主要跑位等待为 27、17、8、4、0 个周期，每周期约 37 ms。",
+      "evidence": [
+        {
+          "source": "RE-oa",
+          "section": "In numbers"
+        },
+        {
+          "source": "RE-oa",
+          "section": "How it works"
+        }
+      ]
+    },
+    {
+      "id": "offensive-awareness.restart",
+      "type": "benefit_cap",
+      "input": "进攻意识 ≥",
+      "values": [
+        99
+      ],
+      "effect": "本方重开球提前移动量最多约 0.52 秒。同队传球后的额外反应延迟也在 99 消失。",
+      "evidence": [
+        {
+          "source": "RE-oa",
+          "section": "The maths"
+        }
+      ]
+    },
+    {
+      "id": "offensive-awareness.transition",
+      "type": "condition",
+      "input": "进攻意识 >",
+      "values": [
+        85
+      ],
+      "effect": "夺回球权后加快阵型目标切换。99 缩短约 0.12 秒，120 缩短约 0.30 秒。实际到位还取决于速度与路线。",
+      "evidence": [
+        {
+          "source": "RE-oa",
+          "section": "The maths"
+        },
+        {
+          "source": "A11",
+          "section": "§1–4 · runs and transitions"
+        }
+      ]
+    },
+    {
+      "id": "offensive-awareness.run-acceleration",
+      "type": "benefit_breakpoint",
+      "input": "加速与进攻意识的联合评分",
+      "values": [
+        60,
+        90
+      ],
+      "effect": "部分无球跑动用两者平均值，计入增能。分段发生在联合输入上。",
+      "evidence": [
+        {
+          "source": "RE-oa",
+          "section": "The maths"
+        },
+        {
+          "source": "A11",
+          "section": "§1–4 · runs and transitions"
+        }
+      ]
+    }
+  ],
+  "open_question": "珠海的反击候选与逆向页的支援跑位是否同一分支？补射等待图未读出。"
+}

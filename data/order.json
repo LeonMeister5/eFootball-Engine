@@ -1,1 +1,12 @@
-["ball-control","dribbling","tight-possession"]
+[
+  "offensive-awareness",
+  "ball-control",
+  "dribbling",
+  "tight-possession",
+  "low-pass",
+  "lofted-pass",
+  "finishing",
+  "heading",
+  "set-piece-taking",
+  "curl"
+]

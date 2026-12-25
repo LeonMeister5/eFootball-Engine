@@ -1,0 +1,95 @@
+{
+  "id": "set-piece-taking",
+  "zh": "定位球",
+  "en": "Set Piece Taking",
+  "summary": "定位球影响直接任意球、长任意球等重开球的误差与旋转，还参与近门柱任意球的二次判定。运动战不读这项。",
+  "source": "RE-sp",
+  "mechanisms": [
+    {
+      "id": "set-piece-taking.reroll",
+      "type": "condition",
+      "input": "预计入网位置距门柱，米以内",
+      "values": [
+        1
+      ],
+      "effect": "直接任意球原本会进时，可能从原瞄准方向重新抽取误差，重抽后仍可能得分。",
+      "evidence": [
+        {
+          "source": "RE-sp",
+          "section": "The maths"
+        }
+      ]
+    },
+    {
+      "id": "set-piece-taking.chance",
+      "type": "samples",
+      "input": "定位球",
+      "values": [
+        60,
+        80,
+        90,
+        99
+      ],
+      "effect": "上述重抽率约为 57%、11%、2.5%、1%。80 和 90 是观测点，未据此认定斜率突变。",
+      "evidence": [
+        {
+          "source": "RE-sp",
+          "section": "The maths"
+        },
+        {
+          "source": "RE-sp",
+          "section": "In numbers"
+        }
+      ]
+    },
+    {
+      "id": "set-piece-taking.strike",
+      "type": "samples",
+      "input": "定位球",
+      "values": [
+        40,
+        90,
+        99,
+        120
+      ],
+      "effect": "击球误差倍率约为 0.63、0.44、0.41、0.34。逆自然旋转方向时扣 5 点输入。",
+      "evidence": [
+        {
+          "source": "RE-sp",
+          "section": "The maths"
+        },
+        {
+          "source": "RE-sp",
+          "section": "In numbers"
+        }
+      ]
+    },
+    {
+      "id": "set-piece-taking.penalty",
+      "type": "formula",
+      "input": "AI 点球瞄准",
+      "values": [],
+      "effect": "0.6 × 定位球 + 0.4 × 射门。移动端实际击球未启用该误差，AI 规划仍使用。",
+      "evidence": [
+        {
+          "source": "RE-sp",
+          "section": "The maths"
+        }
+      ]
+    },
+    {
+      "id": "set-piece-taking.spin",
+      "type": "formula",
+      "input": "定位球侧旋",
+      "values": [],
+      "effect": "逆向页给出 0.6 × 弧度 + 0.4 × 定位球。",
+      "evidence": [
+        {
+          "source": "RE-sp",
+          "section": "The maths"
+        }
+      ]
+    }
+  ],
+  "open_question": "角球和球门球对应哪些重开球类别？重抽概率的完整函数未公开。"
+}
