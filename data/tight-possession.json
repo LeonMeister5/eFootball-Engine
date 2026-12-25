@@ -1,0 +1,108 @@
+{
+  "id": "tight-possession",
+  "zh": "紧密控球",
+  "en": "Tight Possession",
+  "summary": "紧密控球缩短连续触球的最短间隔，也影响部分转向动画。带球极速由速度和盘球决定。",
+  "source": "RE-tp",
+  "mechanisms": [
+    {
+      "id": "tight-possession.cadence",
+      "type": "benefit_breakpoint",
+      "input": "紧密控球",
+      "values": [
+        60,
+        90
+      ],
+      "effect": "40–59、60–89、90–120 每点分别缩短约 0.3、1.5、0.6 ms。90 以后提升放缓。",
+      "evidence": [
+        {
+          "source": "RE-tp",
+          "section": "What a point buys"
+        }
+      ]
+    },
+    {
+      "id": "tight-possession.interval",
+      "type": "samples",
+      "input": "紧密控球",
+      "values": [
+        60,
+        80,
+        90,
+        99,
+        120
+      ],
+      "effect": "最短触球间隔依次为 229、200、185、180、167 ms。90 到 99 共缩短 5 ms。",
+      "evidence": [
+        {
+          "source": "RE-tp",
+          "section": "In numbers"
+        }
+      ]
+    },
+    {
+      "id": "tight-possession.straight",
+      "type": "condition",
+      "input": "直线慢带，速度 km/h <",
+      "values": [
+        20
+      ],
+      "effect": "触球间隔固定为 0.5 秒，提高紧密控球不缩短这个间隔。",
+      "evidence": [
+        {
+          "source": "RE-tp",
+          "section": "How it works"
+        }
+      ]
+    },
+    {
+      "id": "tight-possession.turn",
+      "type": "condition",
+      "input": "转球角度 ° ≥",
+      "values": [
+        22.5,
+        45
+      ],
+      "effect": "从 22.5° 开始加快触球。达到 45° 后，紧密控球 40、99、120 的节奏倍率为 1.02、1.20、1.24。部分模式改读盘球。",
+      "evidence": [
+        {
+          "source": "RE-tp",
+          "section": "The maths"
+        }
+      ]
+    },
+    {
+      "id": "tight-possession.animation",
+      "type": "interaction",
+      "input": "加速与紧密控球的平均值",
+      "values": [
+        40,
+        80,
+        99
+      ],
+      "effect": "部分盘带动画播放速度为 95%、104%、115%，不计增能。冲刺储备低于 20% 时每少 1 个百分点，两项各扣 1 点。",
+      "evidence": [
+        {
+          "source": "RE-tp",
+          "section": "The maths"
+        }
+      ]
+    },
+    {
+      "id": "tight-possession.burst",
+      "type": "interaction",
+      "input": "爆发状态，速度 km/h <",
+      "values": [
+        20
+      ],
+      "effect": "Acceleration Burst 对应带球状态下，触球约提前 6 ms。",
+      "evidence": [
+        {
+          "source": "RE-tp",
+          "section": "The maths"
+        }
+      ]
+    }
+  ],
+  "open_question": "哪种模式改读盘球？新增高频盘带技能如何改变间隔？"
+}

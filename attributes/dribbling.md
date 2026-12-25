@@ -1,33 +1,27 @@
-# 盘球 / Dribbling
+# 盘球 · Dribbling
 
-- 稳定属性 ID：dribbling
-- 目标版本：v6.2.0（2026-12-15）
-- 研究状态：第一轮证据筛查；未完成当前版本验证
+盘球与速度共同决定带球极速。盘球还缩短带球规划等待，加快假动作，并参与背后抢断规避。
 
-## 独立结论
+[eFootball Explained · Android 11.1.1](https://efootballexplained.com/stats/drib/) · [版本对照](../docs/VERSION-PATTERN.md)
 
-| 结论 ID | 类型 | 内容 | 出处 | 状态 |
-|---|---|---|---|---|
-| dribbling-001 | 作用 | 高速带球能力；二手资料指出与速度共同决定带球极速。 | [T](../evidence/first-pass-2026-12-15.md#t)、[E](../evidence/first-pass-2026-12-15.md#e) | 二手待复核 |
-| dribbling-002 | 版本 | 2027版高速带球的速度与触球表现较旧版改变。 | [DR](../evidence/first-pass-2026-12-15.md#dr) | 实验摘要 |
+## 关键数值
 
-## 阈值与收益模型
+| 条件 | 类型 | 效果 | 原文章节 |
+|---|---|---|---|
+| 盘球 **60、90** | 收益拐点 | 速度 90 时，40–59、60–89、90–120 每点约增加 0.036、0.101、0.028 km/h。90 后仍能提速。 | [What a point buys](https://efootballexplained.com/stats/drib/) · [In numbers](https://efootballexplained.com/stats/drib/) |
+| 卡片自身盘球 ≥ **80** | 解锁判定 | 开放三种技巧动画。状态、技能加成和增能不计。 | [The maths](https://efootballexplained.com/stats/drib/) |
+| 盘球 + 身体平衡 ≥ **150** | 解锁判定 | 对手从身后站立抢断，与持球人朝向夹角大于 135° 时，才可能做出该规避动作。 | [The maths](https://efootballexplained.com/stats/drib/) |
+| 盘球 ≥ **99** | 收益上限 | 带球规划的额外等待归零。40 时通常等 0.05 秒，一种模式等 0.10 秒。 | [The maths](https://efootballexplained.com/stats/drib/) |
 
-具体带球速度曲线未知。
+## 场景与计算
 
-本轮未录入可直接供优化器使用的数值函数。来源发表日期不等同于实际测试版本；除官方注明版本外均待确认。候选断点不是正式推荐目标。
+| 条件 | 类型 | 效果 | 原文章节 |
+|---|---|---|---|
+| 速度评分 × 盘球评分 | 计算 | 带球极速取决于两项内部评分乘积的平方根。速度/盘球为 90/70 时约 28.43 km/h，80/80 时约 28.70 km/h。 | [How it works](https://efootballexplained.com/stats/drib/) · [In numbers](https://efootballexplained.com/stats/drib/) |
+| 速度固定 90，盘球 **60、80、90、99、120** | 样本 | 带球极速依次为 27.1、29.4、30.1、30.4、31.0 km/h。 | [In numbers](https://efootballexplained.com/stats/drib/) |
+| 身高 180 cm，盘球 **40、99、120** | 交互 | 假动作播放速度约为标准的 102%、117%、122%。对应技巧技能通常按 +20，部分基础版缺技能按 −20，普通踩单车不扣。 | [The maths](https://efootballexplained.com/stats/drib/) |
+| 带球起步 | 交互 | 触球规划用加速和盘球评分的几何平均，跑动主路径单读加速。珠海测得跨代引擎起步前 10 米少用 6 帧。 | [The maths](https://efootballexplained.com/stats/drib/) · [Scenario 1–3](https://efhub.com/articles/260909_2-major-changes-to-how-dribbling-feels) |
 
-## 2026-12-16 深度调查
+**待查**　三种技巧动画的名称、评分映射和实跑加速度的变化量尚缺。
 
-证据 dribbling-E02：[专项逆向报告](https://efootballexplained.com/stats/drib/)，作者署名未确认，报告自称审计 Android 11.1.1（2026-10）；访问2026-12-16。样本量、原始代码和独立复现未知。官方 [v6.2.0移动端公告](https://www.konami.com/efootball/en-us/topic/news/6189)（2026-12-03）不能证明旧函数未改变。以下均为历史版本候选，不进入正式优化器。
-
-| 结论 ID | 类型 | 内容 | 原文定位（E02） | 状态 |
-|---|---|---|---|---|
-| dribbling-003 | 联合速度 | 极速与 √(速度评分×盘球评分) 有关；评分映射及比例常数未知。速度90时盘球60/90/120对应27.1/30.1/31.0 km/h。60、90为候选拐点，非封顶。 | How it works; In numbers | 候选 |
-| dribbling-004 | 硬阈值 | 卡片自身盘球≥80允许三种未识别技巧动画；状态、技能、增能不计。盘球+平衡≥150为背后站立抢断规避动作必要条件（夹角>135°）。 | The maths: Step, Condition | 候选 |
-| dribbling-005 | 局部上限 | 规划额外等待在99归零；40时0.05秒，另一模式0.10秒。 | The maths: Detail | 候选 |
-| dribbling-006 | 修正 | 技巧动作速度受技能±20及冲刺储备影响；储备≤80%时报告扣25，耗尽扣50。 | The maths: Detail, Limit | 候选 |
-
-珠海2026-09-09 [版本对照实验](https://efhub.com/articles/260909_2-major-changes-to-how-dribbling-feels) Scenario 1–3：新引擎低速起步和转向改善，高速盘带削弱；并非独立属性扫描。规划加速与实际移动加速的代码路径不同，实际效果未知。
-
-完整公式、有效值修正叠加及当前版验证仍缺失；未知不补造。边界输入未明确者不假定为面板值。
+[属性索引](README.md)

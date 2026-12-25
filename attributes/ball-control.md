@@ -1,43 +1,27 @@
-# 控球 / Ball Control
+# 控球 · Ball Control
 
-- 稳定属性 ID：ball-control
-- 目标版本：v6.2.0（2026-12-15）
-- 研究状态：第一轮证据筛查；未完成当前版本验证
+决定接球时能否把球停稳、第一脚把球推多远，也影响假动作触球。普通带球不读控球。
 
-## 独立结论
+[eFootball Explained · Android 11.1.1](https://efootballexplained.com/stats/bc/) · [版本对照](../docs/VERSION-PATTERN.md)
 
-| 结论 ID | 类型 | 内容 | 出处 | 状态 |
-|---|---|---|---|---|
-| ball-control-001 | 作用 | 接球控制质量及部分假动作触球效果。 | [E](../evidence/first-pass-2026-12-15.md#e) | 二手待复核 |
-| ball-control-002 | 交互 | 低体力会削弱控球有效值。 | [S](../evidence/first-pass-2026-12-15.md#s) | 研究报告待复核 |
+## 关键数值
 
-## 阈值与收益模型
-
-停球时间、转身阈值及动作分支尚需原始实验。
-
-本轮未录入可直接供优化器使用的数值函数。来源发表日期不等同于实际测试版本；除官方注明版本外均待确认。候选断点不是正式推荐目标。
-
-## 2026-12-16 深度调查（部分完成）
-
-- ball-control-003：逆足接球时，候选有效控球修正按逆足精度四档依次为 -7、-4、-2、0 点。来源：[Amadeusz 2026-10-19，逆足精度表及实测说明](https://efhub.com/articles/261019_1-weak-foot-effects-fully-revealed)。这是条件性输入修正，不是控球硬阈值。
-- ball-control-004：位置熟练度 A/B/C 对控球的候选倍率为 1/0.92/0.80；作者报告负修正向零截断，且属性最低40。仅考虑该修正时可写为 max(40, ceil(x*m))，与其他修正的组合顺序未知。[Amadeusz 2026-10-23，熟练度表及取整说明](https://efhub.com/articles/261023_1-no-position-proficiency-yet-no-stat-penalty)。
-- ball-control-005：官方 v6.0.0 [Trapping 段](https://www.konami.com/efootball/en/page/v6/versioninfo_v6-00) 修改了接球动作选择、接球移动和后续衔接；不能据此推导控球属性斜率。
-
-证据：前两项已读取作者正文，属 AI 辅助研究报告，实际测试版本、平台、样本量、原始代码定位均未知；访问日期 2026-12-16。官方 [v6.2.0 公告](https://www.konami.com/efootball/en/topic/news/6188) 日期 2026-12-03，未列出控球属性函数修改，但不证明旧公式仍有效。所有数值仅为候选，不进入正式优化器。
-
-硬阈值、收益拐点、收益上限均未确认。下一步：获取独立控球属性扫描、接球动作时长及失误率数据，控制来球速度、方向、逆足、体力与技能；复核体力修正及组合顺序。现实足球测试建议不能当作游戏实测。
-
-## 2026-12-16 深度调查续篇
-
-证据 BC-E1：[Amadeusz，2026-10-19，Stamina Changes，第1节](https://efhub.com/articles/261019_2-stamina-changes-these-cards-stand-to-benefit)。AI辅助引擎分析；测试日期、平台、样本量及精确版本 null。BC-E2：[eFootball Explained，Ball Control，What a point buys / In numbers / The maths](https://efootballexplained.com/stats/bc/)，作者未核实，页面自述审计 Android 11.1.1（2026-10），发表日期、样本量及底层函数定位 null。两者访问日期 2026-12-16；不是 v6.2.0 独立复测。
-
-| ID | 机制与候选边界 | 证据 | 状态 |
+| 条件 | 类型 | 效果 | 原文章节 |
 |---|---|---|---|
-| ball-control-006 | 剩余体力比例 s：>=0.7 无惩罚，<=0.1 倍率0.8，中间每10个百分点约恢复0.0333；据表推导候选插值 m=0.8+clamp((s-0.1)/0.6,0,1)*0.2；连续性与取整未证实。边界属于体力输入而非控球面板阈值。 | BC-E1 | 候选 |
-| ball-control-007 | 重停球额外球速：相对来球60 km/h、球员跑速20 km/h时，控球60/80/90/99对应平均8/4/1.9/0 km/h；99为该额外推球项候选收益上限，非整体控球上限；60、90附近斜率变化待核。 | BC-E2 | 候选 |
-| ball-control-008 | 较长停球动画后恢复：78/95/111分别为2/1/0次游戏更新，每次约0.037秒；离散计时边界，111输入含额外加成的具体条件待查。 | BC-E2 | 候选 |
-| ball-control-009 | 卡片自身控球>=79、>=84、>=85据称允许额外动画，85另需 Marseille Turn；不含状态和加成，具体动画未识别，候选硬阈值。 | BC-E2 | 候选 |
-| ball-control-010 | 对队友地面来球的干净控制速度边界随40至99属性从70增至80 km/h；对手来球地面边界50至60 km/h。反应时间也参与判断，对手来球推球距离由抢断决定。 | BC-E2 | 候选 |
-| ball-control-011 | 逆足修正存在冲突：BC-E2报告四档-20/-13/-6/0，与此前003的-7/-4/-2/0不同；可能涉及不同动作或字段，不能合并。 | BC-E2、003 | 冲突 |
+| 控球 **60、90** | 收益拐点 | 重停球每点减少的额外球速，40–59 约 0.14、60–89 约 0.20、90–99 约 0.21 km/h。 | [What a point buys](https://efootballexplained.com/stats/bc/) |
+| 卡片自身控球 ≥ **79、84、85** | 解锁判定 | 分档开放部分停球或技巧动作。85 档还需马赛回旋。状态、技能数值加成和增能不计。 | [The maths](https://efootballexplained.com/stats/bc/) |
+| 控球达到 **78、95、111** | 离散变化 | 长停球动作后分别再等 2、1、0 个更新周期，每周期约 37 ms。 | [What a point buys](https://efootballexplained.com/stats/bc/) · [In numbers](https://efootballexplained.com/stats/bc/) |
+| 控球 ≥ **99** | 收益上限 | 重停球额外推球速度归零。仍有方向误差，地面约 ±5°，空中约 ±10°。 | [How it works](https://efootballexplained.com/stats/bc/) · [The maths](https://efootballexplained.com/stats/bc/) |
 
-未采用 [Forensic Lab 控球页](https://efootball-lab.com/en/stats/2) 的88阈值：其公式在88时算出7.12cm，与其声称低于7cm不一致；没有取得可复核代码或实验。普通盘带与停球、假动作须分离。当前版独立实测、完整函数、动画ID、修正顺序及冲突仍待解决。已完成本轮资料调查，所有候选暂不进入正式优化器。
+## 场景与计算
+
+| 条件 | 类型 | 效果 | 原文章节 |
+|---|---|---|---|
+| 控球 **40、99** | 样本 | 队友地滚球的干净停球速度界线从 70 升到 80 km/h，高球从 50 升到 60。反应时间也参与判定。 | [The maths](https://efootballexplained.com/stats/bc/) · [How it works](https://efootballexplained.com/stats/bc/) |
+| 对手最后触球 | 交互 | 控球决定能否停稳，地滚球界线为 50–60 km/h。抢断决定第一脚把球推出多远。 | [The maths](https://efootballexplained.com/stats/bc/) |
+| 球速 km/h > **36** | 场景条件 | 假动作触球可能切换处理方式。垂直速度绝对值超过 7.5 km/h 时必切换。技能持有者的触球时间窗按控球 +20 计算。 | [The maths](https://efootballexplained.com/stats/bc/) |
+| 逆足精度 1 至 4 档 | 来源分歧 | 逆向页给出扣 20、13、6、0 点。珠海的停球表为 7、4、2、0，前一组在其表中对应盘球。两组分开保留。 | [The maths](https://efootballexplained.com/stats/bc/) · [Weak Foot Accuracy · penalty table](https://efhub.com/articles/261019_1-weak-foot-effects-fully-revealed) |
+
+**待查**　79、84、85 各对应哪一段动画？111 的输入如何叠加？
+
+[属性索引](README.md)

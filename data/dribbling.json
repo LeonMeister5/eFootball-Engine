@@ -1,0 +1,145 @@
+{
+  "id": "dribbling",
+  "zh": "盘球",
+  "en": "Dribbling",
+  "summary": "盘球与速度共同决定带球极速。盘球还缩短带球规划等待，加快假动作，并参与背后抢断规避。",
+  "source": "RE-drib",
+  "mechanisms": [
+    {
+      "id": "dribbling.top-speed",
+      "type": "benefit_breakpoint",
+      "input": "盘球",
+      "values": [
+        60,
+        90
+      ],
+      "effect": "速度 90 时，40–59、60–89、90–120 每点约增加 0.036、0.101、0.028 km/h。90 后仍能提速。",
+      "evidence": [
+        {
+          "source": "RE-drib",
+          "section": "What a point buys"
+        },
+        {
+          "source": "RE-drib",
+          "section": "In numbers"
+        }
+      ]
+    },
+    {
+      "id": "dribbling.tricks",
+      "type": "hard_threshold",
+      "input": "卡片自身盘球 ≥",
+      "values": [
+        80
+      ],
+      "effect": "开放三种技巧动画。状态、技能加成和增能不计。",
+      "evidence": [
+        {
+          "source": "RE-drib",
+          "section": "The maths"
+        }
+      ]
+    },
+    {
+      "id": "dribbling.evasion",
+      "type": "hard_threshold",
+      "input": "盘球 + 身体平衡 ≥",
+      "values": [
+        150
+      ],
+      "effect": "对手从身后站立抢断，与持球人朝向夹角大于 135° 时，才可能做出该规避动作。",
+      "evidence": [
+        {
+          "source": "RE-drib",
+          "section": "The maths"
+        }
+      ]
+    },
+    {
+      "id": "dribbling.planning",
+      "type": "benefit_cap",
+      "input": "盘球 ≥",
+      "values": [
+        99
+      ],
+      "effect": "带球规划的额外等待归零。40 时通常等 0.05 秒，一种模式等 0.10 秒。",
+      "evidence": [
+        {
+          "source": "RE-drib",
+          "section": "The maths"
+        }
+      ]
+    },
+    {
+      "id": "dribbling.speed-score",
+      "type": "formula",
+      "input": "速度评分 × 盘球评分",
+      "values": [],
+      "effect": "带球极速取决于两项内部评分乘积的平方根。速度/盘球为 90/70 时约 28.43 km/h，80/80 时约 28.70 km/h。",
+      "evidence": [
+        {
+          "source": "RE-drib",
+          "section": "How it works"
+        },
+        {
+          "source": "RE-drib",
+          "section": "In numbers"
+        }
+      ]
+    },
+    {
+      "id": "dribbling.speed-90",
+      "type": "samples",
+      "input": "速度固定 90，盘球",
+      "values": [
+        60,
+        80,
+        90,
+        99,
+        120
+      ],
+      "effect": "带球极速依次为 27.1、29.4、30.1、30.4、31.0 km/h。",
+      "evidence": [
+        {
+          "source": "RE-drib",
+          "section": "In numbers"
+        }
+      ]
+    },
+    {
+      "id": "dribbling.feint",
+      "type": "interaction",
+      "input": "身高 180 cm，盘球",
+      "values": [
+        40,
+        99,
+        120
+      ],
+      "effect": "假动作播放速度约为标准的 102%、117%、122%。对应技巧技能通常按 +20，部分基础版缺技能按 −20，普通踩单车不扣。",
+      "evidence": [
+        {
+          "source": "RE-drib",
+          "section": "The maths"
+        }
+      ]
+    },
+    {
+      "id": "dribbling.pickup",
+      "type": "interaction",
+      "input": "带球起步",
+      "values": [],
+      "effect": "触球规划用加速和盘球评分的几何平均，跑动主路径单读加速。珠海测得跨代引擎起步前 10 米少用 6 帧。",
+      "evidence": [
+        {
+          "source": "RE-drib",
+          "section": "The maths"
+        },
+        {
+          "source": "A0",
+          "section": "Scenario 1–3"
+        }
+      ]
+    }
+  ],
+  "open_question": "三种技巧动画的名称、评分映射和实跑加速度的变化量尚缺。"
+}

@@ -1,0 +1,148 @@
+{
+  "id": "ball-control",
+  "zh": "控球",
+  "en": "Ball Control",
+  "summary": "决定接球时能否把球停稳、第一脚把球推多远，也影响假动作触球。普通带球不读控球。",
+  "source": "RE-bc",
+  "mechanisms": [
+    {
+      "id": "ball-control.push-rate",
+      "type": "benefit_breakpoint",
+      "input": "控球",
+      "values": [
+        60,
+        90
+      ],
+      "effect": "重停球每点减少的额外球速，40–59 约 0.14、60–89 约 0.20、90–99 约 0.21 km/h。",
+      "evidence": [
+        {
+          "source": "RE-bc",
+          "section": "What a point buys"
+        }
+      ]
+    },
+    {
+      "id": "ball-control.animation",
+      "type": "hard_threshold",
+      "input": "卡片自身控球 ≥",
+      "values": [
+        79,
+        84,
+        85
+      ],
+      "effect": "分档开放部分停球或技巧动作。85 档还需马赛回旋。状态、技能数值加成和增能不计。",
+      "evidence": [
+        {
+          "source": "RE-bc",
+          "section": "The maths"
+        }
+      ]
+    },
+    {
+      "id": "ball-control.recovery",
+      "type": "discrete",
+      "input": "控球达到",
+      "values": [
+        78,
+        95,
+        111
+      ],
+      "effect": "长停球动作后分别再等 2、1、0 个更新周期，每周期约 37 ms。",
+      "evidence": [
+        {
+          "source": "RE-bc",
+          "section": "What a point buys"
+        },
+        {
+          "source": "RE-bc",
+          "section": "In numbers"
+        }
+      ]
+    },
+    {
+      "id": "ball-control.push",
+      "type": "benefit_cap",
+      "input": "控球 ≥",
+      "values": [
+        99
+      ],
+      "effect": "重停球额外推球速度归零。仍有方向误差，地面约 ±5°，空中约 ±10°。",
+      "evidence": [
+        {
+          "source": "RE-bc",
+          "section": "How it works"
+        },
+        {
+          "source": "RE-bc",
+          "section": "The maths"
+        }
+      ]
+    },
+    {
+      "id": "ball-control.incoming",
+      "type": "samples",
+      "input": "控球",
+      "values": [
+        40,
+        99
+      ],
+      "effect": "队友地滚球的干净停球速度界线从 70 升到 80 km/h，高球从 50 升到 60。反应时间也参与判定。",
+      "evidence": [
+        {
+          "source": "RE-bc",
+          "section": "The maths"
+        },
+        {
+          "source": "RE-bc",
+          "section": "How it works"
+        }
+      ]
+    },
+    {
+      "id": "ball-control.interception",
+      "type": "interaction",
+      "input": "对手最后触球",
+      "values": [],
+      "effect": "控球决定能否停稳，地滚球界线为 50–60 km/h。抢断决定第一脚把球推出多远。",
+      "evidence": [
+        {
+          "source": "RE-bc",
+          "section": "The maths"
+        }
+      ]
+    },
+    {
+      "id": "ball-control.feint",
+      "type": "condition",
+      "input": "球速 km/h >",
+      "values": [
+        36
+      ],
+      "effect": "假动作触球可能切换处理方式。垂直速度绝对值超过 7.5 km/h 时必切换。技能持有者的触球时间窗按控球 +20 计算。",
+      "evidence": [
+        {
+          "source": "RE-bc",
+          "section": "The maths"
+        }
+      ]
+    },
+    {
+      "id": "ball-control.weak-foot",
+      "type": "conflict",
+      "input": "逆足精度 1 至 4 档",
+      "values": [],
+      "effect": "逆向页给出扣 20、13、6、0 点。珠海的停球表为 7、4、2、0，前一组在其表中对应盘球。两组分开保留。",
+      "evidence": [
+        {
+          "source": "RE-bc",
+          "section": "The maths"
+        },
+        {
+          "source": "A4",
+          "section": "Weak Foot Accuracy · penalty table"
+        }
+      ]
+    }
+  ],
+  "open_question": "79、84、85 各对应哪一段动画？111 的输入如何叠加？"
+}

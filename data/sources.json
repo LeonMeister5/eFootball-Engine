@@ -1,0 +1,74 @@
+{
+  "A0": {
+    "url": "https://efhub.com/articles/260909_2-major-changes-to-how-dribbling-feels",
+    "locator": "Scenario 1–3",
+    "author": "Amadeusz",
+    "version": null
+  },
+  "A4": {
+    "url": "https://efhub.com/articles/261019_1-weak-foot-effects-fully-revealed",
+    "locator": "Weak Foot Accuracy · penalty table",
+    "author": "Amadeusz",
+    "version": null
+  },
+  "A5": {
+    "url": "https://efhub.com/articles/261019_2-stamina-changes-these-cards-stand-to-benefit",
+    "locator": "§1 · stamina",
+    "author": "Amadeusz",
+    "version": null
+  },
+  "A6": {
+    "url": "https://efhub.com/articles/261019_3-passing-and-finishing-the-threshold-is-90-for-both",
+    "locator": "Passing and Finishing",
+    "author": "Amadeusz",
+    "version": null
+  },
+  "A10": {
+    "url": "https://efhub.com/articles/261116_1-a-study-of-the-five-goalkeeping-stats",
+    "locator": "Goalkeeping stats",
+    "author": "Amadeusz",
+    "version": null
+  },
+  "A11": {
+    "url": "https://efhub.com/articles/261116_2-offensive-awareness-mechanics-explained",
+    "locator": "§1–4 · runs and transitions",
+    "author": "Amadeusz",
+    "version": null
+  },
+  "A14": {
+    "url": "https://efhub.com/articles/261205_5-big-nerf-99-gk-reach-now-plays-like-72",
+    "locator": "§1–4 · 6.2 comparison",
+    "author": "Amadeusz",
+    "version": "6.2"
+  },
+  "A15": {
+    "url": "https://efhub.com/articles/261207_8-the-mechanic-that-overhauls-defender-builds",
+    "locator": "Match-up and man marking",
+    "author": "Amadeusz",
+    "version": null
+  },
+  "A16": {
+    "url": "https://efhub.com/articles/261209_5-have-long-shots-finally-been-nerfed",
+    "locator": "v6.2 · goalkeeper positioning",
+    "author": "Amadeusz",
+    "version": "6.2"
+  },
+  "RE-bc": {
+    "url": "https://efootballexplained.com/stats/bc/",
+    "author": "eFootball Explained",
+    "version": "Android 11.1.1",
+    "locator": "What it does / How it works"
+  },
+  "RE-drib": {
+    "url": "https://efootballexplained.com/stats/drib/",
+    "author": "eFootball Explained",
+    "version": "Android 11.1.1",
+    "locator": "What it does / How it works"
+  },
+  "RE-tp": {
+    "url": "https://efootballexplained.com/stats/tp/",
+    "author": "eFootball Explained",
+    "version": "Android 11.1.1",
+    "locator": "What it does / How it works"
+  }
+}
