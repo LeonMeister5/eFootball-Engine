@@ -55,7 +55,7 @@ for name in read('order'):
             rows.append(f"| {field} | {labels[m['type']]} | {m['effect']} | {' · '.join(refs)} |")
         if rows:
             lines += ['', '## '+title, '', '| 条件 | 类型 | 效果 | 原文章节 |','|---|---|---|---|', *rows]
-    lines += ['', '**待查**　'+d['open_question'], '', '[属性索引](README.md)']
+    lines += ['', '[属性索引](README.md)']
     emit(name,lines)
 if len(read('order')) != 26:
     raise ValueError('Expected 26 attributes')

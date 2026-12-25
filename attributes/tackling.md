@@ -20,6 +20,4 @@
 | 跑速 km/h **22、30、33** | 场景条件 | 22 起站抢额外范围缩小，30 时只剩两成。铲球固定范围部分从 2 降到 30 时的 0.55，33 时归零。 | [How it works](https://efootballexplained.com/stats/tack/) · [The maths](https://efootballexplained.com/stats/tack/) |
 | 拦截对方来球 | 交互 | 抢断控制接触后推球量，控球控制可干净停下的球速界线。 | [The maths](https://efootballexplained.com/stats/tack/) |
 
-**待查**　伸展值的单位和 75 档计时对应的动作阶段尚未定位。
-
 [属性索引](README.md)

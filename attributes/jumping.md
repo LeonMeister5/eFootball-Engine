@@ -19,6 +19,4 @@
 | 185 cm，完整起跳 **40、70、99、120** | 样本 | 触及约 2.17、2.39、2.60、2.76 米。每点约 0.74 厘米，身高每厘米约增 0.67 厘米。 | [What a point buys](https://efootballexplained.com/stats/jump/) · [In numbers](https://efootballexplained.com/stats/jump/) |
 | 极高球，门将跳跃 **40、99、120** | 样本 | 约 2.4 米以上且随身高调整，手部额外伸展上限约 26、36、39 厘米。起身二扑、受压抱球时超过 80 最多再增 2 厘米。 | [The maths](https://efootballexplained.com/stats/jump/) |
 
-**待查**　哪些头球动作强制使用小跳？高球伸手界线如何按身高缩放？
-
 [属性索引](README.md)

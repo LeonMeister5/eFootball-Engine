@@ -4,6 +4,7 @@ import re
 import unittest
 from pathlib import Path
 from formulas import ball_speed
+from choices import check_slots, gates
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -40,6 +41,31 @@ class Corpus(unittest.TestCase):
             for link in re.findall(r'\]\(([^)]+)\)', path.read_text()):
                 if not link.startswith(('https:', 'http:', '#')):
                     self.assertTrue((path.parent / link.split('#')[0]).exists(), (path,link))
+
+    def test_slots(self):
+        args = dict(native=['native'], kept=['a'], eligible=['a','b','c','d','e','f','native'])
+        self.assertEqual(check_slots(**args, additions=['b','c','d','e']), 0)
+        self.assertEqual(check_slots(**args, additions=['b']), 3)
+        for bad in (['native'], ['a'], ['b','b'], ['x'], ['b','c','d','e','f']):
+            with self.assertRaises(ValueError):
+                check_slots(**args, additions=bad)
+
+    def test_skill_gates(self):
+        def check(bc=85, card=69, match=69, curl=76, skills=()):
+            return gates(card_control=bc, card_low_pass=card, match_low_pass=match,
+                         curl=curl, skills=skills)
+        turn = 'ball-control.marseille'
+        self.assertFalse(check()[turn])
+        self.assertFalse(check(bc=84, skills=['marseille-turn'])[turn])
+        self.assertTrue(check(skills=['marseille-turn'])[turn])
+        outside = 'low-pass.outside'
+        self.assertFalse(check(skills=['outside-curler'])[outside])
+        self.assertTrue(check(card=70)[outside])
+        self.assertTrue(check(match=70)[outside])
+        for value in (75,76,80,81):
+            self.assertEqual(check(curl=value)['curl.long'], value >= 81)
+            self.assertEqual(check(curl=value, skills=['pinpoint-crossing'])['curl.long'],
+                             value >= 76)
 
     def test_speed(self):
         self.assertAlmostEqual(ball_speed(1, 1), 30.7)

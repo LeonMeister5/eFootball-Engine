@@ -20,6 +20,4 @@
 | 双方差值，己方减对方 **-30、30** | 计算 | D = 头球差 + 跳跃差 + 身体接触差 + 身高差(cm)/2，空中优势给持有方加 5。有效区间为 −30 至 30，与距离共同影响出球偏差。 | [The maths](https://efootballexplained.com/stats/head/) |
 | 跑动头球 **40、99** | 交互 | 跑动质量损失上限从 70% 降至 10%。约 11–16 km/h 后开始受影响，跑向和朝向不一致时更早。 | [The maths](https://efootballexplained.com/stats/head/) |
 
-**待查**　对抗差值溢出的实际可达范围、极端身高和技能叠加顺序待核。
-
 [属性索引](README.md)

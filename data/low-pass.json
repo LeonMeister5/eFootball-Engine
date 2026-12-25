@@ -30,15 +30,19 @@
     {
       "id": "low-pass.outside",
       "type": "hard_threshold",
-      "input": "卡值与比赛值均低于",
+      "input": "卡值或比赛值 ≥",
       "values": [
         70
       ],
-      "effect": "部分外脚背传球动作关闭。",
+      "effect": "解除外脚背地传弧线动作的属性限制。两者都低于 70 时只保留两种弧线版本。外脚背弧线球技能不能绕过此条件，传球方向仍须合适。",
       "evidence": [
         {
           "source": "RE-lp",
           "section": "The maths"
+        },
+        {
+          "source": "RE-outside-curler",
+          "section": "Outside Curler · Which stats it reads"
         }
       ],
       "status": "reported",
@@ -131,7 +135,7 @@
       "applicability": "source_build"
     }
   ],
-  "open_question": "哪些外脚背动作不受 70 限制？各辅助等级的误差开关仍需对照。",
+  "open_question": "低于 70 时保留的两种动作对应哪些传球场景？辅助等级如何影响失误判定？",
   "review": {
     "target": "6.2.1",
     "patch_source": "A621",

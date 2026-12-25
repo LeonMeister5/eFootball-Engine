@@ -20,6 +20,4 @@
 | 特定无球跑动 | 交互 | 门将取加速和门将意识的均值，指定对位或盯人取防守意识，部分进攻跑位取进攻意识。 | [The maths](https://efootballexplained.com/stats/accel/) · [Match-up and man marking](https://efhub.com/articles/261207_8-the-mechanic-that-overhauls-defender-builds) |
 | 特定带球状态低于 km/h **20** | 场景条件 | Acceleration Burst 增强 2.5% 带球加速度。触球规划和跑动主路径分别计算。 | [The maths](https://efootballexplained.com/stats/accel/) |
 
-**待查**　手控球员何时进入系统指派的加速分支？三段推力系数待核。
-
 [属性索引](README.md)

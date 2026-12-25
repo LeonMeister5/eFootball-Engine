@@ -18,6 +18,4 @@
 | 解围 **40、60、90、99、120** | 样本 | 扑出动作最大伸展倍率约为 0.90、0.97、1.09、1.12、1.16。 | [In numbers](https://efootballexplained.com/stats/gkp/) · [How it works](https://efootballexplained.com/stats/gkp/) |
 | 解围 **40、99** | 样本 | 两类方向参数分别从 1 升至 25、15 升至 70。另一个球速界线在 60 到 120 间由 30 升至 40 km/h。 | [The maths](https://efootballexplained.com/stats/gkp/) |
 
-**待查**　方向参数与实际反弹角、落点之间的映射仍缺。
-
 [属性索引](README.md)

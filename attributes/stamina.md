@@ -21,6 +21,4 @@
 | 持球速度 km/h > **22** | 场景条件 | 约 3 秒耗完整条冲刺储备。失去球权后约 7 秒回满，慢带约 12 秒。主槽疲劳会将储备容量压低至最低两成。 | [The maths](https://efootballexplained.com/stats/stamina/) |
 | 冲刺储备 % **80、20、0** | 场景条件 | ≤80% 时假动作盘球扣 25，耗尽扣 50。低于 20% 时射门、地传、空传、脚下力量最多扣 5，带球动画也变慢。 | [The maths](https://efootballexplained.com/stats/stamina/) |
 
-**待查**　哪个球队指令会使站立也消耗体力？衰减与状态修正的先后顺序仍缺。
-
 [属性索引](README.md)

@@ -19,6 +19,4 @@
 | 加速 80，速度 **40、80、90、99** | 样本 | 40 米计划用时约 5.80、5.40、5.28、5.24 秒。90 与 99 相差约 0.04 秒。 | [In numbers](https://efootballexplained.com/stats/speed/) |
 | 剩余体力 % **70、10** | 交互 | 低于 70% 开始衰减，10% 时倍率降到 0.9，增能额外点数保留。 | [The maths](https://efootballexplained.com/stats/speed/) · [§1 · stamina](https://efhub.com/articles/261019_2-stamina-changes-these-cards-stand-to-benefit) |
 
-**待查**　99 以上的计划极速能否完全反映在实际位移上？特殊带球模式对应哪个操作？
-
 [属性索引](README.md)

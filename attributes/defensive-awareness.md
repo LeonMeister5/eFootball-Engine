@@ -21,6 +21,4 @@
 | 盯人技能 | 交互 | 盯人表在比赛值上加 5，加成限至 99。101、106 档需靠属性本身达到。 | [The maths](https://efootballexplained.com/stats/da/) |
 | 系统选中对位或执行盯人 | 计算 | 有效加速取（加速 + 防守意识）÷ 2。其他回防跑动不能一概套用。 | [The maths](https://efootballexplained.com/stats/da/) · [Match-up and man marking](https://efhub.com/articles/261207_8-the-mechanic-that-overhauls-defender-builds) |
 
-**待查**　系统如何选中对位防守人？二次封堵搜索窗口缩短的净效果待测。
-
 [属性索引](README.md)

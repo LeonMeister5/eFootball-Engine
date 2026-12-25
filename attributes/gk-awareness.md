@@ -22,6 +22,4 @@
 | 意识 **40、80、99、120** | 样本 | 可出击球约 3.3 秒内到达时，从上次出球起的决策等待为 0.48、0.30、0.22、0.11 秒。 | [The maths](https://efootballexplained.com/stats/gka/) |
 | 门将无球移动 | 计算 | 加速与守门员意识取平均，珠海给出的取整为半点向上。 | [The maths](https://efootballexplained.com/stats/gka/) · [Goalkeeping stats](https://efhub.com/articles/261116_1-a-study-of-the-five-goalkeeping-stats) |
 
-**待查**　6.2 调整近射预判后，哪些提前移动档位仍在使用？
-
 [属性索引](README.md)

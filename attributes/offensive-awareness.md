@@ -21,6 +21,4 @@
 |---|---|---|---|
 | 进攻意识 > **85** | 场景条件 | 夺回球权后加快阵型目标切换。99 缩短约 0.12 秒，120 缩短约 0.30 秒。实际到位还取决于速度与路线。 | [The maths](https://efootballexplained.com/stats/oa/) · [§1–4 · runs and transitions](https://efhub.com/articles/261116_2-offensive-awareness-mechanics-explained) |
 
-**待查**　珠海的反击候选与逆向页的支援跑位是否同一分支？补射等待图未读出。
-
 [属性索引](README.md)

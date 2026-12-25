@@ -286,5 +286,21 @@
     "version": "6.2.1",
     "accessed": "2026-12-25",
     "evidence": "author_report"
+  },
+  "RE-marseille-turn": {
+    "url": "https://efootballexplained.com/skills/marseille-turn/",
+    "author": "eFootball Explained",
+    "version": "Android 11.1.1",
+    "locator": "The maths",
+    "accessed": "2026-12-25",
+    "evidence": "reported_reverse_engineering"
+  },
+  "RE-outside-curler": {
+    "url": "https://efootballexplained.com/skills/outside-curler/",
+    "author": "eFootball Explained",
+    "version": "Android 11.1.1",
+    "locator": "Which stats it reads",
+    "accessed": "2026-12-25",
+    "evidence": "reported_reverse_engineering"
   }
 }

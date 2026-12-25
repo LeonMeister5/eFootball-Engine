@@ -20,6 +20,4 @@
 | 别扭触球，射门 **40、99** | 交互 | 踢呲概率从 90% 降至 60%。高速来球和高速跑动也可能触发。精度技能同类取最高值。 | [The maths](https://efootballexplained.com/stats/fin/) |
 | 距目标不足 8 米 | 交互 | 头球比射门高超过 10 点或有头球技能，优先尝试头球。任意球误差另读定位球。 | [The maths](https://efootballexplained.com/stats/fin/) |
 
-**待查**　哪种手动射门设置关闭踢呲判定？比赛全局加成在哪些模式生效？
-
 [属性索引](README.md)

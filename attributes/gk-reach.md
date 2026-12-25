@@ -19,6 +19,4 @@
 | 侧扑覆盖 **40、63、90、91、99、120** | 样本 | 最大伸展倍率约为 0.94、1、1.08、1.09、1.12、1.16。 | [How it works](https://efootballexplained.com/stats/gkreach/) |
 | 来球距离 ≥ 米 **20** | 场景条件 | 最低反应时间改读覆盖。8–20 米混合覆盖与反应。 | [The maths](https://efootballexplained.com/stats/gkreach/) |
 
-**待查**　6.2 封堵新旧公式图待核。侧扑与封堵的选型边界仍缺。
-
 [属性索引](README.md)

@@ -21,6 +21,4 @@
 | 爆发状态，速度 km/h < **20** | 交互 | Acceleration Burst 对应带球状态下，触球约提前 6 ms。 | [The maths](https://efootballexplained.com/stats/tp/) |
 | 慢带转向 45°–67°，紧密控球 **40、99** | 样本 | 触球间隔由 0.49 降至 0.40 秒。 | [How it works](https://efootballexplained.com/stats/tp/) |
 
-**待查**　哪种模式改读盘球？新增高频盘带技能如何改变间隔？
-
 [属性索引](README.md)

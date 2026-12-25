@@ -23,6 +23,4 @@
 | 带球起步 | 交互 | 触球规划用加速和盘球评分的几何平均，跑动主路径单读加速。珠海测得跨代引擎起步前 10 米少用 6 帧。 | [The maths](https://efootballexplained.com/stats/drib/) · [Scenario 1–3](https://efhub.com/articles/260909_2-major-changes-to-how-dribbling-feels) |
 | 冲刺储备 % ≤ **80** | 场景条件 | 假动作速度计算先扣 25 点盘球，耗尽时扣 50，再应用技能修正。 | [The maths](https://efootballexplained.com/stats/drib/) |
 
-**待查**　三种技巧动画的名称、评分映射和实跑加速度的变化量尚缺。
-
 [属性索引](README.md)

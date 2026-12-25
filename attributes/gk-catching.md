@@ -19,6 +19,4 @@
 | 抱住慢球，km/h < **50** | 场景条件 | 跳过上述两项评分修正，取接球、反应、覆盖三者最高值。 | [The maths](https://efootballexplained.com/stats/gkc/) |
 | 接球 **40、99** | 样本 | 对方射门后不可抱球的初始时间从 0.37 降到 0.22 秒。动作切换另看 64–90 km/h 的较低界线，随距离和球高变化。 | [The maths](https://efootballexplained.com/stats/gkc/) · [How it works](https://efootballexplained.com/stats/gkc/) |
 
-**待查**　珠海标出的 91 和 100 涉及哪些伸展分支？原图公式待核。
-
 [属性索引](README.md)

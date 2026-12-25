@@ -55,7 +55,10 @@
         }
       ],
       "status": "reported",
-      "applicability": "source_build"
+      "applicability": "source_build",
+      "with_skill": {
+        "pinpoint-crossing": 76
+      }
     },
     {
       "id": "curl.target",

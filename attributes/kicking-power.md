@@ -15,6 +15,4 @@
 | 逆足精度 1 至 4 档 | 交互 | 珠海记录的最高出球速度为 100、106.7、113.3、120 km/h。 | [Weak Foot Accuracy · penalty table](https://efhub.com/articles/261019_1-weak-foot-effects-fully-revealed) |
 | 脚下力量 **99** | 交互 | 接近满力点球最多加 10 km/h，满力长任意球最多加 8 km/h。 | [The maths](https://efootballexplained.com/stats/kp/) |
 
-**待查**　哪些动作使用较低的限速表？逆足与动作上限的计算顺序待核。
-
 [属性索引](README.md)

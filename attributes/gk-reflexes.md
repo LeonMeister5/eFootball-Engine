@@ -22,6 +22,4 @@
 | 来球距离，米 **8、20** | 场景条件 | 8 米内取反应，8–20 米混合反应与覆盖，20 米起取覆盖。 | [What it does](https://efootballexplained.com/stats/gkr/) |
 | 旧版 8 米内，反应 **40、99、120** | 样本 | 最快响应约 100、63、50 ms。 | [How it works](https://efootballexplained.com/stats/gkr/) |
 
-**待查**　6.2 近射更新后的最短响应曲线待复测。珠海 69 档的选型条件未从图中读出。
-
 [属性索引](README.md)

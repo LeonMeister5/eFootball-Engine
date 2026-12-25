@@ -14,6 +14,4 @@
 | AI 点球瞄准 | 计算 | 0.6 × 定位球 + 0.4 × 射门。移动端实际击球未启用该误差，AI 规划仍使用。 | [The maths](https://efootballexplained.com/stats/sp/) |
 | 定位球侧旋 | 计算 | 逆向页给出 0.6 × 弧度 + 0.4 × 定位球。 | [The maths](https://efootballexplained.com/stats/sp/) |
 
-**待查**　角球和球门球对应哪些重开球类别？重抽概率的完整函数未公开。
-
 [属性索引](README.md)

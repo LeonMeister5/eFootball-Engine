@@ -29,14 +29,34 @@
       "input": "卡片自身控球 ≥",
       "values": [
         79,
-        84,
-        85
+        84
       ],
-      "effect": "分档开放部分停球或技巧动作。85 档还需马赛回旋。状态、技能数值加成和增能不计。",
+      "effect": "分别开放部分停球或技巧动作，具体动作未识别。状态、技能加成和增能不计。",
       "evidence": [
         {
           "source": "RE-bc",
           "section": "The maths"
+        }
+      ],
+      "status": "reported",
+      "applicability": "source_build"
+    },
+    {
+      "id": "ball-control.marseille",
+      "type": "hard_threshold",
+      "input": "持有马赛回旋，卡片自身控球 ≥",
+      "values": [
+        85
+      ],
+      "effect": "接球时多一种特殊第一脚触球动画。增能和技能数值加成不计。这个条件只限制额外接球动作。",
+      "evidence": [
+        {
+          "source": "RE-bc",
+          "section": "The maths"
+        },
+        {
+          "source": "RE-marseille-turn",
+          "section": "Marseille Turn · The maths"
         }
       ],
       "status": "reported",
@@ -210,7 +230,7 @@
       "applicability": "source_build"
     }
   ],
-  "open_question": "79、84、85 各对应哪一段动画？111 的输入如何叠加？",
+  "open_question": "控球 79、84 对应哪些动作？长停球计时的 111 是否可由常规培养和加成达到？",
   "review": {
     "target": "6.2.1",
     "patch_source": "A621",

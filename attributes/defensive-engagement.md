@@ -20,6 +20,4 @@
 | 拦截技能 | 交互 | 切线等待、重新规划和切线冲刺输入 +5。切线重算在 40、99、120 时分别间隔 13、4、1 周期。 | [The maths](https://efootballexplained.com/stats/de/) |
 | 第二人施压 **40、99、120** | 交互 | 出球后等待 0.59、0.44、0.41 秒。破坏者对应 0.52、0.33、0.30 秒。 | [The maths](https://efootballexplained.com/stats/de/) |
 
-**待查**　哪条球队指令可以跳过切线等待？手控防守何时交给 AI 选速？
-
 [属性索引](README.md)

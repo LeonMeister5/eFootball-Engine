@@ -2,7 +2,9 @@
 
 **[查看 26 项属性](attributes/README.md)**　·　[技能索引](skills/README.md)　·　[版本对照](docs/VERSION-PATTERN.md)
 
-查一个数值时，先看它改变哪个动作，再看判定读取哪种属性值。
+研究先服务于两项选择：培养点花在哪里，五个追加技能位留给谁。之后再做独立卡片评级。
+
+[加点与技能联动示例](engine/README.md) · [本轮优先问题](docs/RESEARCH-PROGRESS.md)
 
 | 想查什么 | 从这里开始 |
 |---|---|

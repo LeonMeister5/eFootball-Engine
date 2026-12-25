@@ -20,6 +20,4 @@
 | 弧度 **60、81、90、99、120** | 样本 | 弧线射门侧旋为 5.9、7.2、7.8、8.0、8.4。 | [In numbers](https://efootballexplained.com/stats/curl/) |
 | 逆足精度 1–4 档 | 交互 | 弧度依次扣 24、17、10、3 点。定位球侧旋另取 60% 弧度与 40% 定位球。 | [The maths](https://efootballexplained.com/stats/curl/) · [Weak Foot Accuracy · penalty table](https://efhub.com/articles/261019_1-weak-foot-effects-fully-revealed) |
 
-**待查**　侧旋数值如何转换为不同球速、距离下的横向位移？
-
 [属性索引](README.md)

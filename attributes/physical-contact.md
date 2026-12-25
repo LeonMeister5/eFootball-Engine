@@ -21,6 +21,4 @@
 | 持续肩撞，双方差值 **-40、0、40** | 样本 | 可抵抗约 2、3、4 秒。持球碰撞按比例分摊时，80 对 70 承受约 47% 推力。 | [The maths](https://efootballexplained.com/stats/pc/) · [How it works](https://efootballexplained.com/stats/pc/) |
 | 身体接触 **40、99、120** | 样本 | 对方伸脚可绊倒自己的距离由 0.30 降至 0.20、0.16 米。 | [The maths](https://efootballexplained.com/stats/pc/) |
 
-**待查**　哪些碰撞改按比例分摊？速度差与角度的修正顺序待核。
-
 [属性索引](README.md)

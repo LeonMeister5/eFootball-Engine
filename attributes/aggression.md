@@ -18,6 +18,4 @@
 | 积极性 **40、99、110** | 样本 | 另一抢断变体要求球离持球人至少约 1.2、0.2、0 米。 | [The maths](https://efootballexplained.com/stats/aggr/) |
 | 积极性 **50、99、120** | 样本 | AI 切换盯人模式的距离范围从 10 米缩至 4 米、1 米。手控球员排除在外。 | [The maths](https://efootballexplained.com/stats/aggr/) |
 
-**待查**　手动施压指令启用时，积极性对跑速的贡献有多大？
-
 [属性索引](README.md)
