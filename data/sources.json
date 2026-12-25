@@ -166,5 +166,47 @@
     "author": "eFootball Explained",
     "version": "Android 11.1.1",
     "locator": "What it does / How it works"
+  },
+  "RE-speed": {
+    "url": "https://efootballexplained.com/stats/speed/",
+    "author": "eFootball Explained",
+    "version": "Android 11.1.1",
+    "locator": "What it does / How it works"
+  },
+  "RE-accel": {
+    "url": "https://efootballexplained.com/stats/accel/",
+    "author": "eFootball Explained",
+    "version": "Android 11.1.1",
+    "locator": "What it does / How it works"
+  },
+  "RE-kp": {
+    "url": "https://efootballexplained.com/stats/kp/",
+    "author": "eFootball Explained",
+    "version": "Android 11.1.1",
+    "locator": "What it does / How it works"
+  },
+  "RE-jump": {
+    "url": "https://efootballexplained.com/stats/jump/",
+    "author": "eFootball Explained",
+    "version": "Android 11.1.1",
+    "locator": "What it does / How it works"
+  },
+  "RE-pc": {
+    "url": "https://efootballexplained.com/stats/pc/",
+    "author": "eFootball Explained",
+    "version": "Android 11.1.1",
+    "locator": "What it does / How it works"
+  },
+  "RE-balance": {
+    "url": "https://efootballexplained.com/stats/balance/",
+    "author": "eFootball Explained",
+    "version": "Android 11.1.1",
+    "locator": "What it does / How it works"
+  },
+  "RE-stamina": {
+    "url": "https://efootballexplained.com/stats/stamina/",
+    "author": "eFootball Explained",
+    "version": "Android 11.1.1",
+    "locator": "What it does / How it works"
   }
 }

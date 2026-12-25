@@ -1,42 +1,26 @@
-# 体力 / Stamina
+# 体力 · Stamina
 
-- 稳定属性 ID：stamina
-- 目标版本：v6.2.0（2026-12-15）
-- 研究状态：第一轮证据筛查；未完成当前版本验证
+体力决定总容量，移动速度决定消耗。持球冲刺另有短期储备，两者影响不同的属性和动作。
 
-## 独立结论
+[eFootball Explained · Android 11.1.1](https://efootballexplained.com/stats/stamina/) · [版本对照](../docs/VERSION-PATTERN.md)
 
-| 结论 ID | 类型 | 内容 | 出处 | 状态 |
-|---|---|---|---|---|
-| stamina-001 | 作用 | 比赛体力余量影响部分有效能力值；官方6.0调整特定战术消耗及中卫半场恢复。 | [K6](../evidence/first-pass-2026-12-15.md#k6) | 官方6.0 |
-| stamina-002 | 断点 | 2027研究报告称余量70%开始衰减，10%及以下达到该路径最大衰减；旧版报告起点50%。 | [S](../evidence/first-pass-2026-12-15.md#s) | 候选体力比例断点 |
-| stamina-003 | 幅度 | 速度与加速最大下降10%；报告列出的若干身体和技术能力最大下降20%。 | [S](../evidence/first-pass-2026-12-15.md#s) | 研究报告待复核 |
+## 关键数值
 
-## 阈值与收益模型
+| 条件 | 类型 | 效果 | 原文章节 |
+|---|---|---|---|
+| 体力 **70、90、95、100** | 收益拐点 | 以体力 80 的容量为基准，五段每点约加基准量的 1.3%、2.0%、3.4%、3.6%、2.2%。 | [What a point buys](https://efootballexplained.com/stats/stamina/) |
 
-70%是剩余体力比例，不是卡面体力70。
+## 场景与计算
 
-本轮未录入可直接供优化器使用的数值函数。来源发表日期不等同于实际测试版本；除官方注明版本外均待确认。候选断点不是正式推荐目标。
+| 条件 | 类型 | 效果 | 原文章节 |
+|---|---|---|---|
+| 体力 **70、80、90、99、120** | 样本 | 相对容量为 0.80、1、1.22、1.53、2.00 倍。中场休息按位置恢复固定量。 | [In numbers](https://efootballexplained.com/stats/stamina/) · [The maths](https://efootballexplained.com/stats/stamina/) |
+| 移动速度 km/h **8、13.5** | 场景条件 | 通常 8 以内恢复，至 13.5 轻度消耗，13.5–19 已约为全速消耗的四分之三。死球期间主槽通常冻结。 | [How it works](https://efootballexplained.com/stats/stamina/) |
+| 主槽剩余 % **70、10** | 场景条件 | 低于 70% 开始衰减，10% 及以下双速乘 0.90，身体接触、平衡、脚下力量、跳跃、盘球、控球、射门、地传、空传乘 0.80。增能额外点保留。 | [The maths](https://efootballexplained.com/stats/stamina/) · [§1 · stamina](https://efhub.com/articles/261019_2-stamina-changes-these-cards-stand-to-benefit) |
+| 主槽剩余 % < **20** | 场景条件 | 才可能出现非接触受伤。 | [The maths](https://efootballexplained.com/stats/stamina/) |
+| 持球速度 km/h > **22** | 场景条件 | 约 3 秒耗完整条冲刺储备。失去球权后约 7 秒回满，慢带约 12 秒。主槽疲劳会将储备容量压低至最低两成。 | [The maths](https://efootballexplained.com/stats/stamina/) |
+| 冲刺储备 % **80、20、0** | 场景条件 | ≤80% 时假动作盘球扣 25，耗尽扣 50。低于 20% 时射门、地传、空传、脚下力量最多扣 5，带球动画也变慢。 | [The maths](https://efootballexplained.com/stats/stamina/) |
 
+**待查**　哪个球队指令会使站立也消耗体力？衰减与状态修正的先后顺序仍缺。
 
-## 2026-12-18 深度调查
-
-目标 v6.2.1；[科乐美公告](https://www.konami.com/efootball/zh-cn/topic/news/6246) 2026-12-17 确认发布，未披露体力公式。以下来源均于2026-12-18访问，样本量及函数地址未知；除公告外均为历史候选。
-
-- A：[eFootball Explained — Stamina](https://efootballexplained.com/stats/stamina/)，Android 11.1.1，2026-10，逆向报告。
-- B：[Amadeusz — Stamina Changes](https://efhub.com/articles/261019_2-stamina-changes-these-cards-stand-to-benefit)，2026-10-19，AI辅助逆向，具体构建号及平台未知。
-- C：[Amadeusz — Hidden Stamina Bar](https://www.reddit.com/r/Amadeusz/comments/1xsrdih/major_discovery_hidden_stamina_bar/)，2026-11-10，报告附对照视频；本次读取文字，未逐帧复核。
-- D：[Half-time stamina](https://efootballexplained.com/articles/half-time-stamina/)，2026-11-24；标题标11.1.1、正文标Android 11.2.0，版本冲突保留。
-
-| ID | 类型 | 条件与效果 | 定位 | 状态 |
-|---|---|---|---|---|
-| stamina-004 | benefit_breakpoint | 容量以体力80为1；70/90/99/120约0.80/1.22/1.53/2.00。每点增量在70、90、95、100附近换档；报告分段40–69、70–89、90–94、95–99、100–120分别约1.3/2.0/3.4/3.6/2.2%基准容量。精确端点归属未知 | A What a point buys; In numbers | 历史候选 |
-| stamina-005 | benefit_breakpoint / benefit_cap | 主体力比例 r<0.70 开始衰减，r<=0.10 饱和；由B表格推导 q=clamp((0.70-r)/0.60,0,1)，速度/加速倍率1-0.10q，其余九项1-0.20q。九项为身体接触、平衡、脚下力量、跳跃、盘球、控球、射门、地传、空传；增能不衰减为A主张，取整未知 | A The maths; B §1 | 历史候选 |
-| stamina-006 | 作用边界 | B称防守四项、门将五项、进攻意识、头球、定位球、弧度、体力本身不受上述直接倍率影响；不排除AI行为变化 | B §1 | 历史候选 |
-| stamina-007 | hard_threshold | AI降速状态：剩余<40%触发检查；队长技能减10百分点、战斗精神及破坏者各减15百分点，B称可叠加；不是消除属性衰减。距离条件未完全公开 | B §2 | 历史候选 |
-| stamina-008 | 条件性容量/消耗 | 隐藏储备容量候选1920×max(r,0.2)，满主体力连续带球冲刺约2.85秒耗尽；无球约7秒恢复。C称压迫无球冲刺也消耗，A仅描述持球，适用范围待核 | C 容量表及对照实验；A The maths | 历史候选 |
-| stamina-009 | hard_threshold / 局部上限 | 隐藏储备低于20%时传射四项最多减5点；A称储备80%时假动作相关输入减25、耗尽减50；C称主体力<30%且隐藏<16%触发疲劳动画。具体取整及动作ID未知 | A The maths; C 疲劳动画段 | 历史候选 |
-| stamina-010 | 条件性恢复 | 半场固定量加位置补偿，体力80基准：前锋/边锋约14%、中卫42%、边后卫/中场47%；按上半场阵型位置计时，恢复截断至满。门将容量另有补偿，实际比例不同 | D How the refill works; A The maths | 历史候选；版本冲突 |
-| stamina-011 | 条件性消耗 | A称移动速度而非面板速度决定消耗，<=8km/h可恢复，13.5km/h附近消耗换档；未识别团队条件可提高冲刺消耗约40%；非接触伤病条件为剩余<20% | A How it works; The maths | 历史候选 |
-
-全局面板硬阈值与全局收益上限未知；99为作者培养目标，不是容量上限，120为报告覆盖端点。旧版50%衰减起点保留，不能与新版70%混用。A与B可能共享研究来源，不计独立复测。原始中文、当前v6.2.1实测、完整容量函数、技能叠加顺序、平台映射、独立实验及隐藏储备冲突均待补；候选不进入正式评分。研究状态：本轮调查完成，机制未确认。
+[属性索引](README.md)

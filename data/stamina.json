@@ -1,0 +1,134 @@
+{
+  "id": "stamina",
+  "zh": "体力",
+  "en": "Stamina",
+  "summary": "体力决定总容量，移动速度决定消耗。持球冲刺另有短期储备，两者影响不同的属性和动作。",
+  "source": "RE-stamina",
+  "mechanisms": [
+    {
+      "id": "stamina.capacity",
+      "type": "benefit_breakpoint",
+      "input": "体力",
+      "values": [
+        70,
+        90,
+        95,
+        100
+      ],
+      "effect": "以体力 80 的容量为基准，五段每点约加基准量的 1.3%、2.0%、3.4%、3.6%、2.2%。",
+      "evidence": [
+        {
+          "source": "RE-stamina",
+          "section": "What a point buys"
+        }
+      ]
+    },
+    {
+      "id": "stamina.tank",
+      "type": "samples",
+      "input": "体力",
+      "values": [
+        70,
+        80,
+        90,
+        99,
+        120
+      ],
+      "effect": "相对容量为 0.80、1、1.22、1.53、2.00 倍。中场休息按位置恢复固定量。",
+      "evidence": [
+        {
+          "source": "RE-stamina",
+          "section": "In numbers"
+        },
+        {
+          "source": "RE-stamina",
+          "section": "The maths"
+        }
+      ]
+    },
+    {
+      "id": "stamina.drain",
+      "type": "condition",
+      "input": "移动速度 km/h",
+      "values": [
+        8,
+        13.5
+      ],
+      "effect": "通常 8 以内恢复，至 13.5 轻度消耗，13.5–19 已约为全速消耗的四分之三。死球期间主槽通常冻结。",
+      "evidence": [
+        {
+          "source": "RE-stamina",
+          "section": "How it works"
+        }
+      ]
+    },
+    {
+      "id": "stamina.penalty",
+      "type": "condition",
+      "input": "主槽剩余 %",
+      "values": [
+        70,
+        10
+      ],
+      "effect": "低于 70% 开始衰减，10% 及以下双速乘 0.90，身体接触、平衡、脚下力量、跳跃、盘球、控球、射门、地传、空传乘 0.80。增能额外点保留。",
+      "evidence": [
+        {
+          "source": "RE-stamina",
+          "section": "The maths"
+        },
+        {
+          "source": "A5",
+          "section": "§1 · stamina"
+        }
+      ]
+    },
+    {
+      "id": "stamina.injury",
+      "type": "condition",
+      "input": "主槽剩余 % <",
+      "values": [
+        20
+      ],
+      "effect": "才可能出现非接触受伤。",
+      "evidence": [
+        {
+          "source": "RE-stamina",
+          "section": "The maths"
+        }
+      ]
+    },
+    {
+      "id": "stamina.reserve",
+      "type": "condition",
+      "input": "持球速度 km/h >",
+      "values": [
+        22
+      ],
+      "effect": "约 3 秒耗完整条冲刺储备。失去球权后约 7 秒回满，慢带约 12 秒。主槽疲劳会将储备容量压低至最低两成。",
+      "evidence": [
+        {
+          "source": "RE-stamina",
+          "section": "The maths"
+        }
+      ]
+    },
+    {
+      "id": "stamina.feint",
+      "type": "condition",
+      "input": "冲刺储备 %",
+      "values": [
+        80,
+        20,
+        0
+      ],
+      "effect": "≤80% 时假动作盘球扣 25，耗尽扣 50。低于 20% 时射门、地传、空传、脚下力量最多扣 5，带球动画也变慢。",
+      "evidence": [
+        {
+          "source": "RE-stamina",
+          "section": "The maths"
+        }
+      ]
+    }
+  ],
+  "open_question": "哪个球队指令会使站立也消耗体力？衰减与状态修正的先后顺序仍缺。"
+}

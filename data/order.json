@@ -17,5 +17,12 @@
   "gk-catching",
   "gk-parrying",
   "gk-reflexes",
-  "gk-reach"
+  "gk-reach",
+  "speed",
+  "acceleration",
+  "kicking-power",
+  "jumping",
+  "physical-contact",
+  "balance",
+  "stamina"
 ]

@@ -1,0 +1,114 @@
+{
+  "id": "physical-contact",
+  "zh": "身体接触",
+  "en": "Physical Contact",
+  "summary": "身体接触主要比较双方差值，影响碰撞位移、肩部对抗、受压出球和争顶误差。速度差与碰撞方向也参与判定。",
+  "source": "RE-pc",
+  "mechanisms": [
+    {
+      "id": "physical-contact.stagger",
+      "type": "hard_threshold",
+      "input": "己方 − 对方 ≤",
+      "values": [
+        -10
+      ],
+      "effect": "该类身体对抗进入较重反应。面对 99 对手，89 触发，90 避开。计入增能与适用的空中优势。",
+      "evidence": [
+        {
+          "source": "RE-pc",
+          "section": "The maths"
+        }
+      ]
+    },
+    {
+      "id": "physical-contact.ride",
+      "type": "hard_threshold",
+      "input": "冲刺持球，己方领先至少",
+      "values": [
+        0,
+        15,
+        30
+      ],
+      "effect": "从后方、侧面、正面承受挑战分别需要这些差值。来向角度分界为 90° 和 67.5°，还须通过平衡检查。",
+      "evidence": [
+        {
+          "source": "RE-pc",
+          "section": "In numbers"
+        },
+        {
+          "source": "RE-pc",
+          "section": "The maths"
+        }
+      ]
+    },
+    {
+      "id": "physical-contact.target",
+      "type": "hard_threshold",
+      "input": "卡值 ≥",
+      "values": [
+        85
+      ],
+      "effect": "一种长传战术选择支点中锋还需身高至少 185 cm、距离 20–47 米。",
+      "evidence": [
+        {
+          "source": "RE-pc",
+          "section": "The maths"
+        }
+      ]
+    },
+    {
+      "id": "physical-contact.power",
+      "type": "benefit_cap",
+      "input": "己方领先 ≥",
+      "values": [
+        20
+      ],
+      "effect": "受压强力出球的该项球速损失归零。球速 ≥120 km/h 时持平损失 8.5%，落后至少 20 点损失 17%。75 km/h 时无损失。",
+      "evidence": [
+        {
+          "source": "RE-pc",
+          "section": "The maths"
+        }
+      ]
+    },
+    {
+      "id": "physical-contact.hold",
+      "type": "samples",
+      "input": "持续肩撞，双方差值",
+      "values": [
+        -40,
+        0,
+        40
+      ],
+      "effect": "可抵抗约 2、3、4 秒。持球碰撞按比例分摊时，80 对 70 承受约 47% 推力。",
+      "evidence": [
+        {
+          "source": "RE-pc",
+          "section": "The maths"
+        },
+        {
+          "source": "RE-pc",
+          "section": "How it works"
+        }
+      ]
+    },
+    {
+      "id": "physical-contact.trip",
+      "type": "samples",
+      "input": "身体接触",
+      "values": [
+        40,
+        99,
+        120
+      ],
+      "effect": "对方伸脚可绊倒自己的距离由 0.30 降至 0.20、0.16 米。",
+      "evidence": [
+        {
+          "source": "RE-pc",
+          "section": "The maths"
+        }
+      ]
+    }
+  ],
+  "open_question": "哪些碰撞改按比例分摊？速度差与角度的修正顺序待核。"
+}

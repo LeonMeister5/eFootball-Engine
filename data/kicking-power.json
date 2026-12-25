@@ -1,0 +1,102 @@
+{
+  "id": "kicking-power",
+  "zh": "脚下力量",
+  "en": "Kicking Power",
+  "summary": "脚下力量主要提高射门球速，距离越近差距越小。方向和高度误差另算，球速受动作限制。",
+  "source": "RE-kp",
+  "mechanisms": [
+    {
+      "id": "kicking-power.long",
+      "type": "samples",
+      "input": "距离 ≥25 米",
+      "values": [],
+      "effect": "普通、大力、控制射门每点球速增量约 0.30、0.21、0.13 km/h。",
+      "evidence": [
+        {
+          "source": "RE-kp",
+          "section": "How it works"
+        },
+        {
+          "source": "RE-kp",
+          "section": "In numbers"
+        }
+      ]
+    },
+    {
+      "id": "kicking-power.short",
+      "type": "samples",
+      "input": "普通满力，脚下力量",
+      "values": [
+        40,
+        99
+      ],
+      "effect": "5 米射门从 81.7 升到 85 km/h，15 米从 89 升到 99 km/h。",
+      "evidence": [
+        {
+          "source": "RE-kp",
+          "section": "In numbers"
+        }
+      ]
+    },
+    {
+      "id": "kicking-power.table",
+      "type": "formula",
+      "input": "同距离、同力量条",
+      "values": [],
+      "effect": "按 40 和 99 两张速度表线性插值或外推，再受动作速度上限约束。",
+      "evidence": [
+        {
+          "source": "RE-kp",
+          "section": "How it works"
+        }
+      ]
+    },
+    {
+      "id": "kicking-power.motion",
+      "type": "samples",
+      "input": "最快动作的限速表",
+      "values": [
+        40,
+        90,
+        99,
+        120
+      ],
+      "effect": "上限分别为 100、120、125、130 km/h。满力射门仅应用限速削减量的 30%。",
+      "evidence": [
+        {
+          "source": "RE-kp",
+          "section": "The maths"
+        }
+      ]
+    },
+    {
+      "id": "kicking-power.weak",
+      "type": "interaction",
+      "input": "逆足精度 1 至 4 档",
+      "values": [],
+      "effect": "珠海记录的最高出球速度为 100、106.7、113.3、120 km/h。",
+      "evidence": [
+        {
+          "source": "A4",
+          "section": "Weak Foot Accuracy · penalty table"
+        }
+      ]
+    },
+    {
+      "id": "kicking-power.restart",
+      "type": "interaction",
+      "input": "脚下力量",
+      "values": [
+        99
+      ],
+      "effect": "接近满力点球最多加 10 km/h，满力长任意球最多加 8 km/h。",
+      "evidence": [
+        {
+          "source": "RE-kp",
+          "section": "The maths"
+        }
+      ]
+    }
+  ],
+  "open_question": "哪些动作使用较低的限速表？逆足与动作上限的计算顺序待核。"
+}

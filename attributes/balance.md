@@ -1,34 +1,24 @@
-# 身体平衡 / Balance
+# 身体平衡 · Balance
 
-- 稳定属性 ID：balance
-- 目标版本：v6.2.0（2026-12-15）
-- 研究状态：第一轮证据筛查；未完成当前版本验证
+身体平衡影响踉跄后恢复、肩撞规避与滑铲躲避。是否倒地取决于碰撞和抢断条件。普通转向与射门不直接读取平衡。
 
-## 独立结论
+[eFootball Explained · Android 11.1.1](https://efootballexplained.com/stats/balance/) · [版本对照](../docs/VERSION-PATTERN.md)
 
-| 结论 ID | 类型 | 内容 | 出处 | 状态 |
-|---|---|---|---|---|
-| balance-001 | 作用 | 部分身体碰撞导致踉跄后的恢复时间受该属性影响。 | [B](../evidence/first-pass-2026-12-15.md#b) | 研究摘要 |
-| balance-002 | 交互 | 受体力衰减影响。 | [S](../evidence/first-pass-2026-12-15.md#s) | 研究报告待复核 |
+## 关键数值
 
-## 阈值与收益模型
+| 条件 | 类型 | 效果 | 原文章节 |
+|---|---|---|---|
+| 平衡达到 **75、83、89、95、100、110、120** | 离散变化 | 适用踉跄的额外计时依次为 4、3、2、1、0、−1、−2 个周期。手控只有一种踉跄保留这项。 | [How it works](https://efootballexplained.com/stats/balance/) · [In numbers](https://efootballexplained.com/stats/balance/) |
+| 平衡达到 **41、81** | 离散变化 | 退出肩并肩对抗的额外等待由 2 周期降至 1、0 周期。 | [The maths](https://efootballexplained.com/stats/balance/) |
+| 平衡达到 **82** | 收益上限 | 4 米内滑铲自动规避检查的跳过率降至零。60 为 42%，70 为 12%。 | [In numbers](https://efootballexplained.com/stats/balance/) |
+| 盘球 + 平衡 ≥ **150** | 解锁判定 | 站抢从身后超过 135° 发起时，持球人才能触发该规避动作。正侧面无此门槛。 | [The maths](https://efootballexplained.com/stats/balance/) |
 
-恢复时间的具体曲线未知。
+## 场景与计算
 
-本轮未录入可直接供优化器使用的数值函数。来源发表日期不等同于实际测试版本；除官方注明版本外均待确认。候选断点不是正式推荐目标。
+| 条件 | 类型 | 效果 | 原文章节 |
+|---|---|---|---|
+| 持球速度 11–25 km/h，平衡 **40、80、99、120** | 样本 | 尝试扛过肩撞所需最小来向角约 135°、112°、56°、45°。能否继续跑还取决于身体接触。 | [The maths](https://efootballexplained.com/stats/balance/) |
 
-## 2026-12-18 深度调查
+**待查**　手控时哪种踉跄保留额外等待？负计时能提前退出多少？
 
-目标国际服 v6.2.1（[官方 12月17日公告](https://www.konami.com/efootball/ja/topic/news/6246)）；公告未提供平衡机制。以下为 [Balance 专项原文](https://efootballexplained.com/stats/balance/)（作者署名站点 eFootball Explained；Android 11.1.1，2026-10；访问 2026-12-18；样本量、函数地址未知）的历史候选，非当前版确认。
-
-| ID | 类型 | 条件与效果 | 原文定位 | 状态 |
-|---|---|---|---|---|
-| balance-003 | 离散计时 | 特定踉跄退出点，属性达到75/83/89/95/100/110/120时额外更新数依次4/3/2/1/0/-1/-2；每更新约37ms；低值最多5次。手控仅一种未识别动作适用 | How it works; In numbers | 历史候选 |
-| balance-004 | 连续收益 | 踉跄播放速度随属性提高，40约95%，99约110%，120约115%；动作不同，完整函数未知 | The maths, Detail | 历史候选 |
-| balance-005 | 局部上限 | 肩部纠缠退出额外更新：40为2，41–80为1，>=81为0 | The maths, Detail | 历史候选 |
-| balance-006 | 局部上限 | 4米内滑铲自动规避跳过概率：60为42%，70为12%，82为0；完整概率函数未知 | In numbers | 历史候选 |
-| balance-007 | 联合硬阈值 | 背后站立抢断（角度>135°）规避要求盘球+平衡>=150；正侧面无此限制 | The maths, Condition | 历史候选 |
-| balance-008 | 局部上限 | 持球冲刺11–25km/h，肩撞方向门槛随平衡变化：40/80/99/120对应135/112/56/45度；后续由身体接触判定，120为该路径上限 | The maths, Bend | 历史候选 |
-| balance-009 | 作用边界 | 报告否认直接参与倒地、传射和转身；门将存在一次未识别随机判定 | Common questions; The maths | 历史候选 |
-
-输入为报告所述属性值（含增能），有效值及取整顺序未核实。89只是作者培养目标，不是全局上限；全局上限、当前版硬阈值、完整函数均未知。体力修正见 [Stamina 原文 The maths](https://efootballexplained.com/stats/stamina/)。珠海原始中文对照、独立复测、动作ID、技能叠加及旧版差异尚缺；不进入正式评分。研究状态：本轮调查完成，机制未确认。
+[属性索引](README.md)

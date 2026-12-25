@@ -1,37 +1,25 @@
-# 身体接触 / Physical Contact
+# 身体接触 · Physical Contact
 
-- 稳定属性 ID：physical-contact
-- 目标版本：v6.2.0（2026-12-15）
-- 研究状态：第一轮证据筛查；未完成当前版本验证
+身体接触主要比较双方差值，影响碰撞位移、肩部对抗、受压出球和争顶误差。速度差与碰撞方向也参与判定。
 
-## 独立结论
+[eFootball Explained · Android 11.1.1](https://efootballexplained.com/stats/pc/) · [版本对照](../docs/VERSION-PATTERN.md)
 
-| 结论 ID | 类型 | 内容 | 出处 | 状态 |
-|---|---|---|---|---|
-| physical-contact-001 | 触发 | 支点中锋风格激活时，报告称卡面身体接触至少85且身高至少185cm，并满足与持球者的距离条件，可触发特殊掩护跑位。 | [PC](../evidence/first-pass-2026-12-15.md#pc) | 候选动作门槛 |
-| physical-contact-002 | 交互 | 低体力可降低有效身体接触。 | [S](../evidence/first-pass-2026-12-15.md#s) | 研究报告待复核 |
+## 关键数值
 
-## 阈值与收益模型
-
-85不是一般身体对抗阈值；完整距离及分支条件需复核。
-
-本轮未录入可直接供优化器使用的数值函数。来源发表日期不等同于实际测试版本；除官方注明版本外均待确认。候选断点不是正式推荐目标。
-
-
-## 2026-12-18 深度调查
-
-目标 v6.2.1，[官方发布公告](https://www.konami.com/efootball/en/topic/news/6246)（2026-12-17）。公告未提供对抗公式。以下均为历史候选，不是当前版验证。
-
-| ID | 类型 | 条件与结论 | 出处 |
+| 条件 | 类型 | 效果 | 原文章节 |
 |---|---|---|---|
-| physical-contact-003 | 相对硬阈值 | 有效身体接触差 D<=-10 时较重反应；D>=-9 时避开该分支。90仅是对手99时的目标。 | PC1, The maths |
-| physical-contact-004 | 局部上限 | 同速无球碰撞，推力承担比例候选为 50-clamp(D,-30,30) %；持球分支不同。 | PC1, In numbers |
-| physical-contact-005 | 局部上限 | 持续持球肩部对抗，D=-40/0/+40 对应2/3/4秒。 | PC1, The maths |
-| physical-contact-006 | 条件硬阈值 | 持球跑速11–25km/h，后/侧/正面挑战所需领先分别>=0/15/30；身体平衡亦参与。 | PC1, In numbers |
-| physical-contact-007 | 局部上限 | 受压高速击球>=120km/h，D=-20/0/+20 对应球速损失17/8.5/0%；75km/h时该损失消失。 | PC1, The maths |
-| physical-contact-008 | 连续收益 | 被绊距离在属性40/99/120时约30/20/16cm；120为报告所述独立计算局部边界。 | PC1, The maths |
-| physical-contact-009 | 联合硬阈值 | 特定长传AI支点目标：卡面>=85、身高>=185cm、距离20–47m。非通用对抗门槛。 | PC1, The maths |
+| 己方 − 对方 ≤ **-10** | 解锁判定 | 该类身体对抗进入较重反应。面对 99 对手，89 触发，90 避开。计入增能与适用的空中优势。 | [The maths](https://efootballexplained.com/stats/pc/) |
+| 冲刺持球，己方领先至少 **0、15、30** | 解锁判定 | 从后方、侧面、正面承受挑战分别需要这些差值。来向角度分界为 90° 和 67.5°，还须通过平衡检查。 | [In numbers](https://efootballexplained.com/stats/pc/) · [The maths](https://efootballexplained.com/stats/pc/) |
+| 卡值 ≥ **85** | 解锁判定 | 一种长传战术选择支点中锋还需身高至少 185 cm、距离 20–47 米。 | [The maths](https://efootballexplained.com/stats/pc/) |
+| 己方领先 ≥ **20** | 收益上限 | 受压强力出球的该项球速损失归零。球速 ≥120 km/h 时持平损失 8.5%，落后至少 20 点损失 17%。75 km/h 时无损失。 | [The maths](https://efootballexplained.com/stats/pc/) |
 
-PC1：[Physical Contact](https://efootballexplained.com/stats/pc/)，eFootball Explained，Android 11.1.1，2026-10，作者自述代码审计；访问2026-12-18；函数地址、样本量、精确测试日期未知。上述公式为图表推导，不是独立复现。
+## 场景与计算
 
-缺口：珠海中文原始实验、独立当前版复测、完整速度/角度及持球分支函数、体力和技能叠加顺序均未验证。全局硬阈值、固定面板收益拐点及全局上限未知。候选不进入正式评分。保留历史记录。
+| 条件 | 类型 | 效果 | 原文章节 |
+|---|---|---|---|
+| 持续肩撞，双方差值 **-40、0、40** | 样本 | 可抵抗约 2、3、4 秒。持球碰撞按比例分摊时，80 对 70 承受约 47% 推力。 | [The maths](https://efootballexplained.com/stats/pc/) · [How it works](https://efootballexplained.com/stats/pc/) |
+| 身体接触 **40、99、120** | 样本 | 对方伸脚可绊倒自己的距离由 0.30 降至 0.20、0.16 米。 | [The maths](https://efootballexplained.com/stats/pc/) |
+
+**待查**　哪些碰撞改按比例分摊？速度差与角度的修正顺序待核。
+
+[属性索引](README.md)

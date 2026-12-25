@@ -1,0 +1,100 @@
+{
+  "id": "speed",
+  "zh": "速度",
+  "en": "Speed",
+  "summary": "速度决定冲刺上限。带球极速同时取决于盘球。步行和普通跑速不随速度属性变化。",
+  "source": "RE-speed",
+  "mechanisms": [
+    {
+      "id": "speed.sprint",
+      "type": "benefit_breakpoint",
+      "input": "速度",
+      "values": [
+        60,
+        90
+      ],
+      "effect": "40–59、60–89、90–120 每点约增加 0.027、0.145、0.061 km/h。",
+      "evidence": [
+        {
+          "source": "RE-speed",
+          "section": "What a point buys"
+        }
+      ]
+    },
+    {
+      "id": "speed.limit",
+      "type": "samples",
+      "input": "速度",
+      "values": [
+        60,
+        80,
+        90,
+        99,
+        120
+      ],
+      "effect": "计划极速约为 27.6、30.5、31.9、32.5、33.8 km/h。最快跑动动画约 32.5 km/h。",
+      "evidence": [
+        {
+          "source": "RE-speed",
+          "section": "In numbers"
+        },
+        {
+          "source": "RE-speed",
+          "section": "The maths"
+        }
+      ]
+    },
+    {
+      "id": "speed.ball",
+      "type": "formula",
+      "input": "内部评分",
+      "values": [],
+      "effect": "带球极速 = 26.5 + 6 × √(速度评分 × 盘球评分) − 扣减值，单位 km/h。通常扣 1.8，特殊带球状态扣 0.75。",
+      "evidence": [
+        {
+          "source": "RE-speed",
+          "section": "The maths"
+        }
+      ]
+    },
+    {
+      "id": "speed.run40",
+      "type": "samples",
+      "input": "加速 80，速度",
+      "values": [
+        40,
+        80,
+        90,
+        99
+      ],
+      "effect": "40 米计划用时约 5.80、5.40、5.28、5.24 秒。90 与 99 相差约 0.04 秒。",
+      "evidence": [
+        {
+          "source": "RE-speed",
+          "section": "In numbers"
+        }
+      ]
+    },
+    {
+      "id": "speed.fatigue",
+      "type": "interaction",
+      "input": "剩余体力 %",
+      "values": [
+        70,
+        10
+      ],
+      "effect": "低于 70% 开始衰减，10% 时倍率降到 0.9，增能额外点数保留。",
+      "evidence": [
+        {
+          "source": "RE-speed",
+          "section": "The maths"
+        },
+        {
+          "source": "A5",
+          "section": "§1 · stamina"
+        }
+      ]
+    }
+  ],
+  "open_question": "99 以上的计划极速能否完全反映在实际位移上？特殊带球模式对应哪个操作？"
+}

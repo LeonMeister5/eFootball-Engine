@@ -1,0 +1,99 @@
+{
+  "id": "jumping",
+  "zh": "跳跃",
+  "en": "Jumping",
+  "summary": "跳跃和身高共同决定头球触及高度。门将另有两个扑出动作，高球手部伸展也受影响。",
+  "source": "RE-jump",
+  "mechanisms": [
+    {
+      "id": "jumping.parry",
+      "type": "hard_threshold",
+      "input": "门将跳跃 ≥",
+      "values": [
+        85
+      ],
+      "effect": "此前动作均不合适时可再试两种扑出动作，分别对应胸至头部高度和极高球。85 与 99 在该分支等效。",
+      "evidence": [
+        {
+          "source": "RE-jump",
+          "section": "The maths"
+        },
+        {
+          "source": "A10",
+          "section": "Goalkeeping stats"
+        }
+      ]
+    },
+    {
+      "id": "jumping.target",
+      "type": "hard_threshold",
+      "input": "跳跃 + 身体接触 ≥",
+      "values": [
+        172
+      ],
+      "effect": "一项 AI 制空威胁判断成立。射门或头球达到 91 也可满足。",
+      "evidence": [
+        {
+          "source": "RE-jump",
+          "section": "The maths"
+        }
+      ]
+    },
+    {
+      "id": "jumping.running",
+      "type": "condition",
+      "input": "跑速 km/h",
+      "values": [
+        16,
+        22
+      ],
+      "effect": "超过 16 开始减小跳幅，22 起使用半跳。跳跃 40 到 99 的触及增量从约 44 厘米降至 34 厘米。",
+      "evidence": [
+        {
+          "source": "RE-jump",
+          "section": "How it works"
+        }
+      ]
+    },
+    {
+      "id": "jumping.height",
+      "type": "samples",
+      "input": "185 cm，完整起跳",
+      "values": [
+        40,
+        70,
+        99,
+        120
+      ],
+      "effect": "触及约 2.17、2.39、2.60、2.76 米。每点约 0.74 厘米，身高每厘米约增 0.67 厘米。",
+      "evidence": [
+        {
+          "source": "RE-jump",
+          "section": "What a point buys"
+        },
+        {
+          "source": "RE-jump",
+          "section": "In numbers"
+        }
+      ]
+    },
+    {
+      "id": "jumping.keeper",
+      "type": "samples",
+      "input": "极高球，门将跳跃",
+      "values": [
+        40,
+        99,
+        120
+      ],
+      "effect": "约 2.4 米以上且随身高调整，手部额外伸展上限约 26、36、39 厘米。起身二扑、受压抱球时超过 80 最多再增 2 厘米。",
+      "evidence": [
+        {
+          "source": "RE-jump",
+          "section": "The maths"
+        }
+      ]
+    }
+  ],
+  "open_question": "哪些头球动作强制使用小跳？高球伸手界线如何按身高缩放？"
+}

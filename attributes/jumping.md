@@ -1,38 +1,24 @@
-# 跳跃 / Jumping
+# 跳跃 · Jumping
 
-- 稳定属性 ID：jumping
-- 目标版本：v6.2.0（2026-12-15）
-- 研究状态：第一轮证据筛查；未完成当前版本验证
+跳跃和身高共同决定头球触及高度。门将另有两个扑出动作，高球手部伸展也受影响。
 
-## 独立结论
+[eFootball Explained · Android 11.1.1](https://efootballexplained.com/stats/jump/) · [版本对照](../docs/VERSION-PATTERN.md)
 
-| 结论 ID | 类型 | 内容 | 出处 | 状态 |
-|---|---|---|---|---|
-| jumping-001 | 交互 | 体力会改变其有效值。 | [S](../evidence/first-pass-2026-12-15.md#s) | 研究报告待复核 |
-| jumping-002 | 待查 | 需分别取得争顶、门将跳起与触球高度公式。 | [G](../evidence/first-pass-2026-12-15.md#g) | 研究线索 |
+## 关键数值
 
-## 阈值与收益模型
-
-未取得足以确认具体高度函数的正文。
-
-本轮未录入可直接供优化器使用的数值函数。来源发表日期不等同于实际测试版本；除官方注明版本外均待确认。候选断点不是正式推荐目标。
-
-
-## 2026-12-18 深度调查
-
-目标国际服 v6.2.1：[官方公告](https://www.konami.com/efootball/en/topic/news/6246)，2026-12-17 发布；未公布跳跃机制修改，不代表历史函数已复测。以下均为历史逆向候选，非当前版本确认。
-
-| ID | 类型 | 条件与结论 | 出处 |
+| 条件 | 类型 | 效果 | 原文章节 |
 |---|---|---|---|
-| jumping-003 | 连续收益 | 完整头球起跳，40–120 每点约增加0.74cm；185cm球员低于16km/h时，40/99/120对应约2.17/2.60/2.76m。120为覆盖端点，不是全局上限。 | J1, In numbers |
-| jumping-004 | 条件性拐点 | 跑速超过16km/h时起跳缩小，达到22km/h时使用半跳；40至99的高度增量约34cm。输入为跑速而非跳跃面板值。 | J1, How it works |
-| jumping-005 | 联合收益上限 | 争顶优势 D=头球差+跳跃差+身体接触差+身高差(cm)/2+技能修正（Aerial Superiority ±5）；有效区间[-30,30]，只截断争顶误差修正，不截断触球高度。报告另称整数溢出边界+127/-128，未独立复核。 | J1, The maths |
-| jumping-006 | 硬阈值候选 | 门将跳跃>=85允许两种备用侧扑动作；低于85不允许；85与99在此分支相同。通常普通动作也可触球，不能推导成功率跃升。 | J2, Jump 85 |
-| jumping-007 | 条件性连续收益 | 极高来球（188cm门将约2.46m以上）伸展上限受跳跃影响；40至99差约10cm，120仍有收益。极宽来球另有减半。 | J2, Very high balls |
-| jumping-008 | 条件性边界 | 起身二次扑救或受压接高球，跳跃>80最多增加约2cm伸展；普通扑救评分不直接读取跳跃。 | J2, The other situations; Short answer |
-| jumping-009 | 联合硬阈值候选 | CPU空中威胁识别：跳跃+身体接触>=172，或射门/头球>=91；不等于争顶必胜。 | J1, The maths |
+| 门将跳跃 ≥ **85** | 解锁判定 | 此前动作均不合适时可再试两种扑出动作，分别对应胸至头部高度和极高球。85 与 99 在该分支等效。 | [The maths](https://efootballexplained.com/stats/jump/) · [Goalkeeping stats](https://efhub.com/articles/261116_1-a-study-of-the-five-goalkeeping-stats) |
+| 跳跃 + 身体接触 ≥ **172** | 解锁判定 | 一项 AI 制空威胁判断成立。射门或头球达到 91 也可满足。 | [The maths](https://efootballexplained.com/stats/jump/) |
 
-证据 J1：eFootball Explained, [Jump](https://efootballexplained.com/stats/jump/)，Android 11.1.1 (2026-10)，作者自述代码审计；样本量、具体函数地址未知；访问2026-12-18。
-证据 J2：同站 [What Jump does for goalkeepers](https://efootballexplained.com/articles/gk-jump/)，2026-12-16，Android 11.2.0；动画及代码分析，样本量未知；访问2026-12-18。与J1非独立复测。
+## 场景与计算
 
-缺口：珠海原始中文实验及此前0.666cm线索未取得可核查正文，不能判定与0.74cm差异原因；当前v6.2.1独立复测、版本映射、完整函数及体力修正未知。无已确认全局硬阈值、固定跳跃收益拐点或全局上限。候选不进入正式评分。保留第一轮记录。
+| 条件 | 类型 | 效果 | 原文章节 |
+|---|---|---|---|
+| 跑速 km/h **16、22** | 场景条件 | 超过 16 开始减小跳幅，22 起使用半跳。跳跃 40 到 99 的触及增量从约 44 厘米降至 34 厘米。 | [How it works](https://efootballexplained.com/stats/jump/) |
+| 185 cm，完整起跳 **40、70、99、120** | 样本 | 触及约 2.17、2.39、2.60、2.76 米。每点约 0.74 厘米，身高每厘米约增 0.67 厘米。 | [What a point buys](https://efootballexplained.com/stats/jump/) · [In numbers](https://efootballexplained.com/stats/jump/) |
+| 极高球，门将跳跃 **40、99、120** | 样本 | 约 2.4 米以上且随身高调整，手部额外伸展上限约 26、36、39 厘米。起身二扑、受压抱球时超过 80 最多再增 2 厘米。 | [The maths](https://efootballexplained.com/stats/jump/) |
+
+**待查**　哪些头球动作强制使用小跳？高球伸手界线如何按身高缩放？
+
+[属性索引](README.md)

@@ -1,0 +1,99 @@
+{
+  "id": "balance",
+  "zh": "身体平衡",
+  "en": "Balance",
+  "summary": "身体平衡影响踉跄后恢复、肩撞规避与滑铲躲避。是否倒地取决于碰撞和抢断条件。普通转向与射门不直接读取平衡。",
+  "source": "RE-balance",
+  "mechanisms": [
+    {
+      "id": "balance.stagger",
+      "type": "discrete",
+      "input": "平衡达到",
+      "values": [
+        75,
+        83,
+        89,
+        95,
+        100,
+        110,
+        120
+      ],
+      "effect": "适用踉跄的额外计时依次为 4、3、2、1、0、−1、−2 个周期。手控只有一种踉跄保留这项。",
+      "evidence": [
+        {
+          "source": "RE-balance",
+          "section": "How it works"
+        },
+        {
+          "source": "RE-balance",
+          "section": "In numbers"
+        }
+      ]
+    },
+    {
+      "id": "balance.shoulder",
+      "type": "discrete",
+      "input": "平衡达到",
+      "values": [
+        41,
+        81
+      ],
+      "effect": "退出肩并肩对抗的额外等待由 2 周期降至 1、0 周期。",
+      "evidence": [
+        {
+          "source": "RE-balance",
+          "section": "The maths"
+        }
+      ]
+    },
+    {
+      "id": "balance.slide",
+      "type": "benefit_cap",
+      "input": "平衡达到",
+      "values": [
+        82
+      ],
+      "effect": "4 米内滑铲自动规避检查的跳过率降至零。60 为 42%，70 为 12%。",
+      "evidence": [
+        {
+          "source": "RE-balance",
+          "section": "In numbers"
+        }
+      ]
+    },
+    {
+      "id": "balance.evade",
+      "type": "hard_threshold",
+      "input": "盘球 + 平衡 ≥",
+      "values": [
+        150
+      ],
+      "effect": "站抢从身后超过 135° 发起时，持球人才能触发该规避动作。正侧面无此门槛。",
+      "evidence": [
+        {
+          "source": "RE-balance",
+          "section": "The maths"
+        }
+      ]
+    },
+    {
+      "id": "balance.ride",
+      "type": "samples",
+      "input": "持球速度 11–25 km/h，平衡",
+      "values": [
+        40,
+        80,
+        99,
+        120
+      ],
+      "effect": "尝试扛过肩撞所需最小来向角约 135°、112°、56°、45°。能否继续跑还取决于身体接触。",
+      "evidence": [
+        {
+          "source": "RE-balance",
+          "section": "The maths"
+        }
+      ]
+    }
+  ],
+  "open_question": "手控时哪种踉跄保留额外等待？负计时能提前退出多少？"
+}
